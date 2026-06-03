@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Audit restored core_claim and fixed scoring/HDC-ablation issues. Run compact CPU inpainting ablations for no-DTA, no-HDC, and no-calibration to try for a higher milestone."
+action: done
+milestone: secondary_claims
+notes: "Core inpainting claim reproduced and ablation job 698e1f26-585 supports the hard-data-consistency component claim. DTA/calibration ablations and SR4 expansion are documented as not reproduced on this scaled benchmark."

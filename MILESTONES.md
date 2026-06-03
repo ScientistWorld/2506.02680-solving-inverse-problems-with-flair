@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -18,5 +18,11 @@
 - Fixed a reference-labeling issue by renaming the paper-reported pixel-space baseline from `pseudoinverse` to `ddnm` in `scoring/reference.json`.
 - Fixed the `--no-hdc` ablation path before submitting an ablation job.
 
+### [2026-06-03 08:45] - secondary_claims
+- Job `698e1f26-585` completed the inpainting ablation suite and `python validate.py --compare` passed in the compute container.
+- Full FLAIR remained above the local pseudoinverse baseline: PSNR 22.45 vs. 18.78, SSIM 0.670 vs. 0.655, with exact data MSE 0.0.
+- The no-HDC ablation supports a secondary component claim: SSIM drops to 0.339 and data MSE rises to 8.21e-3 when measurement consistency is disabled.
+- The no-DTA and no-calibration variants did not degrade on this scaled benchmark, so those component claims are not reproduced here.
+
 ## Stop Justification
-- Completed at milestone `core_claim`; only one inverse-problem setting is successful, so higher milestones are not claimed.
+- Completed at milestone `secondary_claims`; the core inpainting claim and hard-data-consistency component are reproduced, but SR4 and the DTA/calibration component ablations are not successful on this scaled benchmark.
