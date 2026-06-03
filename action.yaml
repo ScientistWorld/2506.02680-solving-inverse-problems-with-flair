@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Retry CPU smoke job after fixing method.flair_lite imports; run baseline, FLAIR, evaluation, and validate comparison."
+notes: "Reduced CPU smoke job: one inpainting setting, four samples, smaller FLAIR bank/steps, evaluate and validate comparison."

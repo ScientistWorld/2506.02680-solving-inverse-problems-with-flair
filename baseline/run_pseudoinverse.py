@@ -25,6 +25,7 @@ def main() -> None:
     images = torch.from_numpy(npz["test"][: args.num_test]).float().to(args.device)
     args.out.mkdir(parents=True, exist_ok=True)
     for task in args.tasks:
+        print(f"[baseline] task={task} num_test={len(images)} device={args.device}", flush=True)
         operator = make_operator(task, images.shape[-1]).to(args.device)
         preds, ys = [], []
         for idx, x in enumerate(images):
@@ -42,6 +43,7 @@ def main() -> None:
         torch.save(ys, task_dir / "measurements.pt")
         with open(task_dir / "config.json", "w") as f:
             json.dump({**vars(args), "task": task}, f, indent=2, default=str)
+        print(f"[baseline] wrote {task_dir}", flush=True)
 
 
 if __name__ == "__main__":

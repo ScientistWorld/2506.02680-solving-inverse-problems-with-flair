@@ -14,9 +14,15 @@ from data.scaled_synthetic.operators import make_operator
 
 def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir: Path) -> None:
     size = images.shape[-1]
+    print(
+        f"[flair] task={task} num_test={len(images)} bank={args.bank_size} "
+        f"calibration={args.calibration_size} steps={args.n_steps} device={args.device}",
+        flush=True,
+    )
     operator = make_operator(task, size).to(args.device)
     flow = EmpiricalOTFlow(train[: args.bank_size], torch.randn_like(train[: args.bank_size]), args.temperature).to(args.device)
     timesteps = torch.linspace(1.0, args.ts_min, args.n_steps, device=args.device)
+    print("[flair] calibrating regularizer", flush=True)
     reg_weights = calibrate_regularizer(flow, train[: args.calibration_size], timesteps)
 
     cfg = FlairConfig(
@@ -36,6 +42,7 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
     inputs = []
     ys = []
     for idx, x in enumerate(images):
+        print(f"[flair] reconstructing {task} sample {idx + 1}/{len(images)}", flush=True)
         x = x[None].to(args.device)
         gen = torch.Generator(device=args.device).manual_seed(args.seed + idx)
         y = operator.forward(x)
@@ -53,6 +60,7 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
     torch.save(ys, task_dir / "measurements.pt")
     with open(task_dir / "config.json", "w") as f:
         json.dump({**vars(args), "task": task}, f, indent=2, default=str)
+    print(f"[flair] wrote {task_dir}", flush=True)
 
 
 def main() -> None:

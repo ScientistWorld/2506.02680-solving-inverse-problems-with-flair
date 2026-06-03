@@ -30,5 +30,10 @@
 - Confirmed the pseudoinverse baseline executed and wrote artifacts, but FLAIR failed at startup due to a stale top-level `flair_lite` import.
 - Patched the method import path; no `method_runs` milestone yet because the proposed method has not completed end-to-end.
 
+### [2026-06-03 08:10] - none
+- Reviewed killed CPU smoke job `792db869-c2f`.
+- Found baseline artifacts but no FLAIR outputs and no Python traceback; scheduler reported the job actor was orphaned.
+- Reduced the submitted smoke workload and added progress logging; milestone remains `none` until FLAIR completes.
+
 ## Stop Justification
 - Not stopped.
