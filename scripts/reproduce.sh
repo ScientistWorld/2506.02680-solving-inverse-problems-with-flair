@@ -17,8 +17,9 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 bash scripts/download.sh
-python baseline/run_pseudoinverse.py
-python method/run_scaled.py
+python -m baseline.run_pseudoinverse
+python -m method.run_scaled
 bash scripts/evaluate.sh

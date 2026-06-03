@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke job: generate the scaled benchmark, run pseudoinverse and FLAIR, evaluate scores, and validate comparison."
+notes: "Retry CPU smoke job after fixing workspace import paths; run baseline, FLAIR, evaluation, and validate comparison."

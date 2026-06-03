@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-python method/run_scaled.py "$@"
+python -m method.run_scaled "$@"
 bash scripts/evaluate.sh
