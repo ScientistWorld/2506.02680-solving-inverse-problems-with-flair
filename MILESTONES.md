@@ -51,5 +51,10 @@
 - FLAIR preserved data consistency and slightly improved PSNR, but still underperformed pseudoinverse on SSIM.
 - Added paper-style posterior ensembling for the next run; milestone remains `method_runs`.
 
+### [2026-06-03 09:25] - method_runs
+- Reviewed successful 4-sample ensemble job `fb3df924-044`.
+- FLAIR improved PSNR strongly and achieved exact data consistency, but SSIM was still below pseudoinverse.
+- Increased the submitted ensemble to the paper's 8-sample setting; milestone remains `method_runs`.
+
 ## Stop Justification
 - Not stopped.

@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Tuning CPU job with paper-style 4-sample FLAIR ensemble on harder inpainting; evaluate primary SSIM and data consistency."
+notes: "Tuning CPU job with paper-style 8-sample FLAIR ensemble on harder inpainting; evaluate primary SSIM and data consistency."
