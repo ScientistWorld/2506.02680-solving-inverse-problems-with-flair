@@ -1,6 +1,6 @@
 # Re-run method reproduction, then refresh split scoring.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Fixed fresh-clone script paths and data/downloads ignore handling; no external fetches are needed for the procedural dataset."
+notes: "Refresh packaged CPU reproduction after aligning standalone evaluation with hidden-region metrics."

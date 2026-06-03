@@ -24,5 +24,10 @@
 - The no-HDC ablation supports a secondary component claim: SSIM drops to 0.339 and data MSE rises to 8.21e-3 when measurement consistency is disabled.
 - The no-DTA and no-calibration variants did not degrade on this scaled benchmark, so those component claims are not reproduced here.
 
+### [2026-06-03 09:05] - secondary_claims
+- Aligned the standalone evaluator with the train/test evaluators by adding hidden-region PSNR, SSIM, and high-frequency cosine metrics.
+- Kept `ssim` as the declared reference primary metric because it is the paper-reported quality metric, while adding hole metrics as gym diagnostics.
+- Submitting a CPU refresh job to regenerate all score files inside the packaged container.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

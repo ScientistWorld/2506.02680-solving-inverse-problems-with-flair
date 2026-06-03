@@ -7,7 +7,28 @@ from pathlib import Path
 import torch
 
 from data.scaled_synthetic.operators import make_operator
-from eval.metrics import psnr, ssim_simple
+from eval.metrics import high_frequency_cosine, psnr, ssim_simple
+
+
+def _inpainting_hole_crop(x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+    missing = ~mask[0]
+    rows = torch.nonzero(missing.any(dim=1), as_tuple=False).flatten()
+    cols = torch.nonzero(missing.any(dim=0), as_tuple=False).flatten()
+    if rows.numel() == 0 or cols.numel() == 0:
+        raise ValueError("Inpainting mask has no hidden region to score.")
+    return x[:, :, int(rows.min()): int(rows.max()) + 1, int(cols.min()): int(cols.max()) + 1]
+
+
+def _region_metrics(task: str, pred: torch.Tensor, target: torch.Tensor, operator) -> dict[str, float]:
+    if task != "inpainting" or not hasattr(operator, "mask"):
+        return {}
+    pred_hole = _inpainting_hole_crop(pred, operator.mask)
+    target_hole = _inpainting_hole_crop(target, operator.mask)
+    return {
+        "hole_psnr": psnr(pred_hole, target_hole),
+        "hole_ssim": ssim_simple(pred_hole, target_hole),
+        "hole_hf_cosine": high_frequency_cosine(pred_hole, target_hole),
+    }
 
 
 def evaluate_run(run_dir: Path, method_name: str, tasks: list[str]):
@@ -24,11 +45,13 @@ def evaluate_run(run_dir: Path, method_name: str, tasks: list[str]):
         y = torch.cat(measurements) if isinstance(measurements, list) else measurements
         exp_name = f"scaled_pixel_{task}"
         results.setdefault(exp_name, {"results": {}})
-        results[exp_name]["results"][method_name] = {
+        metrics = {
             "psnr": psnr(pred, target),
             "ssim": ssim_simple(pred, target),
             "data_mse": torch.mean((y_hat - y) ** 2).item(),
         }
+        metrics.update(_region_metrics(task, pred, target, operator))
+        results[exp_name]["results"][method_name] = metrics
     return results
 
 

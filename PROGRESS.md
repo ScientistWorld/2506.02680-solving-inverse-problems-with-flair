@@ -30,6 +30,7 @@
 - Job `a86772f3-225` reran the compact inpainting reproduction after the scoring cleanup. It completed with exit code 0, regenerated `scoring/scores.json`, and `python validate.py --compare` passed. Cleaned scores: pseudoinverse PSNR 18.78, SSIM 0.655, data MSE 1.1e-6; FLAIR PSNR 22.45, SSIM 0.670, data MSE 0.0.
 - Job `698e1f26-585` completed the compact inpainting ablation suite and `python validate.py --compare` passed. Current scores: pseudoinverse PSNR 18.78, SSIM 0.655, data MSE 1.1e-6; FLAIR PSNR 22.45, SSIM 0.670, data MSE 0.0; no-DTA PSNR 23.18, SSIM 0.707, data MSE 0.0; no-HDC PSNR 19.53, SSIM 0.339, data MSE 8.21e-3; no-calibration PSNR 22.53, SSIM 0.675, data MSE 0.0.
 - The no-HDC ablation supports a secondary claim: enforcing measurement consistency is necessary to preserve the observed-pixel constraint on this benchmark. The no-DTA and no-calibration variants are negative ablation results on this scaled setting and are not claimed as reproduced component benefits.
+- Fixed the standalone evaluator to emit the hidden-region metrics already used by the train/test evaluators. Existing split scores show the core claim also holds on the hidden region: FLAIR improves hole SSIM from 0.088 to 0.326 on the train slice and from 0.211 to 0.278 on the test slice, with exact data consistency.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -57,6 +58,7 @@
 - Job `06f19593-7ce` ran SR4 successfully as code, but the result is a scientific failure rather than an expanded reproduction. It should not be used to claim `core_claim_plus`.
 - Job `c324454a-ec4` validates the packaged core-claim score. The milestone remains below `core_claim_plus` because only one inverse-problem setting supports the paper's central claim.
 - Job `698e1f26-585` supports the hard-data-consistency component claim but not the DTA/calibration component ablations.
+- The current turn patches the score contract so `scripts/evaluate.sh` emits `hole_ssim`, `hole_psnr`, and `hole_hf_cosine` as diagnostics while keeping paper-reported SSIM as the reference primary; the next CPU job will regenerate the score files in the packaged container.
 
 ## Deviations from Paper
 
