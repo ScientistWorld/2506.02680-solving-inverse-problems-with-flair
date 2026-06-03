@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final audit complete: FLAIR loop, method/eval separation, score files, and validate.py --compare all pass. No further productive job is queued for this completed secondary_claims gym."
+notes: "Final verification passed. Removed tracked scheduler logs, cleaned method-safe target wording, and validate.py --compare passes at secondary_claims."

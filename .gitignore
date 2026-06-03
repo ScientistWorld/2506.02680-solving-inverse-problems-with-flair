@@ -70,6 +70,7 @@ docker_*.tar.xz
 trajectory/
 .empty_*/
 outputs/
+jobs/
 logs/
 .venv/
 venv/
