@@ -25,4 +25,4 @@
 - The no-DTA and no-calibration variants did not degrade on this scaled benchmark, so those component claims are not reproduced here.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`; the core inpainting claim and hard-data-consistency component are reproduced, but SR4 and the DTA/calibration component ablations are not successful on this scaled benchmark.
+- Completed at milestone `secondary_claims`.
