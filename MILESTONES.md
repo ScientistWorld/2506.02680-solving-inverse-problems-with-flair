@@ -29,5 +29,10 @@
 - Kept `ssim` as the declared reference primary metric because it is the paper-reported quality metric, while adding hole metrics as gym diagnostics.
 - Submitting a CPU refresh job to regenerate all score files inside the packaged container.
 
+### [2026-06-03 09:20] - secondary_claims
+- Final verification passed `python validate.py --compare`.
+- Updated method-agnostic documentation to match the shipped inpainting-only gym.
+- Refreshed `scoring/scores.json` with hidden-region diagnostics from the completed train/test score artifacts.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

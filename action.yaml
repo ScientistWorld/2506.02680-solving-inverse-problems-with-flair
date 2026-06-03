@@ -1,6 +1,6 @@
-# Re-run method reproduction, then refresh split scoring.
-action: submit
+# Final verification complete.
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "Refresh packaged CPU reproduction after aligning standalone evaluation with hidden-region metrics."
+notes: "Verified secondary_claims gym; validation passes and documentation/scoring are aligned."

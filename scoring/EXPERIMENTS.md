@@ -4,4 +4,4 @@
 
 Tests whether an inverse-imaging system can reconstruct plausible missing image content while leaving the observed pixels consistent with the measurement.
 
-The scored methods include a local pseudoinverse baseline, the reproduced restoration method, and three component-removal variants. The component variants are diagnostic baselines for this gym: they test whether reconstruction quality and measurement consistency remain robust when individual restoration controls are removed. In the current results, only the variant that removes measurement consistency shows the expected degradation.
+The experiment is intended to reward improvements in the hidden region while penalizing outputs that alter observed pixels. It is method-agnostic: any solver can be evaluated if it writes reconstructions in the expected output format.
