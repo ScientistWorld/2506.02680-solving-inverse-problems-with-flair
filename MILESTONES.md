@@ -25,5 +25,10 @@
 - Diagnosed the failure as a script entrypoint import-path bug before the method executed.
 - Patched shell entrypoints and package markers; validation passes locally, but no milestone can advance until the rerun completes.
 
+### [2026-06-03 07:50] - none
+- Reviewed failed CPU smoke job `30389d3b-f3b`.
+- Confirmed the pseudoinverse baseline executed and wrote artifacts, but FLAIR failed at startup due to a stale top-level `flair_lite` import.
+- Patched the method import path; no `method_runs` milestone yet because the proposed method has not completed end-to-end.
+
 ## Stop Justification
 - Not stopped.

@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from flair_lite.empirical_flow import EmpiricalOTFlow, calibrate_regularizer
-from flair_lite.solver import FlairConfig, solve_flair
+from method.flair_lite.empirical_flow import EmpiricalOTFlow, calibrate_regularizer
+from method.flair_lite.solver import FlairConfig, solve_flair
 from data.scaled_synthetic.operators import make_operator
 
 

@@ -11,10 +11,12 @@
 
 - No reproduced scores yet. Job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
+- Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
+- Patched `method/run_scaled.py` to import `method.flair_lite.*`; local syntax checks and `python validate.py --reference-only` pass.
 
 ## Remaining
 
-- Rerun the CPU smoke job to verify the baseline, FLAIR method, evaluator, and comparison execute end-to-end.
+- Rerun the CPU smoke job to verify FLAIR, evaluator, and comparison execute end-to-end after the method import fix.
 - Inspect `scoring/scores.json`; if FLAIR does not improve over the pseudoinverse baseline while preserving data consistency, tune the scaled benchmark and solver hyperparameters.
 - If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
 
@@ -22,6 +24,7 @@
 
 - The paper's main SD3.5 setup depends on large/gated Stability AI checkpoints and 768px inference. The public repo also lacks the pixel-space CelebA-HQ experiment code described in Appendix A.9.
 - Job `ce389538-e89` failed with `ModuleNotFoundError: No module named 'data'` when `baseline/run_pseudoinverse.py` was executed as a script. This was an entrypoint packaging bug, now fixed by explicit workspace `PYTHONPATH` and module invocation.
+- Job `30389d3b-f3b` failed with `ModuleNotFoundError: No module named 'flair_lite'` when launching the method. This was a remaining absolute-import bug, now fixed.
 
 ## Deviations from Paper
 
