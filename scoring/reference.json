@@ -3,11 +3,38 @@
     "scaled_pixel_inpainting": {
       "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment.",
       "weight": 1.0,
-      "primary_metric": "ssim",
+      "primary_metric": "hole_ssim",
       "metrics": {
-        "psnr": {"higher_is_better": true, "coefficient": 0.5},
-        "ssim": {"higher_is_better": true, "coefficient": 1.0},
-        "data_mse": {"higher_is_better": false, "coefficient": -1.0}
+        "hole_ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Structural similarity computed only on the hidden inpainting region, so observed pixels cannot dominate the headline score."
+        },
+        "hole_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "PSNR computed only on the hidden inpainting region, measuring recovery of the content the method actually has to infer."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Full-image structural similarity, retained to catch boundary artifacts and global inconsistency."
+        },
+        "psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Full-image PSNR, retained as a secondary reconstruction-quality check."
+        },
+        "hole_hf_l1": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Laplacian L1 error on the hidden region, discouraging oversmoothed or texture-mismatched inpainted content."
+        },
+        "data_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Forward-model residual on observed pixels, enforcing the paper's hard data-consistency constraint."
+        }
       },
       "results": {
         "ddnm": {"type": "baseline", "psnr": 18.31, "ssim": 0.732},
