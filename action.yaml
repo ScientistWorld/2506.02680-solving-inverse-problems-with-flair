@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: added hidden-region inpainting metrics to train/test evaluators, made hole_ssim primary, documented all scoring metrics, and wrote DESIGN_NOTES.md. Notes: no score stubs present; runtime pass should regenerate train/test scores and inspect hole-metric variance."
+notes: "Improvements: added hidden-region inpainting metrics to train/test evaluators, documented all scoring metrics, and wrote DESIGN_NOTES.md. Notes: kept ssim as primary because paper-reported reference results lack benchmark-only hole metrics; no score stubs present."

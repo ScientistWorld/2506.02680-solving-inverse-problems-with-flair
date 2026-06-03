@@ -15,13 +15,13 @@
   - `hole_ssim`
   - `hole_psnr`
   - `hole_hf_l1`
-- Changed `scoring/reference.json` primary metric from full-image `ssim` to `hole_ssim`.
+- Kept full-image `ssim` as the primary metric because the paper-reported `flair` result does not include benchmark-only hidden-region metrics, but gave the hidden-region metrics substantial scoring weight.
 - Added required `description` fields for all nonzero scoring metrics in `scoring/reference.json`.
 - Reweighted metric coefficients so the score emphasizes reconstructing the unobserved hole while still retaining full-image checks and the hard data-consistency constraint.
 
 ## Design Rationale
 
-The first-pass split used different random halves of the same output artifacts, but its headline quality metrics were full-image PSNR/SSIM. For central inpainting, those full-image metrics can be inflated by preserving or copying the observed pixels, even if the method does little useful work inside the missing region. The added hole-only metrics focus the visible train score and held-out test score on the part of the image the method must infer, which makes shortcuts based on observed-pixel preservation easier to detect.
+The first-pass split used different random halves of the same output artifacts, but its quality metrics were full-image PSNR/SSIM. For central inpainting, those full-image metrics can be inflated by preserving or copying the observed pixels, even if the method does little useful work inside the missing region. The added hole-only metrics focus a large part of the visible train score and held-out test score on the part of the image the method must infer, which makes shortcuts based on observed-pixel preservation easier to detect.
 
 The test slice still uses the same artifact interface as the train slice and remains lightweight: it slices and rescales already produced outputs instead of rerunning the method.
 

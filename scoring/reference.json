@@ -3,7 +3,7 @@
     "scaled_pixel_inpainting": {
       "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment.",
       "weight": 1.0,
-      "primary_metric": "hole_ssim",
+      "primary_metric": "ssim",
       "metrics": {
         "hole_ssim": {
           "higher_is_better": true,
