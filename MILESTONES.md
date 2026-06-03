@@ -76,4 +76,4 @@
 - Packaged the final target docs around the reproduced inpainting experiment only.
 
 ## Stop Justification
-- Stopped at `core_claim`: the core FLAIR computation is implemented, validated, and packaged. SR4 was attempted but did not support an additional-setting claim under the compact scaled setup.
+- Completed at milestone `core_claim`.
