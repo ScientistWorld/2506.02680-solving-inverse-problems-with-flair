@@ -1,5 +1,5 @@
-# This iteration submits split scoring to a compute job.
-action: submit
+# Split scoring is complete.
+action: done
 gpus: 0
 test: false
-notes: "Re-run split scoring after replacing shortcut-prone hole_hf_l1 with hole_hf_cosine and strengthening data_mse weighting."
+notes: "Sample-split artifact scoring; 30 train values, 30 test values; train/test weighted scores comparable (flair 15.03/15.44, best visible no_dta 15.43/16.38); no nulls, no saturation, data-consistency ablation penalized."
