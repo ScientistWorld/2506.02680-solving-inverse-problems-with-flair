@@ -47,7 +47,23 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
         gen = torch.Generator(device=args.device).manual_seed(args.seed + idx)
         y = operator.forward(x)
         y = y + args.noise_std * torch.randn(y.shape, generator=gen, device=args.device, dtype=y.dtype)
-        pred = solve_flair(y, operator, flow, cfg, reg_weights, seed=args.seed + 1000 + idx)
+        sample_preds = []
+        for ensemble_idx in range(args.ensemble_size):
+            pred_i = solve_flair(
+                y,
+                operator,
+                flow,
+                cfg,
+                reg_weights,
+                seed=args.seed + 1000 + idx * args.ensemble_size + ensemble_idx,
+            )
+            sample_preds.append(pred_i)
+        pred = torch.stack(sample_preds, dim=0).mean(dim=0).clamp(0.0, 1.0)
+        if hasattr(operator, "project") and args.ensemble_size > 1:
+            try:
+                pred = operator.project(pred, y, steps=cfg.likelihood_steps, lr=cfg.data_lr).detach()
+            except TypeError:
+                pred = operator.project(pred, y).detach()
         preds.append(pred.cpu())
         inputs.append(operator.pseudo_inverse(y).cpu())
         ys.append(y.cpu())
@@ -83,6 +99,7 @@ def main() -> None:
     parser.add_argument("--temperature", type=float, default=0.18)
     parser.add_argument("--noise-std", type=float, default=0.005)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--ensemble-size", type=int, default=1)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--no-dta", action="store_true")
     parser.add_argument("--no-hdc", action="store_true")

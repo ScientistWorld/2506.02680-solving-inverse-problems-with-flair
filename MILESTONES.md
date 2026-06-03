@@ -46,5 +46,10 @@
 - FLAIR improved PSNR over pseudoinverse while matching data consistency, but SSIM remained slightly lower than the baseline.
 - Kept milestone at `method_runs` and increased inpainting difficulty for the next run so the inverse problem has clearer room for a prior-based method.
 
+### [2026-06-03 09:10] - method_runs
+- Reviewed successful harder-mask job `e16ddd5c-fe0`.
+- FLAIR preserved data consistency and slightly improved PSNR, but still underperformed pseudoinverse on SSIM.
+- Added paper-style posterior ensembling for the next run; milestone remains `method_runs`.
+
 ## Stop Justification
 - Not stopped.

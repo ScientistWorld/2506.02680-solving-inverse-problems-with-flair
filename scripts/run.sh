@@ -26,6 +26,7 @@ python -m method.run_scaled \
   --n-steps 20 \
   --regularizer-weight 0.08 \
   --reg-lr 0.35 \
-  --likelihood-steps 4
+  --likelihood-steps 4 \
+  --ensemble-size 4
 bash scripts/evaluate.sh
 python validate.py --compare
