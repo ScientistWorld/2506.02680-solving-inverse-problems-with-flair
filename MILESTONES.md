@@ -29,6 +29,11 @@
 - Kept `ssim` as the declared reference primary metric because it is the paper-reported quality metric, while adding hole metrics as gym diagnostics.
 - Submitting a CPU refresh job to regenerate all score files inside the packaged container.
 
+### [2026-06-03 09:07] - secondary_claims
+- Re-checked the paper's method summary and confirmed the compact implementation still contains the FLAIR computational loop rather than an end-to-end surrogate.
+- Reran `python validate.py --compare`; all scoring and structural checks passed.
+- Left the milestone at `secondary_claims`: the inpainting core claim and hard-data-consistency component claim are supported, while a second inverse-problem setting is not yet successful.
+
 ### [2026-06-03 09:20] - secondary_claims
 - Final verification passed `python validate.py --compare`.
 - Updated method-agnostic documentation to match the shipped inpainting-only gym.

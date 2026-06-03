@@ -3,6 +3,7 @@
 ## What Works
 
 - Read the FLAIR paper and identified the central algorithm: flow-matching variational posterior updates, hard data consistency, calibrated regularizer weighting, and deterministic trajectory adjustment.
+- Continuing audit on 2026-06-03 re-read the paper method summary and checked the shipped implementation against the FLAIR loop. The compact solver preserves the identifiable computational steps: flow velocity regularization, offline calibration, deterministic trajectory adjustment, and separate hard data consistency.
 - Cloned the official released FLAIR repository into `method/official_flair` for provenance. The released code exposes SD3 latent-space inference but not the paper's pixel-space CelebA-HQ branch.
 - Implemented a compact pixel-space FLAIR reproduction in `method/flair_lite` with the paper's actual update structure and a deterministic procedural inverse-problem benchmark.
 - Implemented a pseudoinverse baseline and method-agnostic evaluator with benefit and measurement-consistency metrics.
@@ -31,6 +32,7 @@
 - Job `698e1f26-585` completed the compact inpainting ablation suite and `python validate.py --compare` passed. Current scores: pseudoinverse PSNR 18.78, SSIM 0.655, data MSE 1.1e-6; FLAIR PSNR 22.45, SSIM 0.670, data MSE 0.0; no-DTA PSNR 23.18, SSIM 0.707, data MSE 0.0; no-HDC PSNR 19.53, SSIM 0.339, data MSE 8.21e-3; no-calibration PSNR 22.53, SSIM 0.675, data MSE 0.0.
 - The no-HDC ablation supports a secondary claim: enforcing measurement consistency is necessary to preserve the observed-pixel constraint on this benchmark. The no-DTA and no-calibration variants are negative ablation results on this scaled setting and are not claimed as reproduced component benefits.
 - Fixed the standalone evaluator to emit the hidden-region metrics already used by the train/test evaluators. Existing split scores show the core claim also holds on the hidden region: FLAIR improves hole SSIM from 0.088 to 0.326 on the train slice and from 0.211 to 0.278 on the test slice, with exact data consistency.
+- Final audit reran `python validate.py --compare`; scoring, separation checks, train/test score differentiation, and shared-path checks all passed.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
