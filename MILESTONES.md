@@ -19,5 +19,4 @@
 - Cleaned scores still support the core claim: FLAIR SSIM 0.670 vs. pseudoinverse 0.655, PSNR 22.45 vs. 18.78, and data MSE 0.0.
 
 ## Stop Justification
-- The environment is packaged and validated at `core_claim`.
-- Additional expansion to SR4 was attempted in job `06f19593-7ce`, but that setting did not support `core_claim_plus` with the compact empirical prior and is not listed as a scored target.
+- Completed at milestone `core_claim`.

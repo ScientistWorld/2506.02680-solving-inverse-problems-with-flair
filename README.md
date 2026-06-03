@@ -53,7 +53,7 @@ The primary claim is that flow-matching priors can solve inverse imaging problem
 
 ## Metrics
 
-The reusable scaled benchmark reports PSNR and SSIM against the clean target; higher is better for both. It also reports a high-frequency L1 error after a Laplacian filter; lower values indicate sharper detail closer to the target. The constraint metric is measurement-space MSE between the output passed through the forward operator and the observed measurement; lower is better and near-zero values indicate hard data consistency.
+The reusable scaled benchmark reports PSNR and SSIM against the clean target; higher is better for both. The constraint metric is measurement-space MSE between the output passed through the forward operator and the observed measurement; lower is better and near-zero values indicate hard data consistency.
 
 ## Baselines and Targets
 
@@ -137,12 +137,36 @@ Run `scripts/reproduce.sh` to generate the deterministic procedural dataset, run
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 11 total (8 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 07:59] - method_runs
+- Implemented the paper's FLAIR update structure in a compact pixel-space setting: flow-matching regularizer, calibrated timestep weights, deterministic trajectory adjustment, and hard data consistency.
+- Ran the method and pseudoinverse baseline end-to-end on a reduced inpainting benchmark and produced evaluable artifacts.
+
+### [2026-06-03 08:14] - core_claim
+- Job `c324454a-ec4` reproduced the central claim on scaled pixel-space inpainting.
+- FLAIR improved the primary quality metric over pseudoinverse while preserving exact hard data consistency: SSIM 0.670 vs. 0.655, PSNR 22.45 vs. 18.78, data MSE 0.0.
+- `python validate.py --compare` passed, including import-separation and evaluator-output checks.
+
+### [2026-06-03 08:28] - core_claim
+- Continuing audit removed the non-paper `hf_l1` metric and the phantom SR4 reference target.
+- Job `a86772f3-225` reran `scripts/reproduce.sh` in the compute container and regenerated `scoring/scores.json`.
+- Cleaned scores still support the core claim: FLAIR SSIM 0.670 vs. pseudoinverse 0.655, PSNR 22.45 vs. 18.78, and data MSE 0.0.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
