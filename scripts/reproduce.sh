@@ -33,4 +33,6 @@ bash scripts/method.sh \
   --reg-lr 0.35 \
   --likelihood-steps 4 \
   --ensemble-size 8
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh \
+  --runs outputs/pseudoinverse_scaled outputs/flair_scaled \
+  --names pseudoinverse flair

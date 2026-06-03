@@ -75,7 +75,7 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
             )
             sample_preds.append(pred_i)
         pred = torch.stack(sample_preds, dim=0).mean(dim=0).clamp(0.0, 1.0)
-        if hasattr(operator, "project") and args.ensemble_size > 1:
+        if cfg.use_hdc and hasattr(operator, "project") and args.ensemble_size > 1:
             try:
                 pred = operator.project(pred, y, steps=cfg.likelihood_steps, lr=cfg.data_lr).detach()
             except TypeError:

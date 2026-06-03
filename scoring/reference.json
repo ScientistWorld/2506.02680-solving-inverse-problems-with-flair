@@ -10,8 +10,12 @@
         "data_mse": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
-        "pseudoinverse": {"type": "baseline", "psnr": 18.31, "ssim": 0.732, "data_mse": 0.0},
-        "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831, "data_mse": 0.0}
+        "ddnm": {"type": "baseline", "psnr": 18.31, "ssim": 0.732},
+        "pseudoinverse": {"type": "baseline"},
+        "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831},
+        "flair_no_dta": {"type": "baseline"},
+        "flair_no_hdc": {"type": "baseline"},
+        "flair_no_calibration": {"type": "baseline"}
       }
     }
   }

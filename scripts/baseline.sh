@@ -18,5 +18,23 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-python -m baseline.run_pseudoinverse "$@"
-bash scripts/evaluate.sh
+ORIG_ARGS=("$@")
+OUT_DIR="outputs/pseudoinverse_scaled"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --out)
+      OUT_DIR="$2"
+      shift 2
+      ;;
+    --out=*)
+      OUT_DIR="${1#*=}"
+      shift
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+
+python -m baseline.run_pseudoinverse "${ORIG_ARGS[@]}"
+bash scripts/evaluate.sh --runs "$OUT_DIR" --names pseudoinverse

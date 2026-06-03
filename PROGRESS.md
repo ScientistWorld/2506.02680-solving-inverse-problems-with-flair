@@ -8,6 +8,8 @@
 - Implemented a pseudoinverse baseline and method-agnostic evaluator with benefit and measurement-consistency metrics.
 - Continuing audit on 2026-06-03 found and fixed one scoring-contract issue: the evaluator and reference file previously included `hf_l1`, which was not a paper-reported metric. The benchmark now scores paper-reported PSNR/SSIM plus the data-consistency constraint.
 - The same audit removed `scaled_pixel_sr4` from `scoring/reference.json` because SR4 is not a successful current target and was not present in `scores.json`, `TARGETS.md`, or `EXPERIMENTS.md`.
+- Continuing audit on 2026-06-03 found and fixed a paper-number labeling issue: `scoring/reference.json` previously named the paper's DDNM pixel-space inpainting numbers as `pseudoinverse`. The paper-reported baseline is now named `ddnm`, and the reproduced `pseudoinverse` method remains an unreported local baseline entry.
+- Fixed the `--no-hdc` ablation path so ensemble averaging no longer applies a final hard projection when hard data consistency is disabled.
 
 ## Results
 
@@ -36,7 +38,7 @@
 ## Remaining
 
 - Improve the SR4 task or solver settings before using it as a future expansion target; the current x4 scaled setup is too favorable to bicubic pseudoinverse and too poorly constrained for the compact FLAIR prior.
-- Optional future work: add ablations for no-DTA, no-HDC, and no calibration.
+- Run the submitted inpainting ablation job and check whether no-DTA, no-HDC, or no-calibration results support a higher milestone.
 
 ## Issues
 

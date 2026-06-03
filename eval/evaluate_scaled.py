@@ -10,9 +10,9 @@ from data.scaled_synthetic.operators import make_operator
 from eval.metrics import psnr, ssim_simple
 
 
-def evaluate_run(run_dir: Path, method_name: str):
+def evaluate_run(run_dir: Path, method_name: str, tasks: list[str]):
     results = {}
-    for task in ("inpainting", "sr4"):
+    for task in tasks:
         task_dir = run_dir / task
         if not task_dir.exists():
             continue
@@ -34,8 +34,9 @@ def evaluate_run(run_dir: Path, method_name: str):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--runs", nargs="+", default=["outputs/pseudoinverse_scaled", "outputs/flair_scaled"])
-    parser.add_argument("--names", nargs="+", default=["pseudoinverse", "flair"])
+    parser.add_argument("--runs", nargs="+", required=True, help="Run artifact directories to score.")
+    parser.add_argument("--names", nargs="+", required=True, help="Method names matching --runs.")
+    parser.add_argument("--tasks", nargs="+", default=["inpainting"], help="Declared task artifacts to evaluate.")
     parser.add_argument("--out", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
     if len(args.runs) != len(args.names):
@@ -43,7 +44,7 @@ def main() -> None:
 
     merged = {"experiments": {}}
     for run, name in zip(args.runs, args.names):
-        partial = evaluate_run(Path(run), name)
+        partial = evaluate_run(Path(run), name, args.tasks)
         for exp, payload in partial.items():
             merged["experiments"].setdefault(exp, {"results": {}})
             merged["experiments"][exp]["results"].update(payload["results"])
