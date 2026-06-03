@@ -1,5 +1,8 @@
-action: done
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Continuing audit fixed the scoring contract and job a86772f3-225 validated the cleaned compact FLAIR inpainting reproduction."
+milestone: method_runs
+notes: ""
