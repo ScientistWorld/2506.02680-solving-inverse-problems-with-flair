@@ -61,5 +61,9 @@
 - FLAIR beat pseudoinverse on the primary SSIM metric and PSNR while preserving exact data consistency on scaled inpainting.
 - Kept a caveat: high-frequency L1 is still worse than pseudoinverse, so the next run expands to super-resolution rather than stopping.
 
+### [2026-06-03 09:50] - core_claim
+- Rechecked the workspace-local logs for `7fee552e-ada`; the log, `scoring/scores.json`, and validator comparison agree.
+- Confirmed `scripts/run.sh` is configured for the next expansion run across both scaled inpainting and scaled x4 super-resolution.
+
 ## Stop Justification
 - Not stopped.

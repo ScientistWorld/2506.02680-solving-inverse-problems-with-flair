@@ -19,6 +19,7 @@
 - Job `fb3df924-044` with 4-sample ensembling improved FLAIR to PSNR 21.21, SSIM 0.639, HF-L1 0.130, and exact data MSE 0.0. This is much closer and demonstrates the ensemble procedure helps, but it still does not beat the pseudoinverse baseline's SSIM of 0.655.
 - Increased the submitted ensemble size to 8 samples, matching the paper's Appendix A.11 ensemble setting.
 - Job `7fee552e-ada` reached `core_claim` on scaled inpainting. Pseudoinverse scored PSNR 18.78, SSIM 0.655, HF-L1 0.052, data MSE 1.1e-6. FLAIR with 8-sample ensemble scored PSNR 22.55, SSIM 0.674, HF-L1 0.094, data MSE 0.0. This demonstrates the paper's algorithm improves the primary quality metric and PSNR while satisfying the hard data-consistency constraint. HF-L1 remains worse than pseudoinverse, so there is still room to improve perceptual detail.
+- The `7fee552e-ada` log was rechecked in `/home/user/jobs/7fee552e-ada`; it matches the current `scoring/scores.json` and `python validate.py --compare` reported all structural checks passing.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -29,6 +30,7 @@
 ## Remaining
 
 - Expand the CPU job to also run scaled x4 super-resolution, testing whether the core effect appears on an additional inverse-problem setting.
+- The currently submitted `scripts/run.sh` expands the 8-sample ensemble run to both `inpainting` and `sr4`; a successful SR4 result would move the reproduction to `core_claim_plus`.
 - If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
 
 ## Issues
