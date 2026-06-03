@@ -19,7 +19,18 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
+rm -rf outputs/pseudoinverse_scaled outputs/flair_scaled scoring/scores.json
+
 bash scripts/download.sh
-python -m baseline.run_pseudoinverse
-python -m method.run_scaled
+bash scripts/baseline.sh --tasks inpainting --num-test 4
+bash scripts/method.sh \
+  --tasks inpainting \
+  --num-test 4 \
+  --bank-size 64 \
+  --calibration-size 32 \
+  --n-steps 20 \
+  --regularizer-weight 0.08 \
+  --reg-lr 0.35 \
+  --likelihood-steps 4 \
+  --ensemble-size 8
 bash scripts/evaluate.sh

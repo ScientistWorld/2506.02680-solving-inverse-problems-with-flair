@@ -70,5 +70,10 @@
 - Did not advance to `core_claim_plus`: SR4 underperformed pseudoinverse and did not meet the data-consistency constraint.
 - Patched deterministic seeding for the empirical flow prior and narrowed the next run to revalidate the core inpainting score.
 
+### [2026-06-03 10:20] - core_claim
+- Reviewed successful deterministic rerun `c324454a-ec4`.
+- Confirmed the final `scores.json` again supports the core claim on scaled inpainting: FLAIR improves SSIM and PSNR over pseudoinverse while preserving exact data consistency.
+- Packaged the final target docs around the reproduced inpainting experiment only.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim`: the core FLAIR computation is implemented, validated, and packaged. SR4 was attempted but did not support an additional-setting claim under the compact scaled setup.

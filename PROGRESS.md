@@ -22,6 +22,7 @@
 - The `7fee552e-ada` log was rechecked in `/home/user/jobs/7fee552e-ada`; it matches the current `scoring/scores.json` and `python validate.py --compare` reported all structural checks passing.
 - Job `06f19593-7ce` completed the expanded inpainting+SR4 run, but it does not support `core_claim_plus`. The SR4 pseudoinverse baseline was much stronger than FLAIR (SSIM 0.803 vs. 0.391) and FLAIR did not satisfy the SR4 data-consistency constraint well enough (data MSE 2.8e-3). The inpainting result also regressed relative to `7fee552e-ada`, revealing that the empirical flow noise bank was not seeded and therefore changed across jobs.
 - Patched `method/run_scaled.py` so the empirical flow noise bank and ensemble sampling use deterministic task-specific seeds while measurement noise stays aligned with the baseline.
+- Job `c324454a-ec4` revalidated deterministic scaled inpainting. Pseudoinverse scored PSNR 18.78, SSIM 0.655, HF-L1 0.052, data MSE 1.1e-6. FLAIR scored PSNR 22.45, SSIM 0.670, HF-L1 0.093, data MSE 0.0. This restores the core-claim score file after the failed SR4 expansion and confirms the seeded reproduction is stable enough to package.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -31,9 +32,8 @@
 
 ## Remaining
 
-- Rerun deterministic scaled inpainting so `scoring/scores.json` again reflects the validated core-claim experiment after the failed SR4 expansion overwrote the score file.
-- Improve the SR4 task or solver settings before using it as a `core_claim_plus` target; the current x4 scaled setup is too favorable to bicubic pseudoinverse and too poorly constrained for the compact FLAIR prior.
-- If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
+- Improve the SR4 task or solver settings before using it as a future expansion target; the current x4 scaled setup is too favorable to bicubic pseudoinverse and too poorly constrained for the compact FLAIR prior.
+- Optional future work: add ablations for no-DTA, no-HDC, and no calibration.
 
 ## Issues
 
@@ -47,6 +47,7 @@
 - Job `fb3df924-044` showed that 4-sample ensembling improves PSNR and SSIM substantially, but not enough for the primary SSIM target.
 - Job `7fee552e-ada` reaches the minimum core claim on inpainting, but only one inverse-problem setting has been reproduced so far.
 - Job `06f19593-7ce` ran SR4 successfully as code, but the result is a scientific failure rather than an expanded reproduction. It should not be used to claim `core_claim_plus`.
+- Job `c324454a-ec4` validates the final packaged score. The milestone remains `core_claim` because only one inverse-problem setting supports the paper's central claim.
 
 ## Deviations from Paper
 
