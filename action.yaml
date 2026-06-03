@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added hidden-region inpainting metrics to train/test evaluators, made hole_ssim primary, documented all scoring metrics, and wrote DESIGN_NOTES.md. Notes: no score stubs present; runtime pass should regenerate train/test scores and inspect hole-metric variance."
