@@ -1,6 +1,6 @@
 # Re-run method reproduction, then refresh split scoring.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run compact FLAIR inpainting reproduction, ablations, scoring/scores.json, and refreshed train/test split scores."
+notes: "Fixed fresh-clone script paths and data/downloads ignore handling; no external fetches are needed for the procedural dataset."
