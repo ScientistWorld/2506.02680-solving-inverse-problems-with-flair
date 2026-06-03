@@ -23,7 +23,9 @@ python -m method.run_scaled \
   --num-test 4 \
   --bank-size 64 \
   --calibration-size 32 \
-  --n-steps 16 \
-  --likelihood-steps 3
+  --n-steps 20 \
+  --regularizer-weight 0.08 \
+  --reg-lr 0.35 \
+  --likelihood-steps 4
 bash scripts/evaluate.sh
 python validate.py --compare

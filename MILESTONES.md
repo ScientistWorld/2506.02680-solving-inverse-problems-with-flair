@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -34,6 +34,12 @@
 - Reviewed killed CPU smoke job `792db869-c2f`.
 - Found baseline artifacts but no FLAIR outputs and no Python traceback; scheduler reported the job actor was orphaned.
 - Reduced the submitted smoke workload and added progress logging; milestone remains `none` until FLAIR completes.
+
+### [2026-06-03 08:35] - method_runs
+- Reviewed successful CPU smoke job `9cf72bb9-7f0`.
+- Confirmed FLAIR executed end-to-end on the scaled inpainting benchmark and `scripts/evaluate.sh` wrote `scoring/scores.json`.
+- Did not claim `core_claim`: FLAIR underperformed pseudoinverse on PSNR, SSIM, and high-frequency error.
+- Added exact hard data-consistency projection and gentler regularization settings for the next tuning run.
 
 ## Stop Justification
 - Not stopped.

@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Reduced CPU smoke job: one inpainting setting, four samples, smaller FLAIR bank/steps, evaluate and validate comparison."
+milestone: method_runs
+notes: "Tuning CPU job after method_runs: exact hard data consistency and gentler FLAIR regularization on reduced inpainting."

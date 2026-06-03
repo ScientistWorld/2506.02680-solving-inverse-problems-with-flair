@@ -27,6 +27,12 @@ class InpaintingOperator:
         out[:, self.mask] = y
         return out
 
+    def project(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
+        """Exact hard data-consistency projection for observed pixels."""
+        out = x.clone()
+        out[:, self.mask] = y
+        return out
+
 
 class SuperResolutionOperator:
     def __init__(self, scale: int = 4):
@@ -43,6 +49,18 @@ class SuperResolutionOperator:
 
     def pseudo_inverse(self, y: torch.Tensor) -> torch.Tensor:
         return F.interpolate(y, scale_factor=self.scale, mode="bicubic", align_corners=False)
+
+    def project(self, x: torch.Tensor, y: torch.Tensor, steps: int = 8, lr: float = 0.04) -> torch.Tensor:
+        z = x.detach().clone().requires_grad_(True)
+        opt = torch.optim.SGD([z], lr=lr)
+        for _ in range(steps):
+            loss = (self.forward(z) - y).pow(2).sum()
+            loss.backward()
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            with torch.no_grad():
+                z.clamp_(0.0, 1.0)
+        return z.detach()
 
 
 def make_operator(task: str, size: int):

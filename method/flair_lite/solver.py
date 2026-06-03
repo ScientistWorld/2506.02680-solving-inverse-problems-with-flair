@@ -25,6 +25,11 @@ class FlairConfig:
 def _data_consistency(mu, y, operator, cfg: FlairConfig):
     if not cfg.use_hdc:
         return mu
+    if hasattr(operator, "project"):
+        try:
+            return operator.project(mu, y, steps=cfg.likelihood_steps, lr=cfg.data_lr).detach()
+        except TypeError:
+            return operator.project(mu, y).detach()
     z = mu.detach().clone().requires_grad_(True)
     opt = torch.optim.SGD([z], lr=cfg.data_lr)
     threshold = 1e-4 * y.numel()
@@ -69,4 +74,3 @@ def solve_flair(y, operator, flow: EmpiricalOTFlow, cfg: FlairConfig, reg_weight
             optim_noise = alpha_next * x1_hat + torch.sqrt(torch.clamp(1 - alpha_next * alpha_next, min=0.0)) * fresh
 
     return mu.clamp(0.0, 1.0)
-
