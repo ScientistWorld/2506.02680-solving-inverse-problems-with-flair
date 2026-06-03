@@ -65,5 +65,10 @@
 - Rechecked the workspace-local logs for `7fee552e-ada`; the log, `scoring/scores.json`, and validator comparison agree.
 - Confirmed `scripts/run.sh` is configured for the next expansion run across both scaled inpainting and scaled x4 super-resolution.
 
+### [2026-06-03 10:05] - core_claim
+- Reviewed successful expanded job `06f19593-7ce`.
+- Did not advance to `core_claim_plus`: SR4 underperformed pseudoinverse and did not meet the data-consistency constraint.
+- Patched deterministic seeding for the empirical flow prior and narrowed the next run to revalidate the core inpainting score.
+
 ## Stop Justification
 - Not stopped.

@@ -12,6 +12,14 @@ from method.flair_lite.solver import FlairConfig, solve_flair
 from data.scaled_synthetic.operators import make_operator
 
 
+def _task_seed_offset(task: str) -> int:
+    if task == "inpainting":
+        return 0
+    if task == "sr4":
+        return 100_000
+    return 200_000
+
+
 def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir: Path) -> None:
     size = images.shape[-1]
     print(
@@ -20,7 +28,15 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
         flush=True,
     )
     operator = make_operator(task, size).to(args.device)
-    flow = EmpiricalOTFlow(train[: args.bank_size], torch.randn_like(train[: args.bank_size]), args.temperature).to(args.device)
+    seed_offset = _task_seed_offset(task)
+    bank_gen = torch.Generator(device=args.device).manual_seed(args.seed + seed_offset + 17)
+    bank_noise = torch.randn(
+        train[: args.bank_size].shape,
+        generator=bank_gen,
+        device=args.device,
+        dtype=train.dtype,
+    )
+    flow = EmpiricalOTFlow(train[: args.bank_size], bank_noise, args.temperature).to(args.device)
     timesteps = torch.linspace(1.0, args.ts_min, args.n_steps, device=args.device)
     print("[flair] calibrating regularizer", flush=True)
     reg_weights = calibrate_regularizer(flow, train[: args.calibration_size], timesteps)
@@ -55,7 +71,7 @@ def run_task(task: str, images: torch.Tensor, train: torch.Tensor, args, out_dir
                 flow,
                 cfg,
                 reg_weights,
-                seed=args.seed + 1000 + idx * args.ensemble_size + ensemble_idx,
+                seed=args.seed + seed_offset + 1000 + idx * args.ensemble_size + ensemble_idx,
             )
             sample_preds.append(pred_i)
         pred = torch.stack(sample_preds, dim=0).mean(dim=0).clamp(0.0, 1.0)

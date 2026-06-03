@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Expand to scaled x4 super-resolution in addition to inpainting using the 8-sample FLAIR ensemble."
+notes: "Revalidate deterministic scaled inpainting after seeding the empirical flow prior; SR4 expansion failed scientifically."
