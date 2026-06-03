@@ -17,9 +17,9 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 rm -rf outputs/pseudoinverse_scaled outputs/flair_scaled scoring/scores.json
 
 bash scripts/download.sh
-python -m baseline.run_pseudoinverse --tasks inpainting --num-test 4
+python -m baseline.run_pseudoinverse --tasks inpainting sr4 --num-test 4
 python -m method.run_scaled \
-  --tasks inpainting \
+  --tasks inpainting sr4 \
   --num-test 4 \
   --bank-size 64 \
   --calibration-size 32 \

@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Tuning CPU job with paper-style 8-sample FLAIR ensemble on harder inpainting; evaluate primary SSIM and data consistency."
+milestone: core_claim
+notes: "Expand to scaled x4 super-resolution in addition to inpainting using the 8-sample FLAIR ensemble."

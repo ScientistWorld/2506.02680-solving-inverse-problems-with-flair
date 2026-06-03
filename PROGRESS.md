@@ -18,6 +18,7 @@
 - Added an `--ensemble-size` option to run multiple FLAIR posterior samples per measurement and average them, matching the paper's MMSE-style ensemble procedure in Appendix A.11. The next run uses a 4-sample ensemble.
 - Job `fb3df924-044` with 4-sample ensembling improved FLAIR to PSNR 21.21, SSIM 0.639, HF-L1 0.130, and exact data MSE 0.0. This is much closer and demonstrates the ensemble procedure helps, but it still does not beat the pseudoinverse baseline's SSIM of 0.655.
 - Increased the submitted ensemble size to 8 samples, matching the paper's Appendix A.11 ensemble setting.
+- Job `7fee552e-ada` reached `core_claim` on scaled inpainting. Pseudoinverse scored PSNR 18.78, SSIM 0.655, HF-L1 0.052, data MSE 1.1e-6. FLAIR with 8-sample ensemble scored PSNR 22.55, SSIM 0.674, HF-L1 0.094, data MSE 0.0. This demonstrates the paper's algorithm improves the primary quality metric and PSNR while satisfying the hard data-consistency constraint. HF-L1 remains worse than pseudoinverse, so there is still room to improve perceptual detail.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -27,7 +28,7 @@
 
 ## Remaining
 
-- Rerun the reduced CPU tuning job with 8-sample FLAIR ensembling to test whether the paper's full MMSE-style ensemble improves the primary metric over pseudoinverse while preserving data consistency.
+- Expand the CPU job to also run scaled x4 super-resolution, testing whether the core effect appears on an additional inverse-problem setting.
 - If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
 
 ## Issues
@@ -40,6 +41,7 @@
 - Job `00723276-f90` improved PSNR but not SSIM. The next run changes task difficulty rather than claiming success from a non-primary metric.
 - Job `e16ddd5c-fe0` showed that harder inpainting alone is insufficient; single-sample FLAIR still hurts SSIM on this small empirical prior.
 - Job `fb3df924-044` showed that 4-sample ensembling improves PSNR and SSIM substantially, but not enough for the primary SSIM target.
+- Job `7fee552e-ada` reaches the minimum core claim on inpainting, but only one inverse-problem setting has been reproduced so far.
 
 ## Deviations from Paper
 

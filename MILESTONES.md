@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -55,6 +55,11 @@
 - Reviewed successful 4-sample ensemble job `fb3df924-044`.
 - FLAIR improved PSNR strongly and achieved exact data consistency, but SSIM was still below pseudoinverse.
 - Increased the submitted ensemble to the paper's 8-sample setting; milestone remains `method_runs`.
+
+### [2026-06-03 09:40] - core_claim
+- Reviewed successful 8-sample ensemble job `7fee552e-ada`.
+- FLAIR beat pseudoinverse on the primary SSIM metric and PSNR while preserving exact data consistency on scaled inpainting.
+- Kept a caveat: high-frequency L1 is still worse than pseudoinverse, so the next run expands to super-resolution rather than stopping.
 
 ## Stop Justification
 - Not stopped.
