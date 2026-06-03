@@ -7,6 +7,7 @@ checkpoints/
 *.bin
 *.npy
 *.npz
+!data/scaled_synthetic/synthetic_faces.npz
 *.h5
 *.hdf5
 *.pkl
