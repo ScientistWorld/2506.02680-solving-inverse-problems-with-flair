@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the FLAIR paper and identified the central algorithm: flow-matching variational posterior updates, hard data consistency, calibrated regularizer weighting, and deterministic trajectory adjustment.
+- Cloned the official released FLAIR repository into `method/official_flair` for provenance. The released code exposes SD3 latent-space inference but not the paper's pixel-space CelebA-HQ branch.
+- Implemented a compact pixel-space FLAIR reproduction in `method/flair_lite` with the paper's actual update structure and a deterministic procedural inverse-problem benchmark.
+- Implemented a pseudoinverse baseline and method-agnostic evaluator with benefit and measurement-consistency metrics.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first submitted job will run `scripts/reproduce.sh` and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first container job to verify the method executes end-to-end.
+- Inspect `scoring/scores.json`; if FLAIR does not improve over the pseudoinverse baseline while preserving data consistency, tune the scaled benchmark and solver hyperparameters.
+- If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper's main SD3.5 setup depends on large/gated Stability AI checkpoints and 768px inference. The public repo also lacks the pixel-space CelebA-HQ experiment code described in Appendix A.9.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper data/model: FFHQ/DIV2K or CelebA-HQ with SD3.5 or a released pixel-space flow model. Substitution: deterministic 32x32 synthetic face-like images and an empirical OT flow-matching prior over a calibration bank. Reason: the SD3.5 setup is too large/gated for the first executable benchmark, and the released repo does not include the pixel-space model branch. The solver still implements FLAIR's computational steps: flow velocity regularizer, calibrated timestep weights, DTA, and hard data consistency.
+- Paper super-resolution task: x8 on 256px or 768px images. Substitution: x4 on 32x32 images. Reason: x8 would leave only 4x4 measurements and make the scaled task poorly conditioned at this image size.

@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 07:00] - none
+- Read the paper and identified FLAIR's core algorithm and evaluation targets.
+- Cloned the official FLAIR code and implemented a compact scaled pixel-space reproduction path.
+- Prepared scripts and scoring; first job still needs to run before claiming `method_runs`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

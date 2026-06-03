@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/download.sh
+python baseline/run_pseudoinverse.py
+python method/run_scaled.py
+bash scripts/evaluate.sh

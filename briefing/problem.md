@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Recover a clean image from an incomplete or degraded observation, such as a masked image or a low-resolution image, when the forward measurement operator is ill-posed and many clean images could explain the same observation.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Strong image priors can restore plausible fine details in difficult inverse problems, but useful restorations must also remain consistent with the actual measurements. A good solver should improve perceptual quality without hallucinating content that contradicts the observed pixels or low-resolution measurements.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful method produces high-quality reconstructions with strong similarity to the held-out clean image, preserves measurement consistency under the known forward operator, and works across at least inpainting and super-resolution settings.
