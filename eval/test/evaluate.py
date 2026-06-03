@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 from data.scaled_synthetic.operators import make_operator
-from eval.metrics import high_frequency_l1, psnr, ssim_simple
+from eval.metrics import high_frequency_cosine, psnr, ssim_simple
 
 
 SLICE = "test"
@@ -135,7 +135,7 @@ def _region_metrics(task: str, pred: torch.Tensor, target: torch.Tensor, operato
     return {
         "hole_psnr": psnr(pred_hole, target_hole),
         "hole_ssim": ssim_simple(pred_hole, target_hole),
-        "hole_hf_l1": high_frequency_l1(pred_hole, target_hole),
+        "hole_hf_cosine": high_frequency_cosine(pred_hole, target_hole),
     }
 
 

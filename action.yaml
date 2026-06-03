@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing output artifacts to populate split scores."
+notes: "Re-run split scoring after replacing shortcut-prone hole_hf_l1 with hole_hf_cosine and strengthening data_mse weighting."

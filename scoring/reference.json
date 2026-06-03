@@ -25,14 +25,14 @@
           "coefficient": 0.2,
           "description": "Full-image PSNR, retained as a secondary reconstruction-quality check."
         },
-        "hole_hf_l1": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Laplacian L1 error on the hidden region, discouraging oversmoothed or texture-mismatched inpainted content."
+        "hole_hf_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Cosine alignment of hidden-region Laplacian edge maps, rewarding structural detail without giving blank or oversmoothed holes a low-error shortcut."
         },
         "data_mse": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": -250.0,
           "description": "Forward-model residual on observed pixels, enforcing the paper's hard data-consistency constraint."
         }
       },
