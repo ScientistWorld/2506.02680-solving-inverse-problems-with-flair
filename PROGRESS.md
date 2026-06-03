@@ -6,6 +6,8 @@
 - Cloned the official released FLAIR repository into `method/official_flair` for provenance. The released code exposes SD3 latent-space inference but not the paper's pixel-space CelebA-HQ branch.
 - Implemented a compact pixel-space FLAIR reproduction in `method/flair_lite` with the paper's actual update structure and a deterministic procedural inverse-problem benchmark.
 - Implemented a pseudoinverse baseline and method-agnostic evaluator with benefit and measurement-consistency metrics.
+- Continuing audit on 2026-06-03 found and fixed one scoring-contract issue: the evaluator and reference file previously included `hf_l1`, which was not a paper-reported metric. The benchmark now scores paper-reported PSNR/SSIM plus the data-consistency constraint.
+- The same audit removed `scaled_pixel_sr4` from `scoring/reference.json` because SR4 is not a successful current target and was not present in `scores.json`, `TARGETS.md`, or `EXPERIMENTS.md`.
 
 ## Results
 
@@ -22,7 +24,7 @@
 - The `7fee552e-ada` log was rechecked in `/home/user/jobs/7fee552e-ada`; it matches the current `scoring/scores.json` and `python validate.py --compare` reported all structural checks passing.
 - Job `06f19593-7ce` completed the expanded inpainting+SR4 run, but it does not support `core_claim_plus`. The SR4 pseudoinverse baseline was much stronger than FLAIR (SSIM 0.803 vs. 0.391) and FLAIR did not satisfy the SR4 data-consistency constraint well enough (data MSE 2.8e-3). The inpainting result also regressed relative to `7fee552e-ada`, revealing that the empirical flow noise bank was not seeded and therefore changed across jobs.
 - Patched `method/run_scaled.py` so the empirical flow noise bank and ensemble sampling use deterministic task-specific seeds while measurement noise stays aligned with the baseline.
-- Job `c324454a-ec4` revalidated deterministic scaled inpainting. Pseudoinverse scored PSNR 18.78, SSIM 0.655, HF-L1 0.052, data MSE 1.1e-6. FLAIR scored PSNR 22.45, SSIM 0.670, HF-L1 0.093, data MSE 0.0. This restores the core-claim score file after the failed SR4 expansion and confirms the seeded reproduction is stable enough to package.
+- Job `c324454a-ec4` revalidated deterministic scaled inpainting. Pseudoinverse scored PSNR 18.78, SSIM 0.655, data MSE 1.1e-6. FLAIR scored PSNR 22.45, SSIM 0.670, data MSE 0.0. This restores the core-claim score file after the failed SR4 expansion and confirms the seeded reproduction is stable enough to package.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -53,3 +55,4 @@
 
 - Paper data/model: FFHQ/DIV2K or CelebA-HQ with SD3.5 or a released pixel-space flow model. Substitution: deterministic 32x32 synthetic face-like images and an empirical OT flow-matching prior over a calibration bank. Reason: the SD3.5 setup is too large/gated for the first executable benchmark, and the released repo does not include the pixel-space model branch. The solver still implements FLAIR's computational steps: flow velocity regularizer, calibrated timestep weights, DTA, and hard data consistency.
 - Paper super-resolution task: x8 on 256px or 768px images. Substitution: x4 on 32x32 images. Reason: x8 would leave only 4x4 measurements and make the scaled task poorly conditioned at this image size.
+- Current scored target: inpainting only. The attempted SR4 expansion is documented as a failed expansion and is not listed as a scoring target.

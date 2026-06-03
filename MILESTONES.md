@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -14,5 +14,5 @@
 - `python validate.py --compare` passed, including import-separation and evaluator-output checks.
 
 ## Stop Justification
-- The environment is packaged and validated at `core_claim`.
-- Additional expansion to SR4 was attempted in job `06f19593-7ce`, but that setting did not support `core_claim_plus` with the compact empirical prior.
+- Continuing audit reset the claimed milestone to `method_runs`.
+- A compute-container validation job is needed after fixing the scoring contract to restore `core_claim`.

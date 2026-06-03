@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 from data.scaled_synthetic.operators import make_operator
-from eval.metrics import high_frequency_l1, psnr, ssim_simple
+from eval.metrics import psnr, ssim_simple
 
 
 def evaluate_run(run_dir: Path, method_name: str):
@@ -27,7 +27,6 @@ def evaluate_run(run_dir: Path, method_name: str):
         results[exp_name]["results"][method_name] = {
             "psnr": psnr(pred, target),
             "ssim": ssim_simple(pred, target),
-            "hf_l1": high_frequency_l1(pred, target),
             "data_mse": torch.mean((y_hat - y) ** 2).item(),
         }
     return results

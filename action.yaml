@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Reproduced the core FLAIR claim on scaled pixel-space inpainting; packaged scripts, evaluator, scores, and documentation are validated."
+test: true
+milestone: method_runs
+notes: "CPU container audit: rerun the compact FLAIR inpainting reproduction after removing the non-paper hf_l1 metric, regenerate scores.json, and validate the scoring contract."

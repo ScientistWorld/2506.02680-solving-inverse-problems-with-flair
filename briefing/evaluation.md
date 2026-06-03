@@ -2,7 +2,7 @@
 
 ## Metrics
 
-The reusable scaled benchmark reports PSNR and SSIM against the clean target; higher is better for both. It also reports a high-frequency L1 error after a Laplacian filter; lower values indicate sharper detail closer to the target. The constraint metric is measurement-space MSE between the output passed through the forward operator and the observed measurement; lower is better and near-zero values indicate hard data consistency.
+The reusable scaled benchmark reports PSNR and SSIM against the clean target; higher is better for both. The constraint metric is measurement-space MSE between the output passed through the forward operator and the observed measurement; lower is better and near-zero values indicate hard data consistency.
 
 ## Baselines and Targets
 

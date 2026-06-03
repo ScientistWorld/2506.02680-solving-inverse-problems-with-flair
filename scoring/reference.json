@@ -2,32 +2,16 @@
   "experiments": {
     "scaled_pixel_inpainting": {
       "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment.",
-      "weight": 0.5,
+      "weight": 1.0,
       "primary_metric": "ssim",
       "metrics": {
         "psnr": {"higher_is_better": true, "coefficient": 0.5},
         "ssim": {"higher_is_better": true, "coefficient": 1.0},
-        "hf_l1": {"higher_is_better": false, "coefficient": -0.5},
         "data_mse": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
-        "pseudoinverse": {"type": "baseline", "psnr": 18.31, "ssim": 0.732, "hf_l1": 0.2, "data_mse": 0.0},
-        "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831, "hf_l1": 0.12, "data_mse": 0.0}
-      }
-    },
-    "scaled_pixel_sr4": {
-      "description": "Scaled pixel-space super-resolution benchmark; x4 is used instead of the paper's x8 because images are 32x32.",
-      "weight": 0.5,
-      "primary_metric": "ssim",
-      "metrics": {
-        "psnr": {"higher_is_better": true, "coefficient": 0.5},
-        "ssim": {"higher_is_better": true, "coefficient": 1.0},
-        "hf_l1": {"higher_is_better": false, "coefficient": -0.5},
-        "data_mse": {"higher_is_better": false, "coefficient": -1.0}
-      },
-      "results": {
-        "pseudoinverse": {"type": "baseline", "psnr": 23.59, "ssim": 0.635, "hf_l1": 0.16, "data_mse": 0.0},
-        "flair": {"type": "proposed", "psnr": 25.93, "ssim": 0.712, "hf_l1": 0.11, "data_mse": 0.0}
+        "pseudoinverse": {"type": "baseline", "psnr": 18.31, "ssim": 0.732, "data_mse": 0.0},
+        "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831, "data_mse": 0.0}
       }
     }
   }

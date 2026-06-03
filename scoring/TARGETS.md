@@ -3,6 +3,6 @@
 ## Primary: scaled_pixel_inpainting
 
 Tests restoration quality when a central region is missing from the observed image.
-- **Metrics**: `ssim` and `psnr` (higher is better), `hf_l1` (lower is better)
+- **Metrics**: `ssim` and `psnr` (higher is better)
 - **Constraint**: `data_mse` must remain low so observed pixels are preserved.
 - **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`.
