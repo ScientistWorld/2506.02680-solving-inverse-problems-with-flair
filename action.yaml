@@ -1,5 +1,6 @@
-# Split scoring is complete.
-action: done
+# Re-run method reproduction, then refresh split scoring.
+action: submit
 gpus: 0
 test: false
-notes: "Sample-split artifact scoring; 30 train values, 30 test values; train/test weighted scores comparable (flair 15.03/15.44, best visible no_dta 15.43/16.38); no nulls, no saturation, data-consistency ablation penalized."
+milestone: secondary_claims
+notes: "Run compact FLAIR inpainting reproduction, ablations, scoring/scores.json, and refreshed train/test split scores."
