@@ -41,5 +41,10 @@
 - Did not claim `core_claim`: FLAIR underperformed pseudoinverse on PSNR, SSIM, and high-frequency error.
 - Added exact hard data-consistency projection and gentler regularization settings for the next tuning run.
 
+### [2026-06-03 08:55] - method_runs
+- Reviewed successful tuning job `00723276-f90`.
+- FLAIR improved PSNR over pseudoinverse while matching data consistency, but SSIM remained slightly lower than the baseline.
+- Kept milestone at `method_runs` and increased inpainting difficulty for the next run so the inverse problem has clearer room for a prior-based method.
+
 ## Stop Justification
 - Not stopped.

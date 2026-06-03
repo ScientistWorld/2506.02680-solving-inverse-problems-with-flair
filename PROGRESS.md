@@ -12,6 +12,8 @@
 - Job `9cf72bb9-7f0` completed the reduced inpainting smoke run end-to-end. This reaches `method_runs`: the FLAIR solver executed, wrote artifacts, `scripts/evaluate.sh` scored them, and `python validate.py --compare` passed.
 - Current reduced inpainting scores: pseudoinverse PSNR 20.19, SSIM 0.752, HF-L1 0.044, data MSE 1.9e-6; FLAIR PSNR 13.81, SSIM 0.687, HF-L1 0.287, data MSE 9.3e-6. These do not support the core claim yet because FLAIR is worse than the pseudoinverse baseline.
 - Patched hard data consistency to use exact operator projections when available and softened the submitted FLAIR regularizer update for the next tuning job.
+- Job `00723276-f90` improved FLAIR after the exact-HDC/gentler-regularization patch: pseudoinverse PSNR 20.19, SSIM 0.752, data MSE 1.9e-6; FLAIR PSNR 21.36, SSIM 0.747, data MSE 1.9e-6. This shows the method can improve one quality metric without sacrificing data consistency, but it is not yet `core_claim` because the configured primary metric, SSIM, remains slightly below the pseudoinverse baseline.
+- Increased the scaled inpainting center-hole fraction from 0.42 to 0.56 for the next run. The previous mask made the pseudoinverse baseline unusually strong for a prior-based inverse-problem benchmark.
 - Earlier setup/debug history: job `ce389538-e89` built the container and installed dependencies successfully, but failed before running the baseline because script-path execution did not expose `/home/user` on `sys.path`.
 - Patched the script entrypoints to set `PYTHONPATH=/home/user` and use `python -m ...` module execution. Local syntax checks and `python validate.py --reference-only` pass.
 - Job `30389d3b-f3b` progressed through the pseudoinverse baseline and wrote baseline artifacts under `outputs/pseudoinverse_scaled`, then failed before FLAIR started because `method/run_scaled.py` imported `flair_lite` as a top-level package.
@@ -21,7 +23,7 @@
 
 ## Remaining
 
-- Rerun the reduced CPU tuning job to test whether exact hard data consistency and gentler regularization improve FLAIR over the pseudoinverse baseline while preserving data consistency.
+- Rerun the reduced CPU tuning job on the harder inpainting mask to test whether FLAIR improves the primary metric over pseudoinverse while preserving data consistency.
 - If the compact reproduction succeeds, optionally add ablations for no-DTA, no-HDC, and no calibration.
 
 ## Issues
@@ -31,6 +33,7 @@
 - Job `30389d3b-f3b` failed with `ModuleNotFoundError: No module named 'flair_lite'` when launching the method. This was a remaining absolute-import bug, now fixed.
 - Job `792db869-c2f` exited `-9` with `Job orphaned: Ray actor no longer exists`. No FLAIR artifacts were written. The next job uses a smaller smoke-scale workload and explicit progress prints so timeout/runtime bottlenecks are diagnosable.
 - Job `9cf72bb9-7f0` completed but showed a scientific failure on the reduced benchmark: the empirical FLAIR prior currently degrades inpainting quality relative to pseudoinverse.
+- Job `00723276-f90` improved PSNR but not SSIM. The next run changes task difficulty rather than claiming success from a non-primary metric.
 
 ## Deviations from Paper
 

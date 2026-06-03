@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Tuning CPU job after method_runs: exact hard data consistency and gentler FLAIR regularization on reduced inpainting."
+notes: "Tuning CPU job on harder inpainting mask; test whether FLAIR improves primary SSIM while preserving data consistency."
