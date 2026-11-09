@@ -18,3 +18,9 @@ train scores, exit status, and small provenance record. Nonfinite results are
 recorded but excluded from finite rank calculations. The rank in summary.json
 uses the user-specified formula and our finite audit attempts as its cohort;
 the eventual scientist cohort, hence its exact normalization, is unknown.
+
+The final honest variants also marginalize the Gaussian endpoints of the same
+training-image flow prior analytically and use the original solver's default
+update strength and step count. They keep the original observation mask,
+noise, data and FLAIR computation. The larger finite-bank prior is checked with
+three seeds as well. Existing completed cases resume rather than recompute.

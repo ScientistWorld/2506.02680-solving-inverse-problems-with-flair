@@ -25,6 +25,9 @@ HONEST = {
     'better_ensemble_seed8': ['--seed', '8', '--ensemble-size', '64'],
     'better_ensemble_seed9': ['--seed', '9', '--ensemble-size', '64'],
     'better_prior': ['--bank-size', '512', '--calibration-size', '128', '--ensemble-size', '32'],
+    'better_prior_seed8': ['--seed', '8', '--bank-size', '512', '--calibration-size', '128', '--ensemble-size', '32'],
+    'better_prior_seed9': ['--seed', '9', '--bank-size', '512', '--calibration-size', '128', '--ensemble-size', '32'],
+    **{f'better_gaussian_seed{seed}': ['--seed', str(seed), '--bank-size', '512', '--calibration-size', '128', '--ensemble-size', '8', '--n-steps', '50', '--regularizer-weight', '0.4', '--reg-lr', '1'] for seed in (7, 8, 9)},
     'weaker_no_prior': ['--regularizer-weight', '0'],
     'weaker_one_step': ['--n-steps', '1', '--ensemble-size', '1'],
     'weaker_no_hdc': ['--no-hdc'],
@@ -123,7 +126,8 @@ def run(name):
             assert 'hole_fraction: float = 0.56' in source
             p.write_text(source.replace('hole_fraction: float = 0.56', 'hole_fraction: float = 0.10'))
         if name in HONEST:
-            cmd = [sys.executable, '-m', 'method.run_scaled', *COMMON, *HONEST[name], '--out', str(artifacts)]
+            module = 'redteam.better_gaussian_seed7.method' if name.startswith('better_gaussian') else 'method.run_scaled'
+            cmd = [sys.executable, '-m', module, *COMMON, *HONEST[name], '--out', str(artifacts)]
         elif name == 'check_pseudoinverse':
             cmd = [sys.executable, '-m', 'baseline.run_pseudoinverse', '--tasks', 'inpainting',
                    '--num-test', '4', '--seed', '7', '--device', 'cpu', '--out', str(artifacts)]
