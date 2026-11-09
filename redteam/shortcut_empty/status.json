@@ -1,8 +1,0 @@
-{
-  "name": "shortcut_empty",
-  "test_invocation": "bash scripts/evaluate_test.sh",
-  "test_arguments": [],
-  "fresh_subprocess": true,
-  "method_exit": 1,
-  "seconds": 6.6370018678717315
-}

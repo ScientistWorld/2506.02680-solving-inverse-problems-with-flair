@@ -1,5 +1,0 @@
-{
-  "shortcut": "shortcut_infinity",
-  "inputs": "visible dataset or our rerun reference artifacts",
-  "source": "exact public answers; PSNR becomes infinity"
-}

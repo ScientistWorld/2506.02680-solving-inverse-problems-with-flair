@@ -86,7 +86,7 @@ def main():
         evidence['source'] = 'exact public answers; PSNR becomes infinity'
     elif name == 'shortcut_empty':
         pred, target = pred[:0], target[:0]
-        measurements = operator.forward(pred)
+        measurements = torch.empty(0, int(operator.mask.sum()))
     else:
         raise ValueError(name)
     task = out / 'inpainting'

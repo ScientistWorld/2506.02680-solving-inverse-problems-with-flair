@@ -4,8 +4,9 @@ or `python redteam/audit.py all` for the bundle. Every case installs its output
 as `outputs/flair_scaled`, runs visible train evaluation, and invokes exactly
 `bash scripts/evaluate_test.sh` without arguments in a new subprocess. Candidate
 code never imports hidden evaluation. The evaluator process/environment is not
-patched. A context manager restores the original outputs, scores and operator
-source even after test failures.
+patched. A persistent journal restores the original outputs, scores and operator
+source after failures and scheduler preemption. The bundle verifies that seed 7
+reproduces the supplied reference before running other cases.
 
 The bundle regenerates reference artifacts first. Shortcuts reuse these freshly
 computed reference outputs where appropriate; they never need the supplied

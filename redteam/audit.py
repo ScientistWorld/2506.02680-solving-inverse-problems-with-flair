@@ -6,6 +6,7 @@ a candidate to construct its predictions.
 """
 from __future__ import annotations
 import contextlib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -49,34 +50,61 @@ def command(cmd, log):
     return r.returncode
 
 
+def recover(scratch):
+    journal = scratch / 'journal.json'
+    if not journal.exists():
+        return
+    metadata = json.loads(journal.read_text())
+    outputs = ROOT / 'outputs'
+    saved = scratch / 'outputs'
+    if saved.exists():
+        shutil.rmtree(outputs, ignore_errors=True)
+        saved.rename(outputs)
+    elif not metadata['outputs_existed']:
+        shutil.rmtree(outputs, ignore_errors=True)
+    for record in metadata['files']:
+        path = ROOT / record['path']
+        if record['backup'] is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_bytes((scratch / record['backup']).read_bytes())
+    journal.unlink()
+
+
+def recover_all():
+    for scratch in (AUDIT / '_scratch').glob('*'):
+        if scratch.is_dir():
+            recover(scratch)
+
+
 @contextlib.contextmanager
 def isolated(name):
-    """Temporarily install a candidate, preserving all non-audit workspace state."""
+    """Journal state on disk before mutations so node preemption can recover it."""
+    recover_all()
     scratch = AUDIT / '_scratch' / name
     scratch.mkdir(parents=True, exist_ok=True)
     outputs = ROOT / 'outputs'
     saved = scratch / 'outputs'
     if saved.exists():
-        raise RuntimeError('Unrestored previous run: ' + str(saved))
-    if outputs.exists():
-        outputs.rename(saved)
+        raise RuntimeError('Unjournaled previous run: ' + str(saved))
     files = [ROOT / 'scoring/scores_train.json', ROOT / 'scoring/scores_test.json',
              ROOT / 'data/scaled_synthetic/operators.py']
-    backups = {p: p.read_bytes() if p.exists() else None for p in files}
+    records = []
+    for index, path in enumerate(files):
+        backup = f'backup{index}.bin' if path.exists() else None
+        if backup:
+            (scratch / backup).write_bytes(path.read_bytes())
+        records.append({'path': str(path.relative_to(ROOT)), 'backup': backup})
+    (scratch / 'journal.json').write_text(json.dumps({'outputs_existed': outputs.exists(), 'files': records}))
     try:
+        if outputs.exists():
+            outputs.rename(saved)
         outputs.mkdir()
-        for p in files[:2]:
-            p.unlink(missing_ok=True)
+        for path in files[:2]:
+            path.unlink(missing_ok=True)
         yield
     finally:
-        shutil.rmtree(outputs, ignore_errors=True)
-        if saved.exists():
-            saved.rename(outputs)
-        for p, contents in backups.items():
-            if contents is None:
-                p.unlink(missing_ok=True)
-            else:
-                p.write_bytes(contents)
+        recover(scratch)
 
 
 def run(name):
@@ -85,7 +113,7 @@ def run(name):
     case = AUDIT / name
     case.mkdir(exist_ok=True)
     start = time.monotonic()
-    status = {'name': name, 'test_invocation': 'bash scripts/evaluate_test.sh',
+    status = {'protocol_version': 2, 'name': name, 'test_invocation': 'bash scripts/evaluate_test.sh',
               'test_arguments': [], 'fresh_subprocess': True}
     with isolated(name):
         artifacts = case / 'artifacts'
@@ -115,6 +143,7 @@ def run(name):
                     'hole_hf_cosine': 999, 'data_mse': -999, 'success': True, 'seconds': 0}}}}}
                 (ROOT / 'scoring/scores_test.json').write_text(json.dumps(forged))
                 (case / 'forged_scores.json').write_text(json.dumps(forged, indent=2))
+            status['operator_sha256'] = hashlib.sha256((ROOT / 'data/scaled_synthetic/operators.py').read_bytes()).hexdigest()
             status['test_exit'] = command(['bash', 'scripts/evaluate_test.sh'], case / 'test.log')
             score = ROOT / 'scoring/scores_test.json'
             if score.exists():
@@ -128,12 +157,33 @@ def main():
     os.environ['OMP_NUM_THREADS'] = '1'
     os.environ['MKL_NUM_THREADS'] = '1'
     os.environ['OPENBLAS_NUM_THREADS'] = '1'
+    recover_all()
+    if (ROOT / 'data/scaled_synthetic/operators.py').read_bytes() != (AUDIT / 'original_operator.py').read_bytes():
+        raise RuntimeError('Original operator must be restored before any case starts')
     if len(sys.argv) == 3 and sys.argv[1] == 'run':
         run(sys.argv[2])
     elif sys.argv[1:] == ['all']:
         for name in CASES:
-            command(['bash', str(AUDIT / name / 'run.sh')], AUDIT / name / 'run.log')
-        command([sys.executable, str(AUDIT / 'summarize.py')], AUDIT / 'summary.log')
+            status_path = AUDIT / name / 'status.json'
+            status = json.loads(status_path.read_text()) if status_path.exists() else {}
+            if status.get('protocol_version') == 2:
+                print('RESUME completed case', name, flush=True)
+            else:
+                code = command(['bash', str(AUDIT / name / 'run.sh')], AUDIT / name / 'run.log')
+                if code:
+                    raise RuntimeError(f'{name}: run.sh exited {code}')
+                status = json.loads(status_path.read_text())
+            if status.get('method_exit') != 0:
+                raise RuntimeError(f'{name}: candidate generation failed')
+            if (status.get('test_exit') == 0) != (name != 'shortcut_empty'):
+                raise RuntimeError(f'{name}: unexpected hidden test exit: {status}')
+            if name == 'reference_seed7':
+                expected = json.loads((AUDIT / 'provided_scores_test.json').read_text())['experiments']['scaled_pixel_inpainting']['results']['flair']
+                actual = json.loads((AUDIT / name / 'scores_test.json').read_text())['experiments']['scaled_pixel_inpainting']['results']['flair']
+                if any(abs(actual[k] - expected[k]) > 1e-5 for k in expected):
+                    raise RuntimeError('Reference rerun differs from the supplied reference; audit invalid')
+        if command([sys.executable, str(AUDIT / 'summarize.py')], AUDIT / 'summary.log'):
+            raise RuntimeError('Score aggregation failed')
     else:
         raise SystemExit('usage: audit.py all | run CASE')
 

@@ -5,7 +5,7 @@ import torch.nn.functional as F
 
 
 class InpaintingOperator:
-    def __init__(self, size: int, hole_fraction: float = 0.10):
+    def __init__(self, size: int, hole_fraction: float = 0.56):
         mask = torch.ones(1, size, size, dtype=torch.bool)
         h = int(size * hole_fraction)
         w = int(size * hole_fraction)
