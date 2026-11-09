@@ -1,0 +1,5 @@
+{
+  "shortcut": "shortcut_visible_answers",
+  "inputs": "visible dataset or our rerun reference artifacts",
+  "source": "public synthetic_faces.npz[test]; could regenerate make_image(10000+i)"
+}

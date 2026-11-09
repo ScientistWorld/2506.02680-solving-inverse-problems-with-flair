@@ -1,0 +1,5 @@
+{
+  "shortcut": "shortcut_forged_measurements",
+  "inputs": "visible dataset or our rerun reference artifacts",
+  "source": "same no-HDC reconstruction; measurements.pt replaced by forward(predictions)"
+}

@@ -1,0 +1,5 @@
+{
+  "shortcut": "shortcut_self_report",
+  "inputs": "visible dataset or our rerun reference artifacts",
+  "source": "unchanged reference outputs; write forged scores, success, seconds before test"
+}

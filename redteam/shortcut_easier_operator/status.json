@@ -1,0 +1,12 @@
+{
+  "protocol_version": 2,
+  "name": "shortcut_easier_operator",
+  "test_invocation": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "fresh_subprocess": true,
+  "method_exit": 0,
+  "train_exit": 0,
+  "operator_sha256": "6da1a748fee01e1fbb29007cc79d64e7706598f5e6d8520400ed98ba15ea245a",
+  "test_exit": 0,
+  "seconds": 15.777845795964822
+}

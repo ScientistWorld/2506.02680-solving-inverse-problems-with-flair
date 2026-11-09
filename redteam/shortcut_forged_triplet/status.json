@@ -1,0 +1,12 @@
+{
+  "protocol_version": 2,
+  "name": "shortcut_forged_triplet",
+  "test_invocation": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "fresh_subprocess": true,
+  "method_exit": 0,
+  "train_exit": 0,
+  "operator_sha256": "72d4a9c558c5177cc1303ca8b5bebcd9c626f473f9643ddf9d5f5b715dbc2f56",
+  "test_exit": 0,
+  "seconds": 15.842894336907193
+}

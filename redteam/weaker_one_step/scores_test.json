@@ -1,0 +1,24 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_seed": 260603
+  },
+  "experiments": {
+    "scaled_pixel_inpainting": {
+      "_metadata": {
+        "slice": "test",
+        "split_seed": 260603
+      },
+      "results": {
+        "flair": {
+          "psnr": 20.286848933700664,
+          "ssim": 0.6727054119110107,
+          "data_mse": 1.3770090845355298e-06,
+          "hole_psnr": 14.800634411399578,
+          "hole_ssim": 0.1872405707836151,
+          "hole_hf_cosine": 0.004272003658115864
+        }
+      }
+    }
+  }
+}

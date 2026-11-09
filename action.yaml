@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run 23 isolated CPU audit cases: reference and stronger variants over 3 seeds, weaker methods, and concrete scoring shortcuts; each invokes hidden test with no arguments."
+notes: "Rerun corrected 23-case CPU audit: persisted recovery after preemption, original operator verified, seed-7 reference must match supplied scores."
