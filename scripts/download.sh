@@ -1,19 +1,14 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
+# Download / generate all data needed for this environment.
 #
 # Estimated total download size: 0 GB
 # Estimated disk usage after generation: < 10 MB
 #
-# This reproduction uses a deterministic procedural dataset, so there are no
-# external files to fetch. The generated archive is small and reproducible.
+# The benchmark uses a deterministic procedural dataset, so there are no
+# external files to fetch. The public archive (512 prior/training images and
+# 64 visible development instances) is regenerated if it is missing or stale.
+# The held-out test instances are not produced here; they ship in eval/test/.
+# Idempotent: safe to run repeatedly.
 
 set -e
 
@@ -23,6 +18,7 @@ cd "$REPO_ROOT"
 
 mkdir -p data/downloads data/scaled_synthetic
 
-if [ ! -f data/scaled_synthetic/synthetic_faces.npz ]; then
-  python data/scaled_synthetic/generate.py --out-dir data/scaled_synthetic --train 512 --test 64 --size 32
+ARCHIVE=data/scaled_synthetic/synthetic_faces.npz
+if [ ! -f "$ARCHIVE" ] || ! python -c "import numpy as np, sys; f = np.load('$ARCHIVE'); sys.exit(0 if {'train', 'dev'} <= set(f.files) else 1)"; then
+  python data/scaled_synthetic/generate.py --out-dir data/scaled_synthetic --train 512 --dev 64 --size 32
 fi

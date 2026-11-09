@@ -1,17 +1,10 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Set up a baseline submission directory and score it on the visible
+# development instances.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh            # pseudoinverse (zero-fill)
+#   bash scripts/baseline.sh ddnm       # flow-matching DDNM with the same prior
 
 set -e
 
@@ -20,23 +13,10 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
-ORIG_ARGS=("$@")
-OUT_DIR="outputs/pseudoinverse_scaled"
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --out)
-      OUT_DIR="$2"
-      shift 2
-      ;;
-    --out=*)
-      OUT_DIR="${1#*=}"
-      shift
-      ;;
-    *)
-      shift
-      ;;
-  esac
-done
-
-python -m baseline.run_pseudoinverse "${ORIG_ARGS[@]}"
-bash scripts/evaluate.sh --runs "$OUT_DIR" --names pseudoinverse
+NAME="${1:-pseudoinverse}"
+case "$NAME" in
+  pseudoinverse) python -m baseline.pseudoinverse setup --out outputs/pseudoinverse ;;
+  ddnm) python -m baseline.flow_ddnm setup --out outputs/ddnm ;;
+  *) echo "unknown baseline: $NAME" >&2; exit 2 ;;
+esac
+bash scripts/evaluate.sh --runs "outputs/$NAME"

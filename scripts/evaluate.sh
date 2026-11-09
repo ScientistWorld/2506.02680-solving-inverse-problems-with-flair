@@ -1,23 +1,15 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entrypoint (visible development instances).
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# Self-contained: uses only eval/ and the public data archive; never imports
+# method/. Every method is a directory outputs/<name>/ with an executable
+# solve.sh (see briefing/evaluation.md for the contract). The evaluator builds
+# the noisy measurements itself, runs each solver on them, and recomputes all
+# metrics from the returned reconstructions.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh --runs outputs/pseudoinverse_scaled outputs/flair_scaled --names pseudoinverse flair
-#
-# Called from run.sh after training, or independently.
+# Writes scoring/scores.json. Example:
+#   bash scripts/evaluate.sh                                  # every method on disk
+#   bash scripts/evaluate.sh --runs outputs/flair outputs/pseudoinverse
 
 set -e
 
@@ -28,4 +20,4 @@ export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
 mkdir -p scoring
 
-python -m eval.evaluate_scaled "$@"
+python -m eval.train.evaluate --out scoring/scores.json "$@"

@@ -34,6 +34,20 @@ class InpaintingOperator:
         return out
 
 
+class MaskInpaintingOperator(InpaintingOperator):
+    """Inpainting operator built from an explicit observation mask.
+
+    Solvers should build their operator from the mask the evaluator passes in
+    ``inputs.npz`` rather than from the default geometry above.
+    """
+
+    def __init__(self, mask):
+        mask = torch.as_tensor(mask, dtype=torch.bool)
+        if mask.ndim == 2:
+            mask = mask[None]
+        self.mask = mask
+
+
 class SuperResolutionOperator:
     def __init__(self, scale: int = 4):
         self.scale = scale

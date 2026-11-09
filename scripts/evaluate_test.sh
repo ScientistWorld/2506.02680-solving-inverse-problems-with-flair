@@ -1,5 +1,7 @@
 #!/bin/bash
-# Held-out test-slice evaluator for compatible method output artifacts.
+# Held-out test evaluator: runs every outputs/<name>/solve.sh on the hidden
+# instances owned by eval/test/ and writes scoring/scores_test.json.
+# Takes no arguments.
 
 set -e
 

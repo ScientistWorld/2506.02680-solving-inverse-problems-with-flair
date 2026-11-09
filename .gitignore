@@ -236,3 +236,8 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Hidden test instances ship with eval/test (tracked); per-instance audit dumps do not.
+!eval/test/hidden_inpainting.npz
+redteam/hardening/results/test_details.json
+redteam/hardening/results/*.tmp

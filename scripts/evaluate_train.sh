@@ -1,5 +1,8 @@
 #!/bin/bash
-# Visible train-slice evaluator for compatible method output artifacts.
+# Visible train-slice evaluator: runs every outputs/<name>/solve.sh on the
+# public development instances and writes scoring/scores_train.json.
+#   bash scripts/evaluate_train.sh                       # every method on disk
+#   bash scripts/evaluate_train.sh --runs outputs/<name> # a subset
 
 set -e
 

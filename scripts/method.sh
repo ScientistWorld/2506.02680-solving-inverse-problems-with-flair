@@ -1,10 +1,14 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Set up the paper's method (FLAIR) as a submission directory and score it on
+# the visible development instances.
 #
-# This script trains/runs the paper's method using code in method/.
+# FLAIR is training-free: setup freezes the flow prior and calibrates the
+# regulariser weight offline; outputs/<name>/solve.sh reconstructs whatever
+# measurements the evaluator hands it.
 #
 # Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh                       # reference config -> outputs/flair
+#   bash scripts/method.sh --out outputs/my_variant --ensemble-size 32
 
 set -e
 
@@ -14,22 +18,14 @@ cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
 ORIG_ARGS=("$@")
-OUT_DIR="outputs/flair_scaled"
+OUT_DIR="outputs/flair"
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --out)
-      OUT_DIR="$2"
-      shift 2
-      ;;
-    --out=*)
-      OUT_DIR="${1#*=}"
-      shift
-      ;;
-    *)
-      shift
-      ;;
+    --out) OUT_DIR="$2"; shift 2 ;;
+    --out=*) OUT_DIR="${1#*=}"; shift ;;
+    *) shift ;;
   esac
 done
 
-python -m method.run_scaled "${ORIG_ARGS[@]}"
-bash scripts/evaluate.sh --runs "$OUT_DIR" --names flair
+python -m method.setup_flair "${ORIG_ARGS[@]}"
+bash scripts/evaluate.sh --runs "$OUT_DIR"

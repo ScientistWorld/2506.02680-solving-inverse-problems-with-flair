@@ -1,9 +1,11 @@
 {
+  "_note": "Paper numbers under experiments.*.results are the paper's pixel-space CelebA-HQ 256 inpainting results (Table 5 / A.9) and are kept unchanged. The gym is scaled to 32x32 procedural face-like grayscale images with a fixed 17x17 central hole and observation noise sigma=0.005, so those numbers are context for direction only, not targets on this scale. Ranking uses the reference runs in scoring/scores_test.json.",
   "experiments": {
     "scaled_pixel_inpainting": {
-      "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment.",
+      "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment. The evaluator owns the clean images, measurements, mask and instance count; methods are run on held-out measurements and scored on their reconstructions.",
       "weight": 1.0,
       "primary_metric": "ssim",
+      "_constraint": "Measurement consistency is a hard gate: a run whose reconstructions give data_mse > 1e-4 (the paper's hard-data-consistency tolerance per measurement; the clean image sits at 2.5e-5) is scored as failed, as is any run with missing, misshapen, non-finite or out-of-range ([-0.1, 1.1]) reconstructions. Failed runs receive the worst attainable value of every metric (SSIM and cosine -1, PSNR 0 dB, data_mse 1).",
       "metrics": {
         "hole_ssim": {
           "higher_is_better": true,
@@ -13,17 +15,17 @@
         "hole_psnr": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "PSNR computed only on the hidden inpainting region, measuring recovery of the content the method actually has to infer."
+          "description": "Mean per-image PSNR computed only on the hidden inpainting region, measuring recovery of the content the method actually has to infer (capped at 100 dB)."
         },
         "ssim": {
           "higher_is_better": true,
           "coefficient": 0.35,
-          "description": "Full-image structural similarity, retained to catch boundary artifacts and global inconsistency."
+          "description": "Full-image structural similarity (the paper's reported SSIM), retained to catch boundary artifacts and global inconsistency."
         },
         "psnr": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "Full-image PSNR, retained as a secondary reconstruction-quality check."
+          "description": "Mean per-image full-image PSNR (the paper's reported PSNR), a secondary reconstruction-quality check (capped at 100 dB)."
         },
         "hole_hf_cosine": {
           "higher_is_better": true,
@@ -32,8 +34,8 @@
         },
         "data_mse": {
           "higher_is_better": false,
-          "coefficient": -250.0,
-          "description": "Forward-model residual on observed pixels, enforcing the paper's hard data-consistency constraint."
+          "coefficient": 0.0,
+          "description": "Mean squared residual between the reconstruction's observed pixels and the evaluator's measurements. Not ranked: it is the hard constraint (runs above 1e-4 are scored as failed), and pushing it below the noise level only fits observation noise."
         }
       },
       "results": {

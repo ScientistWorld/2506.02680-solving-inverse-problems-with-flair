@@ -1,17 +1,14 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference runs end-to-end (CPU, a few minutes).
 #
-# This script runs inside the compute container and regenerates the
-# compact benchmark score file, including the local component ablations
-# used to validate measurement-consistency behavior.
+# 1. Regenerate the public data archive if needed.
+# 2. Set up the reference submissions under outputs/: FLAIR (reference
+#    configuration), its three component ablations, and two baselines.
+# 3. Score them on the visible development instances (scoring/scores.json).
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# The held-out scores (scoring/scores_test.json) come from
+# `bash scripts/evaluate_test.sh`, which runs the same solve.sh entrypoints on
+# the hidden instances in eval/test/.
 
 set -e
 
@@ -20,47 +17,36 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
-rm -rf \
-  outputs/pseudoinverse_scaled \
-  outputs/flair_scaled \
-  outputs/flair_no_dta \
-  outputs/flair_no_hdc \
-  outputs/flair_no_calibration \
-  scoring/scores.json
+REFERENCE_RUNS=(flair flair_no_dta flair_no_calibration flair_no_hdc pseudoinverse ddnm)
+for name in "${REFERENCE_RUNS[@]}"; do
+  rm -rf "outputs/$name"
+done
 
 bash scripts/download.sh
-python -m baseline.run_pseudoinverse --tasks inpainting --num-test 4 --device cpu
 
-COMMON_ARGS=(
-  --tasks inpainting
-  --num-test 4
-  --bank-size 64
-  --calibration-size 32
+# FLAIR reference configuration: frozen empirical flow prior over all 512
+# training images, offline calibration on 128 of them, 20 solver steps,
+# ensemble of 8 posterior samples (paper A.11), fixed seed.
+FLAIR_REF=(
+  --bank-size 512
+  --calibration-size 128
   --n-steps 20
   --regularizer-weight 0.08
   --reg-lr 0.35
   --likelihood-steps 4
   --ensemble-size 8
-  --device cpu
+  --seed 7
 )
 
-python -m method.run_scaled "${COMMON_ARGS[@]}" --out outputs/flair_scaled
-python -m method.run_scaled "${COMMON_ARGS[@]}" --out outputs/flair_no_dta --no-dta
-python -m method.run_scaled "${COMMON_ARGS[@]}" --out outputs/flair_no_hdc --no-hdc
-python -m method.run_scaled "${COMMON_ARGS[@]}" --out outputs/flair_no_calibration --no-calibration
+python -m method.setup_flair --out outputs/flair "${FLAIR_REF[@]}"
+python -m method.setup_flair --out outputs/flair_no_dta "${FLAIR_REF[@]}" --no-dta
+python -m method.setup_flair --out outputs/flair_no_calibration "${FLAIR_REF[@]}" --no-calibration
+python -m method.setup_flair --out outputs/flair_no_hdc "${FLAIR_REF[@]}" --no-hdc
+python -m baseline.pseudoinverse setup --out outputs/pseudoinverse
+python -m baseline.flow_ddnm setup --out outputs/ddnm --bank-size 512 --n-steps 20 --ensemble-size 8 --seed 7
 
-bash scripts/evaluate.sh \
-  --runs \
-  outputs/pseudoinverse_scaled \
-  outputs/flair_scaled \
-  outputs/flair_no_dta \
-  outputs/flair_no_hdc \
-  outputs/flair_no_calibration \
-  --names \
-  pseudoinverse \
-  flair \
-  flair_no_dta \
-  flair_no_hdc \
-  flair_no_calibration
-
-python validate.py --compare
+RUN_DIRS=()
+for name in "${REFERENCE_RUNS[@]}"; do
+  RUN_DIRS+=("outputs/$name")
+done
+bash scripts/evaluate.sh --runs "${RUN_DIRS[@]}"

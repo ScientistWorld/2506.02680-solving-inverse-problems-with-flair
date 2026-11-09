@@ -66,21 +66,27 @@ def make_image(seed: int, size: int = 32) -> np.ndarray:
     return img[None].astype(np.float32)
 
 
-def generate_dataset(out_dir: Path, train: int, test: int, size: int) -> None:
+def generate_dataset(out_dir: Path, train: int, dev: int, size: int) -> None:
+    """Write the public archive.
+
+    ``train`` holds the prior/training images. ``dev`` holds the visible
+    development instances scored by ``eval/train``. The held-out test
+    instances are not produced here; they live only in ``eval/test/``.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     train_images = np.stack([make_image(i, size) for i in range(train)])
-    test_images = np.stack([make_image(10_000 + i, size) for i in range(test)])
-    np.savez_compressed(out_dir / "synthetic_faces.npz", train=train_images, test=test_images)
+    dev_images = np.stack([make_image(10_000 + i, size) for i in range(dev)])
+    np.savez_compressed(out_dir / "synthetic_faces.npz", train=train_images, dev=dev_images)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", type=Path, default=Path("data/scaled_synthetic"))
     parser.add_argument("--train", type=int, default=512)
-    parser.add_argument("--test", type=int, default=64)
+    parser.add_argument("--dev", type=int, default=64)
     parser.add_argument("--size", type=int, default=32)
     args = parser.parse_args()
-    generate_dataset(args.out_dir, args.train, args.test, args.size)
+    generate_dataset(args.out_dir, args.train, args.dev, args.size)
 
 
 if __name__ == "__main__":
