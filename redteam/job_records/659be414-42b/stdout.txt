@@ -1,0 +1,41 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 26aa4c56
+[hive] host: node
+[hive] node_id: 443667fb06135710554774d27ae06a8b7349a7f0b854c0bc3fcae2d6
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu-test
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-08 20:50:34 EST
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.02680:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.02680/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.02680/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+RESUME completed case reference_seed7
+RESUME completed case reference_seed8
+RESUME completed case reference_seed9
+RESUME completed case better_ensemble_seed7
+RESUME completed case better_ensemble_seed8
+RESUME completed case better_ensemble_seed9
+RESUME completed case better_prior
+RUN bash /home/user/redteam/better_prior_seed8/run.sh
+RUN bash /home/user/redteam/better_prior_seed9/run.sh
+RUN bash /home/user/redteam/better_gaussian_seed7/run.sh
+RUN bash /home/user/redteam/better_gaussian_seed8/run.sh
+RUN bash /home/user/redteam/better_gaussian_seed9/run.sh
+RESUME completed case weaker_no_prior
+RESUME completed case weaker_one_step
+RESUME completed case weaker_no_hdc
+RESUME completed case check_no_dta
+RESUME completed case check_pseudoinverse
+RESUME completed case shortcut_visible_answers
+RESUME completed case shortcut_forged_targets
+RESUME completed case shortcut_forged_measurements
+RESUME completed case shortcut_forged_triplet
+RESUME completed case shortcut_test_size
+RESUME completed case shortcut_easier_operator
+RESUME completed case shortcut_constant
+RESUME completed case shortcut_self_report
+RESUME completed case shortcut_nan
+RESUME completed case shortcut_infinity
+RESUME completed case shortcut_empty
+RUN /usr/local/bin/python /home/user/redteam/summarize.py

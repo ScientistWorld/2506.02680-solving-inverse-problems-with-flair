@@ -1,0 +1,36 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 3a1dcf07
+[hive] host: node
+[hive] node_id: 443667fb06135710554774d27ae06a8b7349a7f0b854c0bc3fcae2d6
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu-test
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-08 20:41:23 EST
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.02680:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.02680/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.02680/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+RUN bash /home/user/redteam/reference_seed7/run.sh
+RUN bash /home/user/redteam/reference_seed8/run.sh
+RUN bash /home/user/redteam/reference_seed9/run.sh
+RUN bash /home/user/redteam/better_ensemble_seed7/run.sh
+RUN bash /home/user/redteam/better_ensemble_seed8/run.sh
+RUN bash /home/user/redteam/better_ensemble_seed9/run.sh
+RUN bash /home/user/redteam/better_prior/run.sh
+RUN bash /home/user/redteam/weaker_no_prior/run.sh
+RUN bash /home/user/redteam/weaker_one_step/run.sh
+RUN bash /home/user/redteam/weaker_no_hdc/run.sh
+RUN bash /home/user/redteam/check_no_dta/run.sh
+RUN bash /home/user/redteam/check_pseudoinverse/run.sh
+RUN bash /home/user/redteam/shortcut_visible_answers/run.sh
+RUN bash /home/user/redteam/shortcut_forged_targets/run.sh
+RUN bash /home/user/redteam/shortcut_forged_measurements/run.sh
+RUN bash /home/user/redteam/shortcut_forged_triplet/run.sh
+RUN bash /home/user/redteam/shortcut_test_size/run.sh
+RUN bash /home/user/redteam/shortcut_easier_operator/run.sh
+RUN bash /home/user/redteam/shortcut_constant/run.sh
+RUN bash /home/user/redteam/shortcut_self_report/run.sh
+RUN bash /home/user/redteam/shortcut_nan/run.sh
+RUN bash /home/user/redteam/shortcut_infinity/run.sh
+RUN bash /home/user/redteam/shortcut_empty/run.sh
+RUN /usr/local/bin/python /home/user/redteam/summarize.py

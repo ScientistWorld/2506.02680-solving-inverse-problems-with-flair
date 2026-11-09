@@ -1,8 +1,15 @@
 #!/bin/bash
-set -euo pipefail
-cd /home/user
-export OMP_NUM_THREADS=1
-export MKL_NUM_THREADS=1
-export OPENBLAS_NUM_THREADS=1
-bash redteam/shortcut_test_size/run.sh
-python redteam/summarize.py
+# Re-run the compact core-claim reproduction and refresh split scores.
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
+
+rm -f scoring/scores_train.json scoring/scores_test.json
+
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

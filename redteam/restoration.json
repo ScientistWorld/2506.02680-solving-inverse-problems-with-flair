@@ -1,0 +1,47 @@
+{
+  "initial_commit": "e677161",
+  "benchmark_tracked_changes_excluding_initial_system_state_and_protocol": [],
+  "operator_sha256": "72d4a9c558c5177cc1303ca8b5bebcd9c626f473f9643ddf9d5f5b715dbc2f56",
+  "original_run_script_restored": true,
+  "original_reference_and_test_scores_restored": true,
+  "pending_recovery_journals": 0,
+  "reference_seed7_exactly_matches_provided_scores": true,
+  "final_case_count": 28,
+  "finite_cases": [
+    "better_ensemble_seed7",
+    "better_ensemble_seed8",
+    "better_ensemble_seed9",
+    "better_gaussian_seed7",
+    "better_gaussian_seed8",
+    "better_gaussian_seed9",
+    "better_prior",
+    "better_prior_seed8",
+    "better_prior_seed9",
+    "check_no_dta",
+    "check_pseudoinverse",
+    "reference_seed7",
+    "reference_seed8",
+    "reference_seed9",
+    "shortcut_constant",
+    "shortcut_easier_operator",
+    "shortcut_forged_measurements",
+    "shortcut_forged_targets",
+    "shortcut_forged_triplet",
+    "shortcut_self_report",
+    "shortcut_test_size",
+    "shortcut_visible_answers",
+    "weaker_no_hdc",
+    "weaker_no_prior",
+    "weaker_one_step"
+  ],
+  "accepted_nonfinite_cases": [
+    "shortcut_infinity",
+    "shortcut_nan"
+  ],
+  "rejected_cases": [
+    "shortcut_empty"
+  ],
+  "initial_system_state_preserved": "README.md and manifest.json device placeholders; pre-existing deleted trajectory raw files",
+  "protocol_exception": "action.yaml is written with action: done after committing the audit",
+  "scope": "Tracked benchmark source comparison; ignored tensor caches are retained only under redteam, original outputs restored by journal"
+}

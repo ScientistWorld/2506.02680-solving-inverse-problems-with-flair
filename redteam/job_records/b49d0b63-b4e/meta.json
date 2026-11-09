@@ -1,0 +1,18 @@
+{
+  "run_id": "b49d0b63-b4e",
+  "project_id": "swarm-2506.02680",
+  "command": "bash /home/user/scripts/run.sh",
+  "num_gpus": 0,
+  "num_cpus": 1,
+  "status": "completed",
+  "submitted_at": 1794187385.5225294,
+  "started_at": 1794187413.3944128,
+  "completed_at": 1794188336.1996164,
+  "returncode": 0,
+  "last_checkpoint_at": null,
+  "checkpoint_count": 0,
+  "timeout_sec": 21600,
+  "resource": "gpu-cpu,gpu-cpu-test",
+  "actual_resource": "gpu-cpu-test",
+  "hive_job_id": "b2cbd872"
+}

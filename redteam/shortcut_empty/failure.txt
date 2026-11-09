@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 197, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 185, in main
+    partial = evaluate_run(run_dir, name, args.tasks)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 155, in evaluate_run
+    indices = _slice_indices(pred.shape[0])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 107, in _slice_indices
+    raise ValueError("Train/test evaluation requires at least two samples in each run artifact.")
+ValueError: Train/test evaluation requires at least two samples in each run artifact.

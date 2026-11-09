@@ -26,3 +26,8 @@ training-image flow prior analytically and use the original solver's default
 update strength and step count. They keep the original observation mask,
 noise, data and FLAIR computation. The larger finite-bank prior is checked with
 three seeds as well. Existing completed cases resume rather than recompute.
+
+After restoring the benchmark files, `python3 redteam/check_restoration.py`
+checks tracked source integrity, case statuses, original operator/script/score
+bytes, and exact seed-7 reproduction using only lightweight file operations.
+The audit's detailed conclusions and limitations are in `../REDTEAM.md`.

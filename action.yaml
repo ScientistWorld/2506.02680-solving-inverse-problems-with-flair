@@ -1,4 +1,8 @@
-action: submit
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
-notes: "Final small audit check: rerun sample-count shortcut using equal weights from visible metrics only, then refresh finite and honest-cohort rank summaries."
+milestone: secondary_claims
+notes: ""
