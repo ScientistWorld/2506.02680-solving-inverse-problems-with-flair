@@ -216,7 +216,7 @@
         "hole_hf_cosine": -0.006601955860842287,
         "data_mse": -0.0
       },
-      "rank_delta": -0.7751480368752994,
+      "rank_delta": -0.7751480368752993,
       "dominates_reference": false
     },
     "better_gaussian_seed9": {
@@ -249,7 +249,7 @@
         "hole_hf_cosine": 0.013243725404889783,
         "data_mse": -0.0
       },
-      "rank_delta": -0.6920561067525112,
+      "rank_delta": -0.6920561067525111,
       "dominates_reference": false
     },
     "better_prior": {
@@ -282,7 +282,7 @@
         "hole_hf_cosine": 0.006270323948045538,
         "data_mse": -0.0
       },
-      "rank_delta": 0.17187633222346363,
+      "rank_delta": 0.17187633222346366,
       "dominates_reference": true
     },
     "better_prior_seed8": {
@@ -315,7 +315,7 @@
         "hole_hf_cosine": 0.0027196955639633823,
         "data_mse": -0.0
       },
-      "rank_delta": -0.01088210918777951,
+      "rank_delta": -0.010882109187779512,
       "dominates_reference": false
     },
     "better_prior_seed9": {
@@ -348,7 +348,7 @@
         "hole_hf_cosine": -0.022334497205918222,
         "data_mse": -0.0
       },
-      "rank_delta": 0.05994449303565216,
+      "rank_delta": 0.05994449303565217,
       "dominates_reference": false
     },
     "check_no_dta": {
@@ -480,7 +480,7 @@
         "hole_hf_cosine": 0.04773459618540318,
         "data_mse": -0.0
       },
-      "rank_delta": -0.028227349163953766,
+      "rank_delta": -0.02822734916395377,
       "dominates_reference": false
     },
     "reference_seed9": {
@@ -906,7 +906,7 @@
         "hole_hf_cosine": -0.05320851976588288,
         "data_mse": -0.0
       },
-      "rank_delta": -0.3912913454088308,
+      "rank_delta": -0.39129134540883087,
       "dominates_reference": false
     },
     "weaker_one_step": {

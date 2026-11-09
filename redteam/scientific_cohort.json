@@ -1,0 +1,32 @@
+{
+  "normalization": "population std over honest variants plus provided reference",
+  "population_std": {
+    "hole_ssim": 0.046168722824725714,
+    "hole_psnr": 2.8215792869744853,
+    "ssim": 0.08318293647075876,
+    "psnr": 2.7893239606797455,
+    "hole_hf_cosine": 0.03711222059802045,
+    "data_mse": 0.0020615670735025485
+  },
+  "rank_deltas": {
+    "better_ensemble_seed7": 0.33274846431660193,
+    "better_ensemble_seed8": 0.10637570656678806,
+    "better_ensemble_seed9": -1.9012832119832497,
+    "better_gaussian_seed7": -4.8290653405143695,
+    "better_gaussian_seed8": -4.6443737186857,
+    "better_gaussian_seed9": -4.124247662186698,
+    "better_prior": 0.9488737478538531,
+    "better_prior_seed8": -0.0331632781293107,
+    "better_prior_seed9": 0.24360871885620725,
+    "check_no_dta": 1.0671955468370753,
+    "check_pseudoinverse": -2.8526694177395306,
+    "reference_seed7": 0.0,
+    "reference_seed8": 0.0019430091384340237,
+    "reference_seed9": -2.3356766900430364,
+    "weaker_no_hdc": -1092.6920797130651,
+    "weaker_no_prior": -2.685195948155136,
+    "weaker_one_step": -3.2184915827638805,
+    "provided_reference": 0.0
+  },
+  "reference_seed_spread": 2.33761969918147
+}

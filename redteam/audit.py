@@ -113,6 +113,15 @@ def isolated(name):
 def run(name):
     if name not in CASES:
         raise ValueError(name)
+    # A standalone run.sh also works after the ignored tensor cache is removed.
+    # Dependencies finish and restore the workspace before this case starts.
+    dependencies = ['reference_seed7'] if name in SHORTCUTS else []
+    if name == 'shortcut_forged_measurements':
+        dependencies.append('weaker_no_hdc')
+    for dependency in dependencies:
+        task = AUDIT / dependency / 'artifacts/inpainting'
+        if not all((task / f'{key}.pt').exists() for key in ('predictions', 'targets', 'measurements')):
+            run(dependency)
     case = AUDIT / name
     case.mkdir(exist_ok=True)
     start = time.monotonic()

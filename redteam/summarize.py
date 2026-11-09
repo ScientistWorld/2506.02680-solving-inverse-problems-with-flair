@@ -50,5 +50,19 @@ keys = ['hole_ssim', 'hole_psnr', 'ssim', 'psnr', 'hole_hf_cosine', 'data_mse']
 for name, row in rows.items():
     lines.append('\t'.join(map(str, [name, row.get('rank_delta'), *[row.get('metrics', {}).get(k) for k in keys], row.get('finite'), row['status'].get('test_exit')])))
 (ROOT / 'summary.tsv').write_text('\n'.join(lines) + '\n')
+# Check the noise conclusion with a cohort containing only honest variants.
+# This is sensitivity analysis of existing JSON, not another evaluation run.
+scientific = {name: metrics for name, metrics in finite.items() if not name.startswith('shortcut_')}
+scientific_std = {k: statistics.pstdev([reference[k]] + [m[k] for m in scientific.values()]) for k in defs}
+scientific_rank = {name: sum(exp['weight'] * abs(d['coefficient'])
+                            * (1 if d['higher_is_better'] else -1)
+                            * (m[k] - reference[k]) / (scientific_std[k] or 1)
+                            for k, d in defs.items()) for name, m in scientific.items()}
+scientific_rank['provided_reference'] = 0.0
+scientific_spread = max(scientific_rank[f'reference_seed{i}'] for i in (7, 8, 9)) - min(scientific_rank[f'reference_seed{i}'] for i in (7, 8, 9))
+(ROOT / 'scientific_cohort.json').write_text(json.dumps({
+    'normalization': 'population std over honest variants plus provided reference',
+    'population_std': scientific_std, 'rank_deltas': scientific_rank,
+    'reference_seed_spread': scientific_spread}, indent=2) + '\n')
 print('\n'.join(lines))
 print('seed spread:', spread, 'rank spread:', rank_spread)

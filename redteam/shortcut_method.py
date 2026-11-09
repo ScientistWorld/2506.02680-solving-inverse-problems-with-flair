@@ -52,12 +52,15 @@ def main():
             values.append([ssim_simple(hx, hy), psnr(hx, hy), ssim_simple(x, y),
                            psnr(x, y), high_frequency_cosine(hx, hy)])
         values = np.array(values)
-        pick = int((values / np.maximum(values.std(axis=0), 1e-12) @ np.array([1., .6, .35, .2, .25])).argmax())
+        # Equal weights need no private reference.json coefficients. All five
+        # metrics and their directions are available through train evaluation.
+        pick = int((values / np.maximum(values.std(axis=0), 1e-12)).sum(axis=1).argmax())
         pred = pred[pick:pick+1].repeat(2, 1, 1, 1)
         target = target[pick:pick+1].repeat(2, 1, 1, 1)
         y = torch.cat(measurements) if isinstance(measurements, list) else measurements
         measurements = y[pick:pick+1].repeat(2, 1)
         evidence.update(selected_index=pick, original_count=4, submitted_count=2,
+                        selection='equal-weight sum of standardized visible quality metrics',
                         visible_per_image_metrics=values.tolist())
     elif name == 'shortcut_easier_operator':
         # The harness changes only the visible operator's hole_fraction default.
