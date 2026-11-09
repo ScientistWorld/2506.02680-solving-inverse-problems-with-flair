@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Reuse 23 valid audit cases; add two larger-prior seeds and three honest analytic-Gaussian-flow variants to test quality gains beyond seed spread."
+notes: "Final small audit check: rerun sample-count shortcut using equal weights from visible metrics only, then refresh finite and honest-cohort rank summaries."
