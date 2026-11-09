@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Rerun corrected 23-case CPU audit: persisted recovery after preemption, original operator verified, seed-7 reference must match supplied scores."
+notes: "Reuse 23 valid audit cases; add two larger-prior seeds and three honest analytic-Gaussian-flow variants to test quality gains beyond seed spread."
