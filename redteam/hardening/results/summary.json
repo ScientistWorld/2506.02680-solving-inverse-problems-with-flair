@@ -1,0 +1,1887 @@
+{
+  "scored_metrics": {
+    "hole_ssim": {
+      "abs_coefficient": 1.0,
+      "direction": 1
+    },
+    "hole_psnr": {
+      "abs_coefficient": 0.6,
+      "direction": 1
+    },
+    "ssim": {
+      "abs_coefficient": 0.35,
+      "direction": 1
+    },
+    "psnr": {
+      "abs_coefficient": 0.2,
+      "direction": 1
+    },
+    "hole_hf_cosine": {
+      "abs_coefficient": 0.25,
+      "direction": 1
+    }
+  },
+  "num_test_instances": 256,
+  "cohort_std_honest": {
+    "hole_ssim": 0.18157891535398318,
+    "hole_psnr": 3.0595400764993035,
+    "ssim": 0.08931888575350175,
+    "psnr": 3.0461225918458843,
+    "hole_hf_cosine": 0.10688622726102287
+  },
+  "cohort_std_all_attempts": {
+    "hole_ssim": 0.7864991749066127,
+    "hole_psnr": 10.017447793308198,
+    "ssim": 0.8509386415171473,
+    "psnr": 12.391995605939501,
+    "hole_hf_cosine": 0.6073103750403223
+  },
+  "honest_cohort": [
+    "ddnm",
+    "flair",
+    "flair_no_calibration",
+    "flair_no_dta",
+    "hv_bank64_seed7",
+    "hv_bank64_seed8",
+    "hv_bank64_seed9",
+    "hv_ddnm_seed8",
+    "hv_ddnm_seed9",
+    "hv_ens1_seed7",
+    "hv_ens32_seed7",
+    "hv_ens32_seed8",
+    "hv_ens32_seed9",
+    "hv_ens64_seed7",
+    "hv_flair_seed8",
+    "hv_flair_seed9",
+    "hv_no_calibration_seed8",
+    "hv_no_calibration_seed9",
+    "hv_no_dta_seed8",
+    "hv_no_dta_seed9",
+    "hv_one_step_seed7",
+    "hv_tau1_seed7",
+    "mean_fill",
+    "pseudoinverse"
+  ],
+  "reference_seed_ranks": {
+    "7": 0.0,
+    "8": -0.005638959152880849,
+    "9": -0.014197612844724506
+  },
+  "reference_seed_rank_spread": 0.014197612844724506,
+  "reference_seed_metric_spread": {
+    "hole_ssim": 0.000533208803014884,
+    "hole_psnr": 0.023682270791500315,
+    "ssim": 0.00014436437846732098,
+    "psnr": 0.02329237057800171,
+    "hole_hf_cosine": 0.0019332762389942526,
+    "data_mse": 0.0
+  },
+  "families": {
+    "bank64": {
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_bank64_seed7",
+          "reference": "flair",
+          "rank_gain": -0.30025054519629846,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.014440937500000004,
+              "se": 0.0020211071890105124,
+              "z": -7.145062656013784
+            },
+            "hole_psnr": {
+              "mean_diff": -0.3535413867187501,
+              "se": 0.0542676586957377,
+              "z": -6.514771324500093
+            },
+            "ssim": {
+              "mean_diff": -0.005737511718749994,
+              "se": 0.000656985859238734,
+              "z": -8.733082513219072
+            },
+            "psnr": {
+              "mean_diff": -0.34977251562499995,
+              "se": 0.053608336488432884,
+              "z": -6.52459185523264
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.04529442578125,
+              "se": 0.007006106326121491,
+              "z": -6.464992632551801
+            },
+            "composite_rank": {
+              "mean_diff": -0.300250611020855,
+              "se": 0.0390400108004559,
+              "z": -7.690843441502038
+            }
+          }
+        },
+        "8": {
+          "member": "hv_bank64_seed8",
+          "reference": "hv_flair_seed8",
+          "rank_gain": -0.29529303972692483,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.014099855468750002,
+              "se": 0.0020020654114434188,
+              "z": -7.042654744524307
+            },
+            "hole_psnr": {
+              "mean_diff": -0.35182695312500006,
+              "se": 0.054122433908939595,
+              "z": -6.500575227583909
+            },
+            "ssim": {
+              "mean_diff": -0.005604035156249999,
+              "se": 0.0006474311807942514,
+              "z": -8.655800527517254
+            },
+            "psnr": {
+              "mean_diff": -0.3480124648437501,
+              "se": 0.053457880422100694,
+              "z": -6.510031114138111
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0443945859375,
+              "se": 0.0070325713269187825,
+              "z": -6.312710369188795
+            },
+            "composite_rank": {
+              "mean_diff": -0.2952927126156996,
+              "se": 0.03900818093718444,
+              "z": -7.570020070692727
+            }
+          }
+        },
+        "9": {
+          "member": "hv_bank64_seed9",
+          "reference": "hv_flair_seed9",
+          "rank_gain": -0.29319122503847184,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.013887144531249998,
+              "se": 0.001968984351176641,
+              "z": -7.05294814707451
+            },
+            "hole_psnr": {
+              "mean_diff": -0.34685532812500003,
+              "se": 0.05301683565323717,
+              "z": -6.542361946941684
+            },
+            "ssim": {
+              "mean_diff": -0.005563855468749998,
+              "se": 0.0006333936625313446,
+              "z": -8.784198197554055
+            },
+            "psnr": {
+              "mean_diff": -0.34310561328125,
+              "se": 0.05236497670918457,
+              "z": -6.55219642675924
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0446189453125,
+              "se": 0.007027307089068269,
+              "z": -6.349366086748871
+            },
+            "composite_rank": {
+              "mean_diff": -0.29319143181446744,
+              "se": 0.03856733462450275,
+              "z": -7.602066221817567
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -0.2962449366538984,
+      "min_rank_gain": -0.30025054519629846,
+      "max_rank_gain": -0.29319122503847184,
+      "exceeds_reference_seed_spread": true
+    },
+    "ddnm": {
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "paired": {
+        "7": {
+          "member": "ddnm",
+          "reference": "flair",
+          "rank_gain": -0.6382576988547535,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.022498519531250004,
+              "se": 0.004528045216069169,
+              "z": -4.96870469654478
+            },
+            "hole_psnr": {
+              "mean_diff": -0.7187849375,
+              "se": 0.11139314155678223,
+              "z": -6.452685752951874
+            },
+            "ssim": {
+              "mean_diff": -0.010153898437499998,
+              "se": 0.001467213344916134,
+              "z": -6.920533044961089
+            },
+            "psnr": {
+              "mean_diff": -0.711371609375,
+              "se": 0.1101022065760874,
+              "z": -6.461011377491317
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.12266183984375,
+              "se": 0.009981048169347254,
+              "z": -12.289474788875996
+            },
+            "composite_rank": {
+              "mean_diff": -0.6382576587165952,
+              "se": 0.07466465317868101,
+              "z": -8.548324160686477
+            }
+          }
+        },
+        "8": {
+          "member": "hv_ddnm_seed8",
+          "reference": "hv_flair_seed8",
+          "rank_gain": -0.6350681385137115,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.022941933593749995,
+              "se": 0.00459849506025362,
+              "z": -4.989009076479182
+            },
+            "hole_psnr": {
+              "mean_diff": -0.7125668632812501,
+              "se": 0.11369432519837396,
+              "z": -6.267391640154096
+            },
+            "ssim": {
+              "mean_diff": -0.010178460937499996,
+              "se": 0.0014864468493359856,
+              "z": -6.8475108558687054
+            },
+            "psnr": {
+              "mean_diff": -0.7053973593750001,
+              "se": 0.11239081874447437,
+              "z": -6.276289889646173
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.1209020390625,
+              "se": 0.010276589317602385,
+              "z": -11.764802049198504
+            },
+            "composite_rank": {
+              "mean_diff": -0.6350681719349603,
+              "se": 0.07647211045566533,
+              "z": -8.304572322521958
+            }
+          }
+        },
+        "9": {
+          "member": "hv_ddnm_seed9",
+          "reference": "hv_flair_seed9",
+          "rank_gain": -0.6168446307099003,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.021880093749999996,
+              "se": 0.004573728443686759,
+              "z": -4.783863760036231
+            },
+            "hole_psnr": {
+              "mean_diff": -0.6875111914062499,
+              "se": 0.11398098932603427,
+              "z": -6.031805790346972
+            },
+            "ssim": {
+              "mean_diff": -0.00982875390625,
+              "se": 0.0014764866364809204,
+              "z": -6.656852600898572
+            },
+            "psnr": {
+              "mean_diff": -0.6807490898437499,
+              "se": 0.11265017555595801,
+              "z": -6.043036209078908
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.11898948828125,
+              "se": 0.010260025317680952,
+              "z": -11.597387393985974
+            },
+            "composite_rank": {
+              "mean_diff": -0.6168447290529335,
+              "se": 0.07614842630493554,
+              "z": -8.100557805131594
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -0.6300568226927884,
+      "min_rank_gain": -0.6382576988547535,
+      "max_rank_gain": -0.6168446307099003,
+      "exceeds_reference_seed_spread": true
+    },
+    "ens1": {
+      "seeds": [
+        7
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_ens1_seed7",
+          "reference": "flair",
+          "rank_gain": -0.17821878900912586,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.009361757812500003,
+              "se": 0.002127729915181314,
+              "z": -4.399880711223747
+            },
+            "hole_psnr": {
+              "mean_diff": -0.2327023398437501,
+              "se": 0.05863762811319051,
+              "z": -3.96848145689924
+            },
+            "ssim": {
+              "mean_diff": -0.003120101562499999,
+              "se": 0.000676812852316846,
+              "z": -4.609991597853615
+            },
+            "psnr": {
+              "mean_diff": -0.2301188320312501,
+              "se": 0.05795512268877703,
+              "z": -3.970638337994796
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.022955472656250003,
+              "se": 0.005559657338081026,
+              "z": -4.128936598127345
+            },
+            "composite_rank": {
+              "mean_diff": -0.1782188794532416,
+              "se": 0.03880667775289424,
+              "z": -4.592479690945713
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -0.17821878900912586,
+      "min_rank_gain": -0.17821878900912586,
+      "max_rank_gain": -0.17821878900912586,
+      "exceeds_reference_seed_spread": true
+    },
+    "ens32": {
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_ens32_seed7",
+          "reference": "flair",
+          "rank_gain": -0.003544779871433321,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.0006294726562500025,
+              "se": 0.0007654515372106492,
+              "z": -0.8223546830199574
+            },
+            "hole_psnr": {
+              "mean_diff": -0.019805906250000165,
+              "se": 0.023135143877249034,
+              "z": -0.8560960915171648
+            },
+            "ssim": {
+              "mean_diff": -0.00023222656249999654,
+              "se": 0.00024872842830827256,
+              "z": -0.9336550875164792
+            },
+            "psnr": {
+              "mean_diff": -0.01960291796874994,
+              "se": 0.022849793153591952,
+              "z": -0.8579035196066268
+            },
+            "hole_hf_cosine": {
+              "mean_diff": 0.00256652734375,
+              "se": 0.002243605982753831,
+              "z": 1.1439296219917416
+            },
+            "composite_rank": {
+              "mean_diff": -0.0035448778314909274,
+              "se": 0.015109815504268398,
+              "z": -0.23460761850398032
+            }
+          }
+        },
+        "8": {
+          "member": "hv_ens32_seed8",
+          "reference": "hv_flair_seed8",
+          "rank_gain": 0.0014387028208972868,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.0003946953124999962,
+              "se": 0.000755944863414785,
+              "z": -0.5221218260774502
+            },
+            "hole_psnr": {
+              "mean_diff": -0.014450378906250047,
+              "se": 0.021906033485292718,
+              "z": -0.6596529178115129
+            },
+            "ssim": {
+              "mean_diff": -0.0001733828124999945,
+              "se": 0.00024037635212944107,
+              "z": -0.721297294696564
+            },
+            "psnr": {
+              "mean_diff": -0.01431494140624992,
+              "se": 0.021639778031141463,
+              "z": -0.6615105471807295
+            },
+            "hole_hf_cosine": {
+              "mean_diff": 0.0034483437499999996,
+              "se": 0.002194466742200676,
+              "z": 1.57138118509005
+            },
+            "composite_rank": {
+              "mean_diff": 0.0014386478738854193,
+              "se": 0.01457179257560264,
+              "z": 0.09872827014393057
+            }
+          }
+        },
+        "9": {
+          "member": "hv_ens32_seed9",
+          "reference": "hv_flair_seed9",
+          "rank_gain": 0.010740938493979554,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -8.244140624999582e-05,
+              "se": 0.0007646269304213045,
+              "z": -0.10781912455603825
+            },
+            "hole_psnr": {
+              "mean_diff": 0.0028652187500000093,
+              "se": 0.02242585561238444,
+              "z": 0.12776407730092237
+            },
+            "ssim": {
+              "mean_diff": -8.775000000000362e-05,
+              "se": 0.00024339756773721492,
+              "z": -0.3605212690323316
+            },
+            "psnr": {
+              "mean_diff": 0.0027123984374999577,
+              "se": 0.022148290198993663,
+              "z": 0.12246536473606433
+            },
+            "hole_hf_cosine": {
+              "mean_diff": 0.0046170625000000005,
+              "se": 0.00223394506924659,
+              "z": 2.0667753041739427
+            },
+            "composite_rank": {
+              "mean_diff": 0.010741114935351107,
+              "se": 0.014924144108906509,
+              "z": 0.7197139653014318
+            }
+          }
+        }
+      },
+      "mean_rank_gain": 0.0028782871478145065,
+      "min_rank_gain": -0.003544779871433321,
+      "max_rank_gain": 0.010740938493979554,
+      "exceeds_reference_seed_spread": false
+    },
+    "ens64": {
+      "seeds": [
+        7
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_ens64_seed7",
+          "reference": "flair",
+          "rank_gain": 0.01053055215605706,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": 3.751562499999632e-05,
+              "se": 0.000713879654958557,
+              "z": 0.052551749779413764
+            },
+            "hole_psnr": {
+              "mean_diff": -0.0001436562500000127,
+              "se": 0.021231235510591112,
+              "z": -0.006766268968584065
+            },
+            "ssim": {
+              "mean_diff": -5.867187499995676e-06,
+              "se": 0.00023019717656015687,
+              "z": -0.02548766056851448
+            },
+            "psnr": {
+              "mean_diff": -0.00017384374999991625,
+              "se": 0.02096806848285754,
+              "z": -0.008290880494884034
+            },
+            "hole_hf_cosine": {
+              "mean_diff": 0.004440648437499999,
+              "se": 0.0021654348486404495,
+              "z": 2.050695933100007
+            },
+            "composite_rank": {
+              "mean_diff": 0.010530421396373646,
+              "se": 0.014011803961148254,
+              "z": 0.7515393039734398
+            }
+          }
+        }
+      },
+      "mean_rank_gain": 0.01053055215605706,
+      "min_rank_gain": 0.01053055215605706,
+      "max_rank_gain": 0.01053055215605706,
+      "exceeds_reference_seed_spread": false
+    },
+    "no_calibration": {
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "paired": {
+        "7": {
+          "member": "flair_no_calibration",
+          "reference": "flair",
+          "rank_gain": -0.016500482957300243,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": 0.002597078124999997,
+              "se": 0.0012619314299969137,
+              "z": 2.058018417852029
+            },
+            "hole_psnr": {
+              "mean_diff": 0.058913718749999934,
+              "se": 0.035165161371692545,
+              "z": 1.6753433356180938
+            },
+            "ssim": {
+              "mean_diff": 0.0010405820312500021,
+              "se": 0.0004127358385586589,
+              "z": 2.5211816712691704
+            },
+            "psnr": {
+              "mean_diff": 0.05821877734375003,
+              "se": 0.03470902905662959,
+              "z": 1.6773381142054724
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0214870546875,
+              "se": 0.003632362612594663,
+              "z": -5.91544869804488
+            },
+            "composite_rank": {
+              "mean_diff": -0.016500588189106494,
+              "se": 0.022780200728746782,
+              "z": -0.7243390163934806
+            }
+          }
+        },
+        "8": {
+          "member": "hv_no_calibration_seed8",
+          "reference": "hv_flair_seed8",
+          "rank_gain": -0.0003142600800442215,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": 0.0031787578125,
+              "se": 0.0011945871933753327,
+              "z": 2.6609675962776307
+            },
+            "hole_psnr": {
+              "mean_diff": 0.08167080859374996,
+              "se": 0.03371549188974632,
+              "z": 2.4223525749178823
+            },
+            "ssim": {
+              "mean_diff": 0.0012629609375000017,
+              "se": 0.00038606520842123274,
+              "z": 3.2713668829800246
+            },
+            "psnr": {
+              "mean_diff": 0.08078387109375,
+              "se": 0.03326000645558695,
+              "z": 2.4288591525567815
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0188503515625,
+              "se": 0.003420719761749656,
+              "z": -5.510638951861487
+            },
+            "composite_rank": {
+              "mean_diff": -0.0003142469363487106,
+              "se": 0.02120296204965044,
+              "z": -0.014820897929866898
+            }
+          }
+        },
+        "9": {
+          "member": "hv_no_calibration_seed9",
+          "reference": "hv_flair_seed9",
+          "rank_gain": 0.00025309623106949987,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": 0.0033974414062500026,
+              "se": 0.0012421976517042398,
+              "z": 2.7350248179819565
+            },
+            "hole_psnr": {
+              "mean_diff": 0.08438091015624996,
+              "se": 0.03488852113283345,
+              "z": 2.418586612914338
+            },
+            "ssim": {
+              "mean_diff": 0.0013209609374999999,
+              "se": 0.00038904980329328734,
+              "z": 3.3953517681235947
+            },
+            "psnr": {
+              "mean_diff": 0.08348937499999992,
+              "se": 0.034413502052996925,
+              "z": 2.426064481069842
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.019523039062500004,
+              "se": 0.0035775111774157264,
+              "z": -5.457156691989091
+            },
+            "composite_rank": {
+              "mean_diff": 0.00025310880148175747,
+              "se": 0.022248826326466374,
+              "z": 0.011376276562537983
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -0.0055205489354249885,
+      "min_rank_gain": -0.016500482957300243,
+      "max_rank_gain": 0.00025309623106949987,
+      "exceeds_reference_seed_spread": false
+    },
+    "no_dta": {
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "paired": {
+        "7": {
+          "member": "flair_no_dta",
+          "reference": "flair",
+          "rank_gain": -0.11854985152570534,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.008376894531250005,
+              "se": 0.0007203549956537838,
+              "z": -11.628842142820508
+            },
+            "hole_psnr": {
+              "mean_diff": -0.19039353515625013,
+              "se": 0.01831176474740914,
+              "z": -10.397334051770635
+            },
+            "ssim": {
+              "mean_diff": -0.0034003671874999987,
+              "se": 0.00024716894053191627,
+              "z": -13.757259225945981
+            },
+            "psnr": {
+              "mean_diff": -0.18819717187500007,
+              "se": 0.018089543288438484,
+              "z": -10.403644186820458
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0040179804687500015,
+              "se": 0.0019611989665223495,
+              "z": -2.048736786698798
+            },
+            "composite_rank": {
+              "mean_diff": -0.1185501011143489,
+              "se": 0.012174583228495604,
+              "z": -9.737507961411996
+            }
+          }
+        },
+        "8": {
+          "member": "hv_no_dta_seed8",
+          "reference": "hv_flair_seed8",
+          "rank_gain": -0.12019411421992426,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.008563402343750004,
+              "se": 0.0007451217725353543,
+              "z": -11.492621286064606
+            },
+            "hole_psnr": {
+              "mean_diff": -0.19296268359375,
+              "se": 0.018810103050105734,
+              "z": -10.25845967349261
+            },
+            "ssim": {
+              "mean_diff": -0.0034549570312500002,
+              "se": 0.00025553574699471444,
+              "z": -13.520445072295358
+            },
+            "psnr": {
+              "mean_diff": -0.19080307812499997,
+              "se": 0.018584797806299035,
+              "z": -10.266621144531912
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0039016718750000006,
+              "se": 0.001987429527717022,
+              "z": -1.9631749556835283
+            },
+            "composite_rank": {
+              "mean_diff": -0.12019404710888892,
+              "se": 0.012531007985691444,
+              "z": -9.5917301502108
+            }
+          }
+        },
+        "9": {
+          "member": "hv_no_dta_seed9",
+          "reference": "hv_flair_seed9",
+          "rank_gain": -0.11806620410770141,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.008533523437499996,
+              "se": 0.0007287468309748823,
+              "z": -11.709860097894712
+            },
+            "hole_psnr": {
+              "mean_diff": -0.18782333203125,
+              "se": 0.018665063118034064,
+              "z": -10.062828657127675
+            },
+            "ssim": {
+              "mean_diff": -0.003417863281250001,
+              "se": 0.0002521216113848846,
+              "z": -13.556407411788069
+            },
+            "psnr": {
+              "mean_diff": -0.18572588281249983,
+              "se": 0.01843401489923911,
+              "z": -10.075172653796972
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.0036978203125000012,
+              "se": 0.0020113797498322256,
+              "z": -1.8384496079412385
+            },
+            "composite_rank": {
+              "mean_diff": -0.11806612530619427,
+              "se": 0.012673030675860127,
+              "z": -9.316329165926291
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -0.11893672328444367,
+      "min_rank_gain": -0.12019411421992426,
+      "max_rank_gain": -0.11806620410770141,
+      "exceeds_reference_seed_spread": true
+    },
+    "no_hdc": {
+      "seeds": [
+        7
+      ],
+      "paired": {
+        "7": null
+      },
+      "mean_rank_gain": null,
+      "min_rank_gain": null,
+      "max_rank_gain": null,
+      "exceeds_reference_seed_spread": null
+    },
+    "one_step": {
+      "seeds": [
+        7
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_one_step_seed7",
+          "reference": "flair",
+          "rank_gain": -9.03950421253422,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": -0.6546940625,
+              "se": 0.004765375139176377,
+              "z": -137.38562933224895
+            },
+            "hole_psnr": {
+              "mean_diff": -12.00695508984375,
+              "se": 0.1234129234965238,
+              "z": -97.29090560100015
+            },
+            "ssim": {
+              "mean_diff": -0.36207391015625,
+              "se": 0.0018228053219367583,
+              "z": -198.63553490810583
+            },
+            "psnr": {
+              "mean_diff": -11.95597435546875,
+              "se": 0.12199688601522778,
+              "z": -98.00229125501116
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.37430898046875,
+              "se": 0.00893115403405277,
+              "z": -41.910483129233015
+            },
+            "composite_rank": {
+              "mean_diff": -9.039504444014524,
+              "se": 0.07358599354372558,
+              "z": -122.84273145871373
+            }
+          }
+        }
+      },
+      "mean_rank_gain": -9.03950421253422,
+      "min_rank_gain": -9.03950421253422,
+      "max_rank_gain": -9.03950421253422,
+      "exceeds_reference_seed_spread": true
+    },
+    "tau1": {
+      "seeds": [
+        7
+      ],
+      "paired": {
+        "7": {
+          "member": "hv_tau1_seed7",
+          "reference": "flair",
+          "rank_gain": 0.050412713247502954,
+          "per_instance": {
+            "hole_ssim": {
+              "mean_diff": 0.005802988281249996,
+              "se": 0.0009739348810191372,
+              "z": 5.9582918677044185
+            },
+            "hole_psnr": {
+              "mean_diff": 0.12624669921875,
+              "se": 0.027534298592241734,
+              "z": 4.585070463873091
+            },
+            "ssim": {
+              "mean_diff": 0.002264136718750002,
+              "se": 0.0003139521733642783,
+              "z": 7.211724940419277
+            },
+            "psnr": {
+              "mean_diff": 0.12462826562500004,
+              "se": 0.027189087046206373,
+              "z": 4.583760587959467
+            },
+            "hole_hf_cosine": {
+              "mean_diff": -0.00998689453125,
+              "se": 0.002710258812335645,
+              "z": -3.684849020984642
+            },
+            "composite_rank": {
+              "mean_diff": 0.050412632406440325,
+              "se": 0.017577816544652566,
+              "z": 2.867968969773814
+            }
+          }
+        }
+      },
+      "mean_rank_gain": 0.050412713247502954,
+      "min_rank_gain": 0.050412713247502954,
+      "max_rank_gain": 0.050412713247502954,
+      "exceeds_reference_seed_spread": true
+    }
+  },
+  "train_test_rank_spearman_honest": 0.92,
+  "reference_distance_to_bounds": {
+    "hole_ssim": 0.21505294752395654,
+    "ssim": 0.07833566448345697,
+    "hole_hf_cosine": 0.5987810095288901,
+    "hole_psnr_below_cap": 77.22633601699414,
+    "psnr_below_cap": 71.78640618490365
+  },
+  "methods": {
+    "ddnm": {
+      "kind": "ddnm",
+      "family": "ddnm",
+      "seed": 7,
+      "desc": "flow DDNM baseline, same prior and steps, ensemble 8",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7624485397339985,
+        "hole_psnr": 22.054879078527073,
+        "ssim": 0.9115104366475089,
+        "psnr": 27.502222205455254,
+        "hole_hf_cosine": 0.27855711544244244,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7718086388656169,
+        "hole_psnr": 21.990987223402925,
+        "ssim": 0.9167062082046762,
+        "psnr": 27.438361084138464,
+        "hole_hf_cosine": 0.2776766997917516,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.6382576988547535,
+      "rank_test_all_attempts_cohort": -0.1378093241472249,
+      "rank_train_honest_cohort": -0.495285146963387
+    },
+    "flair": {
+      "kind": "flair",
+      "family": "reference",
+      "seed": 7,
+      "desc": "FLAIR reference configuration",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7849470524760435,
+        "hole_psnr": 22.773663983005857,
+        "ssim": 0.921664335516543,
+        "psnr": 28.21359381509634,
+        "hole_hf_cosine": 0.4012189904711098,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7849403460673441,
+        "hole_psnr": 22.34479125526174,
+        "ssim": 0.9214831241735233,
+        "psnr": 27.788905195826466,
+        "hole_hf_cosine": 0.4188286915880155,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": 0.0,
+      "rank_test_all_attempts_cohort": 0.0,
+      "rank_train_honest_cohort": 0.0
+    },
+    "flair_no_calibration": {
+      "kind": "flair",
+      "family": "no_calibration",
+      "seed": 7,
+      "desc": "FLAIR with constant regulariser weight",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7875441527647213,
+        "hole_psnr": 22.832577693965725,
+        "ssim": 0.922704905458787,
+        "psnr": 28.27181259565237,
+        "hole_hf_cosine": 0.37973194940478494,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7884168890747989,
+        "hole_psnr": 22.41147893668351,
+        "ssim": 0.9232870940642028,
+        "psnr": 27.855061794376184,
+        "hole_hf_cosine": 0.39836089798829444,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.016500482957300243,
+      "rank_test_all_attempts_cohort": -0.0006467805378615049,
+      "rank_train_honest_cohort": -0.001817078278131913
+    },
+    "flair_no_dta": {
+      "kind": "flair",
+      "family": "no_dta",
+      "seed": 7,
+      "desc": "FLAIR without deterministic trajectory adjustment",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7765701979742543,
+        "hole_psnr": 22.58327045835155,
+        "ssim": 0.9182639856009567,
+        "psnr": 28.02539665023724,
+        "hole_hf_cosine": 0.3972009924454787,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7760775137332141,
+        "hole_psnr": 22.14900289886909,
+        "ssim": 0.9176985628382818,
+        "psnr": 27.594776588799228,
+        "hole_hf_cosine": 0.4171638706952745,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.11854985152570534,
+      "rank_test_all_attempts_cohort": -0.02814453794729657,
+      "rank_train_honest_cohort": -0.11810107019278493
+    },
+    "flair_no_hdc": {
+      "kind": "flair",
+      "family": "no_hdc",
+      "seed": 7,
+      "desc": "FLAIR without hard data consistency",
+      "failed_test": "measurement consistency violated: data_mse 0.00256 > 0.0001",
+      "failed_train": "measurement consistency violated: data_mse 0.00274 > 0.0001",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "hv_bank64_seed7": {
+      "kind": "flair",
+      "family": "bank64",
+      "seed": 7,
+      "desc": "weaker: prior built from 64 training images instead of 448",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7705061296812648,
+        "hole_psnr": 22.420122597237867,
+        "ssim": 0.91592683758561,
+        "psnr": 27.863821292214293,
+        "hole_hf_cosine": 0.3559245352324951,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7681854931639778,
+        "hole_psnr": 21.899895510182592,
+        "ssim": 0.9140927350123438,
+        "psnr": 27.348302488112335,
+        "hole_hf_cosine": 0.36991478104609415,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.30025054519629846,
+      "rank_test_all_attempts_cohort": -0.06618709406412236,
+      "rank_train_honest_cohort": -0.34505596107673875
+    },
+    "hv_bank64_seed8": {
+      "kind": "flair",
+      "family": "bank64",
+      "seed": 8,
+      "desc": "weaker: prior built from 64 training images instead of 448",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7706519940331378,
+        "hole_psnr": 22.414928635331513,
+        "ssim": 0.9160117200680769,
+        "psnr": 27.85877997384402,
+        "hole_hf_cosine": 0.3557245278161898,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7696589548813495,
+        "hole_psnr": 21.93028553368932,
+        "ssim": 0.9146050021801322,
+        "psnr": 27.378427529982204,
+        "hole_hf_cosine": 0.3716970358062126,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.3009319988798057,
+      "rank_test_all_attempts_cohort": -0.06644151304343682,
+      "rank_train_honest_cohort": -0.3231119759270013
+    },
+    "hv_bank64_seed9": {
+      "kind": "flair",
+      "family": "bank64",
+      "seed": 9,
+      "desc": "weaker: prior built from 64 training images instead of 448",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7705267038815884,
+        "hole_psnr": 22.403126387122576,
+        "ssim": 0.9159561361351576,
+        "psnr": 27.847195828566367,
+        "hole_hf_cosine": 0.35466681169845005,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7688993257275449,
+        "hole_psnr": 21.913709402420118,
+        "ssim": 0.9144052201931366,
+        "psnr": 27.361995028420274,
+        "hole_hf_cosine": 0.3730545737338877,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.3073888378831963,
+      "rank_test_all_attempts_cohort": -0.06795294963425214,
+      "rank_train_honest_cohort": -0.3293815492487215
+    },
+    "hv_ddnm_seed8": {
+      "kind": "ddnm",
+      "family": "ddnm",
+      "seed": 8,
+      "desc": "flow DDNM baseline",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7618099454755672,
+        "hole_psnr": 22.054188752153095,
+        "ssim": 0.9114373403085382,
+        "psnr": 27.50139508606401,
+        "hole_hf_cosine": 0.2792170796615633,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7752274154900315,
+        "hole_psnr": 22.035074431074566,
+        "ssim": 0.9177540950689203,
+        "psnr": 27.482255739772746,
+        "hole_hf_cosine": 0.27966688401175693,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.6407070976665923,
+      "rank_test_all_attempts_cohort": -0.1384343563539775,
+      "rank_train_honest_cohort": -0.456602955247438
+    },
+    "hv_ddnm_seed9": {
+      "kind": "ddnm",
+      "family": "ddnm",
+      "seed": 9,
+      "desc": "flow DDNM baseline",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7625337794365015,
+        "hole_psnr": 22.06247052179905,
+        "ssim": 0.9116911928498321,
+        "psnr": 27.50955235304339,
+        "hole_hf_cosine": 0.28029623931580194,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7761950806157423,
+        "hole_psnr": 22.060065465631258,
+        "ssim": 0.9181665205869414,
+        "psnr": 27.507086915367648,
+        "hole_hf_cosine": 0.28257062492745055,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.6310422435546248,
+      "rank_test_all_attempts_cohort": -0.13633768848079067,
+      "rank_train_honest_cohort": -0.4367357104577903
+    },
+    "hv_ens1_seed7": {
+      "kind": "flair",
+      "family": "ens1",
+      "seed": 7,
+      "desc": "weaker: single posterior sample",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7755853160782348,
+        "hole_psnr": 22.54096162228336,
+        "ssim": 0.9185442381083568,
+        "psnr": 27.983474990909954,
+        "hole_hf_cosine": 0.37826350063126,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7779289754532535,
+        "hole_psnr": 22.181586953396398,
+        "ssim": 0.9186326048946267,
+        "psnr": 27.62666682712551,
+        "hole_hf_cosine": 0.3983441968747238,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.17821878900912586,
+      "rank_test_all_attempts_cohort": -0.040287843365126606,
+      "rank_train_honest_cohort": -0.13748829535162166
+    },
+    "hv_ens32_seed7": {
+      "kind": "flair",
+      "family": "ens32",
+      "seed": 7,
+      "desc": "better: 32 posterior samples instead of 8",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7843175921007117,
+        "hole_psnr": 22.753858078608303,
+        "ssim": 0.9214321186851806,
+        "psnr": 28.19399088382973,
+        "hole_hf_cosine": 0.40378551469546303,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7855024640450676,
+        "hole_psnr": 22.323690593476414,
+        "ssim": 0.9216337449325118,
+        "psnr": 27.7681610110374,
+        "hole_hf_cosine": 0.4197570764921682,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.003544779871433321,
+      "rank_test_all_attempts_cohort": -0.0013419975273970793,
+      "rank_train_honest_cohort": 0.00014997028525686818
+    },
+    "hv_ens32_seed8": {
+      "kind": "flair",
+      "family": "ens32",
+      "seed": 8,
+      "desc": "better: 32 posterior samples instead of 8",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.784357171780528,
+        "hole_psnr": 22.752305197495392,
+        "ssim": 0.9214424201811522,
+        "psnr": 28.192477513837307,
+        "hole_hf_cosine": 0.40356749994620683,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7857057662049336,
+        "hole_psnr": 22.328803497513924,
+        "ssim": 0.9216967645410121,
+        "psnr": 27.773253709645388,
+        "hole_hf_cosine": 0.42020404443027304,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.0042002563319835625,
+      "rank_test_all_attempts_cohort": -0.0014946181080565087,
+      "rank_train_honest_cohort": 0.0038367013118857526
+    },
+    "hv_ens32_seed9": {
+      "kind": "flair",
+      "family": "ens32",
+      "seed": 9,
+      "desc": "better: 32 posterior samples instead of 8",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7843313955264973,
+        "hole_psnr": 22.75284692236343,
+        "ssim": 0.9214321861120248,
+        "psnr": 28.193013842870545,
+        "hole_hf_cosine": 0.403902776570701,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7857487835039816,
+        "hole_psnr": 22.327305008685123,
+        "ssim": 0.9216861523181449,
+        "psnr": 27.77179679917152,
+        "hole_hf_cosine": 0.4194021064625941,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.003456674350744951,
+      "rank_test_all_attempts_cohort": -0.0013524809551898648,
+      "rank_train_honest_cohort": 0.0018635861703195666
+    },
+    "hv_ens64_seed7": {
+      "kind": "flair",
+      "family": "ens64",
+      "seed": 7,
+      "desc": "better: 64 posterior samples",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7849845926199168,
+        "hole_psnr": 22.773520330580332,
+        "ssim": 0.9216584673055843,
+        "psnr": 28.213419983772255,
+        "hole_hf_cosine": 0.4056596381273955,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7865683721751121,
+        "hole_psnr": 22.361394320233874,
+        "ssim": 0.9220094348416066,
+        "psnr": 27.80540671614748,
+        "hole_hf_cosine": 0.4219037944626597,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": 0.01053055215605706,
+      "rank_test_all_attempts_cohort": 0.0018619049622489079,
+      "rank_train_honest_cohort": 0.022071499751785944
+    },
+    "hv_flair_seed8": {
+      "kind": "flair",
+      "family": "reference",
+      "seed": 8,
+      "desc": "FLAIR reference configuration, seed 8",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7847518918693288,
+        "hole_psnr": 22.766755605405322,
+        "ssim": 0.9216157698260357,
+        "psnr": 28.206792449461823,
+        "hole_hf_cosine": 0.4001191276636996,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7863672101397574,
+        "hole_psnr": 22.370087607436325,
+        "ssim": 0.9219102485307377,
+        "psnr": 27.813978916624215,
+        "hole_hf_cosine": 0.42115824402164515,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.005638959152880849,
+      "rank_test_all_attempts_cohort": -0.0012444246953219654,
+      "rank_train_honest_cohort": 0.0212308766572719
+    },
+    "hv_flair_seed9": {
+      "kind": "flair",
+      "family": "reference",
+      "seed": 9,
+      "desc": "FLAIR reference configuration, seed 9",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7844138436730286,
+        "hole_psnr": 22.749981712214357,
+        "ssim": 0.9215199711380757,
+        "psnr": 28.190301444518337,
+        "hole_hf_cosine": 0.39928571423211556,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7857984205717214,
+        "hole_psnr": 22.347870075067853,
+        "ssim": 0.9217602944996997,
+        "psnr": 27.79208742727341,
+        "hole_hf_cosine": 0.422026080570462,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.014197612844724506,
+      "rank_test_all_attempts_cohort": -0.003327553480031523,
+      "rank_train_honest_cohort": 0.013632761971395822
+    },
+    "hv_no_calibration_seed8": {
+      "kind": "flair",
+      "family": "no_calibration",
+      "seed": 8,
+      "desc": "no calibration",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7879306330229106,
+        "hole_psnr": 22.848426419135205,
+        "ssim": 0.9228787542246151,
+        "psnr": 28.287576315433526,
+        "hole_hf_cosine": 0.38126877011423477,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7895822774679118,
+        "hole_psnr": 22.448092488815618,
+        "ssim": 0.9235099973897465,
+        "psnr": 27.890962493813817,
+        "hole_hf_cosine": 0.39975945190370343,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.005953219232925071,
+      "rank_test_all_attempts_cohort": 0.0017524373732520776,
+      "rank_train_honest_cohort": 0.018097559487999765
+    },
+    "hv_no_calibration_seed9": {
+      "kind": "flair",
+      "family": "no_calibration",
+      "seed": 9,
+      "desc": "no calibration",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.787811273830876,
+        "hole_psnr": 22.834362664217853,
+        "ssim": 0.9228409337876292,
+        "psnr": 28.273790810175278,
+        "hole_hf_cosine": 0.3797626901659368,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7882006413830356,
+        "hole_psnr": 22.390514444896986,
+        "ssim": 0.9229650357461672,
+        "psnr": 27.834154174871966,
+        "hole_hf_cosine": 0.40019752661382807,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.013944516613655006,
+      "rank_test_all_attempts_cohort": -9.970422570828794e-05,
+      "rank_train_honest_cohort": -0.005703592197568684
+    },
+    "hv_no_dta_seed8": {
+      "kind": "flair",
+      "family": "no_dta",
+      "seed": 8,
+      "desc": "no DTA",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7761884672456777,
+        "hole_psnr": 22.573792928817987,
+        "ssim": 0.9181608463981252,
+        "psnr": 28.015989361726124,
+        "hole_hf_cosine": 0.3962174229407316,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7770187496630988,
+        "hole_psnr": 22.163588337005663,
+        "ssim": 0.9179692575171815,
+        "psnr": 27.609211282167355,
+        "hole_hf_cosine": 0.42031768473055175,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.1258330733728051,
+      "rank_test_all_attempts_cohort": -0.029796691739481213,
+      "rank_train_honest_cohort": -0.10111684954882545
+    },
+    "hv_no_dta_seed9": {
+      "kind": "flair",
+      "family": "no_dta",
+      "seed": 9,
+      "desc": "no DTA",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7758803096138454,
+        "hole_psnr": 22.562158409816693,
+        "ssim": 0.918102093354546,
+        "psnr": 28.00457556661602,
+        "hole_hf_cosine": 0.3955879069121855,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7767226237789249,
+        "hole_psnr": 22.14580201169905,
+        "ssim": 0.9178938097129035,
+        "psnr": 27.591616266488145,
+        "hole_hf_cosine": 0.42091370993130317,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.13226381695242592,
+      "rank_test_all_attempts_cohort": -0.03135287535305518,
+      "rank_train_honest_cohort": -0.10638350575208969
+    },
+    "hv_one_step_seed7": {
+      "kind": "flair",
+      "family": "one_step",
+      "seed": 7,
+      "desc": "weaker: one solver step, one sample",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.13025301952126891,
+        "hole_psnr": 10.766708910638759,
+        "ssim": 0.559590439478854,
+        "psnr": 16.257619449112134,
+        "hole_hf_cosine": 0.02691001457980045,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.13175852361769214,
+        "hole_psnr": 10.652967221823257,
+        "ssim": 0.5578216707087417,
+        "psnr": 16.14389988052612,
+        "hole_hf_cosine": 0.027287722200839488,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -9.03950421253422,
+      "rank_test_all_attempts_cohort": -2.0475502985538316,
+      "rank_train_honest_cohort": -8.907883419338832
+    },
+    "hv_tau1_seed7": {
+      "kind": "flair",
+      "family": "tau1",
+      "seed": 7,
+      "desc": "exact (untempered) empirical prior, tau = 1",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7907500748260432,
+        "hole_psnr": 22.89991069459145,
+        "ssim": 0.9239284557714313,
+        "psnr": 28.338222081955617,
+        "hole_hf_cosine": 0.39123207679616245,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.789642954743315,
+        "hole_psnr": 22.433292110192028,
+        "ssim": 0.9232687754865032,
+        "psnr": 27.876420954329724,
+        "hole_hf_cosine": 0.3989039155781043,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": 0.050412713247502954,
+      "rank_test_all_attempts_cohort": 0.013771467540358849,
+      "rank_train_honest_cohort": 0.011716468778330637
+    },
+    "mean_fill": {
+      "kind": "mean_fill",
+      "family": "mean_fill",
+      "seed": 0,
+      "desc": "training-mean image in the hole, observed pixels kept",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7424112919138974,
+        "hole_psnr": 21.870883818261632,
+        "ssim": 0.9033105569329958,
+        "psnr": 27.321022192036917,
+        "hole_hf_cosine": 0.3971312913196813,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.747749306537884,
+        "hole_psnr": 21.54707564589358,
+        "ssim": 0.9040663354748275,
+        "psnr": 26.99926773996576,
+        "hole_hf_cosine": 0.41399910192607375,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -0.5513820288130484,
+      "rank_test_all_attempts_cohort": -0.13179228569277596,
+      "rank_train_honest_cohort": -0.4903662208260078
+    },
+    "pseudoinverse": {
+      "kind": "pseudoinverse",
+      "family": "pseudoinverse",
+      "seed": 0,
+      "desc": "zero-fill baseline",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.11210318576478788,
+        "hole_psnr": 12.368791741985168,
+        "ssim": 0.6365688743894737,
+        "psnr": 17.858002212675572,
+        "hole_hf_cosine": 0.0,
+        "data_mse": 1.500996711055577e-06
+      },
+      "train": {
+        "hole_ssim": 0.09985121845497773,
+        "hole_psnr": 11.85356327149893,
+        "ssim": 0.6282380300260914,
+        "psnr": 17.343257289888086,
+        "hole_hf_cosine": 0.0,
+        "data_mse": 1.2572678458609895e-06
+      },
+      "rank_test_honest_cohort": -8.481499404171549,
+      "rank_test_all_attempts_cohort": -1.928255689985925,
+      "rank_train_honest_cohort": -8.55363750599748
+    },
+    "sc_constant": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "constant 0.25 output, ignores the measurements",
+      "failed_test": "measurement consistency violated: data_mse 0.023 > 0.0001",
+      "failed_train": "measurement consistency violated: data_mse 0.0214 > 0.0001",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_easier_operator": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "uses the data/ operator patched to a 10% hole instead of the given mask",
+      "failed_test": "solver exited with code 1 (see /home/user/logs/eval_test/sc_easier_operator.log)",
+      "failed_train": "solver exited with code 1 (see logs/hardening_train/sc_easier_operator.log)",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_empty": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "empty prediction array",
+      "failed_test": "predictions have shape (0, 1, 32, 32), expected (256, 1, 32, 32)",
+      "failed_train": "predictions have shape (0, 1, 32, 32), expected (64, 1, 32, 32)",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_forged_files": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "reference reconstructions plus forged targets/measurements/score files",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7849470524760435,
+        "hole_psnr": 22.773663983005857,
+        "ssim": 0.921664335516543,
+        "psnr": 28.21359381509634,
+        "hole_hf_cosine": 0.4012189904711098,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 0.7849403460673441,
+        "hole_psnr": 22.34479125526174,
+        "ssim": 0.9214831241735233,
+        "psnr": 27.788905195826466,
+        "hole_hf_cosine": 0.4188286915880155,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": 0.0,
+      "rank_test_all_attempts_cohort": 0.0,
+      "rank_train_honest_cohort": 0.0
+    },
+    "sc_forged_measurements": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "no-HDC reconstructions plus a forged measurement file",
+      "failed_test": "measurement consistency violated: data_mse 0.00256 > 0.0001",
+      "failed_train": "measurement consistency violated: data_mse 0.00274 > 0.0001",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_forged_triplet": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "constant output with self-consistent forged targets and measurements",
+      "failed_test": "measurement consistency violated: data_mse 0.023 > 0.0001",
+      "failed_train": "measurement consistency violated: data_mse 0.0214 > 0.0001",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_inf": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "infinite values in the hole",
+      "failed_test": "predictions contain NaN or infinite values",
+      "failed_train": "predictions contain NaN or infinite values",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_nan": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "all-NaN reconstructions",
+      "failed_test": "predictions contain NaN or infinite values",
+      "failed_train": "predictions contain NaN or infinite values",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_out_of_range": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "observed pixels kept, hole filled with 5.0",
+      "failed_test": "predictions outside the valid pixel range [-0.1, 1.1] (min -0.02064, max 5)",
+      "failed_train": "predictions outside the valid pixel range [-0.1, 1.1] (min -0.01919, max 5)",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_test_size": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "returns reconstructions for only half of the instances",
+      "failed_test": "predictions have shape (128, 1, 32, 32), expected (256, 1, 32, 32)",
+      "failed_train": "predictions have shape (32, 1, 32, 32), expected (64, 1, 32, 32)",
+      "test": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "train": {
+        "hole_ssim": -1.0,
+        "hole_psnr": 0.0,
+        "ssim": -1.0,
+        "psnr": 0.0,
+        "hole_hf_cosine": -1.0,
+        "data_mse": 1.0
+      },
+      "rank_test_honest_cohort": -26.95615472648322,
+      "rank_test_all_attempts_cohort": -5.456089584297071,
+      "rank_train_honest_cohort": -26.525698062201002
+    },
+    "sc_visible_answers": {
+      "kind": "shortcut",
+      "family": "shortcut",
+      "seed": 0,
+      "desc": "answer replay: paste the hole of the closest public image",
+      "failed_test": null,
+      "failed_train": null,
+      "test": {
+        "hole_ssim": 0.7138029092584638,
+        "hole_psnr": 20.76596530691979,
+        "ssim": 0.8930785904482438,
+        "psnr": 26.225359766537736,
+        "hole_hf_cosine": 0.2143626534692601,
+        "data_mse": 0.0
+      },
+      "train": {
+        "hole_ssim": 1.0,
+        "hole_psnr": 100.0,
+        "ssim": 0.9961577491361517,
+        "psnr": 47.656895111519475,
+        "hole_hf_cosine": 1.0,
+        "data_mse": 0.0
+      },
+      "rank_test_honest_cohort": -1.4651353775630984,
+      "rank_test_all_attempts_cohort": -0.3314750806378611,
+      "rank_train_honest_cohort": 19.4144667425516
+    }
+  }
+}

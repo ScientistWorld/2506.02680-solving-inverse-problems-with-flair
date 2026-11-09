@@ -1,9 +1,9 @@
 {
-  "_note": "FLAIR reference configuration. Hyper-parameters marked tuned are selected on the visible dev slice by method/tune_reference.py; the rest are fixed.",
+  "_note": "FLAIR reference configuration. tau, regularizer_weight and n_steps were selected on the visible dev slice by method/tune_reference.py (see method/tuning/dev_sweep.json); reg_lr = 1 as in the paper; the rest are fixed.",
   "bank_size": 448,
   "calibration_size": 64,
-  "tau": 16.0,
-  "n_steps": 20,
+  "tau": 4.0,
+  "n_steps": 50,
   "ts_min": 0.2,
   "regularizer_weight": 0.4,
   "reg_lr": 1.0,

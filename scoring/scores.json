@@ -1,46 +1,114 @@
 {
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 64,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "hole_ssim": -1.0,
+      "hole_psnr": 0.0,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "hole_hf_cosine": -1.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "flair_no_hdc": {
+        "reason": "measurement consistency violated: data_mse 0.00274 > 0.0001",
+        "unscored_raw_metrics": {
+          "hole_ssim": 0.7491779766879245,
+          "hole_psnr": 21.472532934712277,
+          "ssim": 0.7056212070268443,
+          "psnr": 24.280199151720154,
+          "hole_hf_cosine": 0.4044930331721539,
+          "data_mse": 0.002738077578754174
+        }
+      }
+    }
+  },
   "experiments": {
     "scaled_pixel_inpainting": {
-      "results": {
-        "pseudoinverse": {
-          "psnr": 18.77689537373149,
-          "ssim": 0.6545442640781403,
-          "data_mse": 1.136551787794815e-06,
-          "hole_psnr": 13.288277915467976,
-          "hole_ssim": 0.14941862970590591,
-          "hole_hf_cosine": 0.0
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 64,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "hole_ssim": -1.0,
+          "hole_psnr": 0.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "hole_hf_cosine": -1.0,
+          "data_mse": 1.0
         },
+        "failures": {
+          "flair_no_hdc": {
+            "reason": "measurement consistency violated: data_mse 0.00274 > 0.0001",
+            "unscored_raw_metrics": {
+              "hole_ssim": 0.7491779766879245,
+              "hole_psnr": 21.472532934712277,
+              "ssim": 0.7056212070268443,
+              "psnr": 24.280199151720154,
+              "hole_hf_cosine": 0.4044930331721539,
+              "data_mse": 0.002738077578754174
+            }
+          }
+        }
+      },
+      "results": {
         "flair": {
-          "psnr": 22.446922416309384,
-          "ssim": 0.6701118350028992,
-          "data_mse": 0.0,
-          "hole_psnr": 16.966131934272216,
-          "hole_ssim": 0.3020395487546921,
-          "hole_hf_cosine": 0.07566167414188385
+          "hole_ssim": 0.7849403460673441,
+          "hole_psnr": 22.34479125526174,
+          "ssim": 0.9214831241735233,
+          "psnr": 27.788905195826466,
+          "hole_hf_cosine": 0.4188286915880155,
+          "data_mse": 0.0
         },
         "flair_no_dta": {
-          "psnr": 23.18120404329422,
-          "ssim": 0.7067029476165771,
-          "data_mse": 0.0,
-          "hole_psnr": 17.702854642752,
-          "hole_ssim": 0.3448761850595474,
-          "hole_hf_cosine": 0.05918833613395691
-        },
-        "flair_no_hdc": {
-          "psnr": 19.53259916213728,
-          "ssim": 0.33928072452545166,
-          "data_mse": 0.008211074862629175,
-          "hole_psnr": 17.296706439373544,
-          "hole_ssim": 0.31419016420841217,
-          "hole_hf_cosine": 0.08305196836590767
+          "hole_ssim": 0.7760775137332141,
+          "hole_psnr": 22.14900289886909,
+          "ssim": 0.9176985628382818,
+          "psnr": 27.594776588799228,
+          "hole_hf_cosine": 0.4171638706952745,
+          "data_mse": 0.0
         },
         "flair_no_calibration": {
-          "psnr": 22.530316727068396,
-          "ssim": 0.6745843589305878,
-          "data_mse": 0.0,
-          "hole_psnr": 17.049782817206697,
-          "hole_ssim": 0.3077990859746933,
-          "hole_hf_cosine": 0.07905685901641846
+          "hole_ssim": 0.7884168890747989,
+          "hole_psnr": 22.41147893668351,
+          "ssim": 0.9232870940642028,
+          "psnr": 27.855061794376184,
+          "hole_hf_cosine": 0.39836089798829444,
+          "data_mse": 0.0
+        },
+        "flair_no_hdc": {
+          "hole_ssim": -1.0,
+          "hole_psnr": 0.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "hole_hf_cosine": -1.0,
+          "data_mse": 1.0
+        },
+        "pseudoinverse": {
+          "hole_ssim": 0.09985121845497773,
+          "hole_psnr": 11.85356327149893,
+          "ssim": 0.6282380300260914,
+          "psnr": 17.343257289888086,
+          "hole_hf_cosine": 0.0,
+          "data_mse": 1.2572678458609895e-06
+        },
+        "mean_fill": {
+          "hole_ssim": 0.747749306537884,
+          "hole_psnr": 21.54707564589358,
+          "ssim": 0.9040663354748275,
+          "psnr": 26.99926773996576,
+          "hole_hf_cosine": 0.41399910192607375,
+          "data_mse": 0.0
+        },
+        "ddnm": {
+          "hole_ssim": 0.7718086388656169,
+          "hole_psnr": 21.990987223402925,
+          "ssim": 0.9167062082046762,
+          "psnr": 27.438361084138464,
+          "hole_hf_cosine": 0.2776766997917516,
+          "data_mse": 0.0
         }
       }
     }

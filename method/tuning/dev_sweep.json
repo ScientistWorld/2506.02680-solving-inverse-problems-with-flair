@@ -1,0 +1,398 @@
+{
+  "selected": "_tune_tau4_w0.4_s50",
+  "selected_params": {
+    "tau": 4.0,
+    "regularizer_weight": 0.4,
+    "reg_lr": 1.0,
+    "n_steps": 50
+  },
+  "grid": {
+    "_tune_tau1_w0.1_s20": {
+      "params": {
+        "tau": 1.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7513626349520245,
+        "hole_psnr": 21.755419513990184,
+        "ssim": 0.9082183825618617,
+        "psnr": 27.20442472988214,
+        "hole_hf_cosine": 0.4116588085048605,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -0.9946464949675373
+    },
+    "_tune_tau1_w0.1_s50": {
+      "params": {
+        "tau": 1.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7779199321588591,
+        "hole_psnr": 22.18761794418179,
+        "ssim": 0.918821136707611,
+        "psnr": 27.63334345777629,
+        "hole_hf_cosine": 0.41368819685835534,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 2.6139731157846327
+    },
+    "_tune_tau1_w0.4_s20": {
+      "params": {
+        "tau": 1.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7772676818189815,
+        "hole_psnr": 22.179194092706176,
+        "ssim": 0.9192855053159776,
+        "psnr": 27.624480571550137,
+        "hole_hf_cosine": 0.39867091969438284,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 1.9069262329724541
+    },
+    "_tune_tau1_w0.4_s50": {
+      "params": {
+        "tau": 1.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.789642954743315,
+        "hole_psnr": 22.433292110192028,
+        "ssim": 0.9232687754865032,
+        "psnr": 27.876420954329724,
+        "hole_hf_cosine": 0.3989039155781043,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 3.659674402929519
+    },
+    "_tune_tau4_w0.1_s20": {
+      "params": {
+        "tau": 4.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7495615729081726,
+        "hole_psnr": 21.72526033917234,
+        "ssim": 0.9068530343781367,
+        "psnr": 27.174771060953667,
+        "hole_hf_cosine": 0.4129679579208987,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.210620868631705
+    },
+    "_tune_tau4_w0.1_s50": {
+      "params": {
+        "tau": 4.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7716697670876902,
+        "hole_psnr": 22.07825436523347,
+        "ssim": 0.9159972864281303,
+        "psnr": 27.52492244275303,
+        "hole_hf_cosine": 0.4201749997196479,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 2.033737789680364
+    },
+    "_tune_tau4_w0.4_s20": {
+      "params": {
+        "tau": 4.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7750582189360671,
+        "hole_psnr": 22.12682876358808,
+        "ssim": 0.9178979240393096,
+        "psnr": 27.57281223203585,
+        "hole_hf_cosine": 0.41096019151117846,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 2.084378458439425
+    },
+    "_tune_tau4_w0.4_s50": {
+      "params": {
+        "tau": 4.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7849403460673441,
+        "hole_psnr": 22.34479125526174,
+        "ssim": 0.9214831241735233,
+        "psnr": 27.788905195826466,
+        "hole_hf_cosine": 0.4188286915880155,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 3.8873298163700203
+    },
+    "_tune_tau16_w0.1_s20": {
+      "params": {
+        "tau": 16.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7415089832366144,
+        "hole_psnr": 21.609460160929235,
+        "ssim": 0.9030466536436681,
+        "psnr": 27.060449872077292,
+        "hole_hf_cosine": 0.410235539009664,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -2.3841707146585205
+    },
+    "_tune_tau16_w0.1_s50": {
+      "params": {
+        "tau": 16.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7593445548702751,
+        "hole_psnr": 21.835458475458783,
+        "ssim": 0.9103113610078319,
+        "psnr": 27.28476007813322,
+        "hole_hf_cosine": 0.4170619532473499,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 0.1031972721625635
+    },
+    "_tune_tau16_w0.4_s20": {
+      "params": {
+        "tau": 16.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7625946177464307,
+        "hole_psnr": 21.904054735478745,
+        "ssim": 0.9121536145778931,
+        "psnr": 27.35260100771193,
+        "hole_hf_cosine": 0.4163448902429654,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 0.5749246971259725
+    },
+    "_tune_tau16_w0.4_s50": {
+      "params": {
+        "tau": 16.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7683788405352454,
+        "hole_psnr": 22.042563686510192,
+        "ssim": 0.9149454160509243,
+        "psnr": 27.489872253390736,
+        "hole_hf_cosine": 0.419909240364437,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": 1.6509524274409408
+    },
+    "_tune_tau64_w0.1_s20": {
+      "params": {
+        "tau": 64.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.736809190765763,
+        "hole_psnr": 21.52446418256882,
+        "ssim": 0.9006560506906336,
+        "psnr": 26.97638671437125,
+        "hole_hf_cosine": 0.40838902546635125,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -3.1389708328848664
+    },
+    "_tune_tau64_w0.1_s50": {
+      "params": {
+        "tau": 64.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7519845271235983,
+        "hole_psnr": 21.659586528517245,
+        "ssim": 0.9063496590328984,
+        "psnr": 27.110697075840122,
+        "hole_hf_cosine": 0.4146066443181946,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.1936870260150765
+    },
+    "_tune_tau64_w0.4_s20": {
+      "params": {
+        "tau": 64.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7534945276002073,
+        "hole_psnr": 21.693904801846635,
+        "ssim": 0.9071804348281557,
+        "psnr": 27.144659792822054,
+        "hole_hf_cosine": 0.4146574594869146,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -0.9517832570399317
+    },
+    "_tune_tau64_w0.4_s50": {
+      "params": {
+        "tau": 64.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7566240269294874,
+        "hole_psnr": 21.775933223334732,
+        "ssim": 0.9088982031411259,
+        "psnr": 27.22593135134278,
+        "hole_hf_cosine": 0.41577495707120693,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -0.37450506990637067
+    },
+    "_tune_tau256_w0.1_s20": {
+      "params": {
+        "tau": 256.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.735066284674681,
+        "hole_psnr": 21.4906095425894,
+        "ssim": 0.8997697506532147,
+        "psnr": 26.94288002351722,
+        "hole_hf_cosine": 0.40780946994820577,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -3.4209517620107723
+    },
+    "_tune_tau256_w0.1_s50": {
+      "params": {
+        "tau": 256.0,
+        "regularizer_weight": 0.1,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7489142973947729,
+        "hole_psnr": 21.582258492360012,
+        "ssim": 0.9046705644834272,
+        "psnr": 27.034117011289737,
+        "hole_hf_cosine": 0.4138391401966432,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.7361163368550667
+    },
+    "_tune_tau256_w0.4_s20": {
+      "params": {
+        "tau": 256.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 20
+      },
+      "dev": {
+        "hole_ssim": 0.7494352597304672,
+        "hole_psnr": 21.592922765470867,
+        "ssim": 0.9049363891171254,
+        "psnr": 27.044676055769237,
+        "hole_hf_cosine": 0.4138751199723492,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.6562788196359168
+    },
+    "_tune_tau256_w0.4_s50": {
+      "params": {
+        "tau": 256.0,
+        "regularizer_weight": 0.4,
+        "reg_lr": 1.0,
+        "n_steps": 50
+      },
+      "dev": {
+        "hole_ssim": 0.7505449104766685,
+        "hole_psnr": 21.622345282994225,
+        "ssim": 0.9055474141578332,
+        "psnr": 27.073831398715267,
+        "hole_hf_cosine": 0.41420695161997395,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.4533630303000853
+    },
+    "_tune_mean_fill": {
+      "params": null,
+      "dev": {
+        "hole_ssim": 0.747749306537884,
+        "hole_psnr": 21.54707564589358,
+        "ssim": 0.9040663354748275,
+        "psnr": 26.99926773996576,
+        "hole_hf_cosine": 0.41399910192607375,
+        "data_mse": 0.0
+      },
+      "failed": null,
+      "composite": -1.937130033246116
+    },
+    "_tune_pseudoinverse": {
+      "params": null,
+      "dev": {
+        "hole_ssim": 0.09985121845497773,
+        "hole_psnr": 11.85356327149893,
+        "ssim": 0.6282380300260914,
+        "psnr": 17.343257289888086,
+        "hole_hf_cosine": 0.0,
+        "data_mse": 1.2572678458609895e-06
+      },
+      "failed": null,
+      "composite": -104.53105499214772
+    }
+  },
+  "selection": "argmax composite over FLAIR configurations, metrics standardised across the grid"
+}
