@@ -1,0 +1,5 @@
+_scratch/
+*.log
+artifacts/
+__pycache__/
+*.pt

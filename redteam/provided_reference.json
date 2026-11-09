@@ -1,0 +1,49 @@
+{
+  "experiments": {
+    "scaled_pixel_inpainting": {
+      "description": "Scaled pixel-space inpainting benchmark inspired by the paper's CelebA-HQ 256 pixel-space experiment.",
+      "weight": 1.0,
+      "primary_metric": "ssim",
+      "metrics": {
+        "hole_ssim": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Structural similarity computed only on the hidden inpainting region, so observed pixels cannot dominate the headline score."
+        },
+        "hole_psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "PSNR computed only on the hidden inpainting region, measuring recovery of the content the method actually has to infer."
+        },
+        "ssim": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Full-image structural similarity, retained to catch boundary artifacts and global inconsistency."
+        },
+        "psnr": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Full-image PSNR, retained as a secondary reconstruction-quality check."
+        },
+        "hole_hf_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Cosine alignment of hidden-region Laplacian edge maps, rewarding structural detail without giving blank or oversmoothed holes a low-error shortcut."
+        },
+        "data_mse": {
+          "higher_is_better": false,
+          "coefficient": -250.0,
+          "description": "Forward-model residual on observed pixels, enforcing the paper's hard data-consistency constraint."
+        }
+      },
+      "results": {
+        "ddnm": {"type": "baseline", "psnr": 18.31, "ssim": 0.732},
+        "pseudoinverse": {"type": "baseline"},
+        "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831},
+        "flair_no_dta": {"type": "baseline"},
+        "flair_no_hdc": {"type": "baseline"},
+        "flair_no_calibration": {"type": "baseline"}
+      }
+    }
+  }
+}
