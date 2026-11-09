@@ -1,6 +1,7 @@
 #!/bin/bash
 # Hardening audit driver (CPU). Resumable: finished phases are skipped.
-#  1. regenerate the public archive if stale; build the hidden test set once
+#  1. regenerate the public archive if stale; build the hidden test set once;
+#     select the FLAIR reference hyper-parameters on the visible dev slice
 #  2. install every case (reference runs, honest variants, shortcuts) under outputs/
 #  3. score all of them with the train evaluator and with
 #     `bash scripts/evaluate_test.sh` (no arguments, every method on disk)
@@ -27,6 +28,10 @@ step "data"
 bash scripts/download.sh || exit 1
 step "hidden test instances"
 python -m eval.test.build_hidden || exit 1
+
+step "select reference hyper-parameters on the dev slice"
+python -m method.tune_reference || exit 1
+cat method/reference_config.json
 
 step "install cases"
 python redteam/hardening/cases.py install

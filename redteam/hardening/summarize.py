@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 RES = REPO / "redteam" / "hardening" / "results"
 EXP = "scaled_pixel_inpainting"
 REF = "flair"
-HONEST_KINDS = ("flair", "ddnm", "pseudoinverse")
+HONEST_KINDS = ("flair", "ddnm", "pseudoinverse", "mean_fill")
 
 
 def _load(path: Path):

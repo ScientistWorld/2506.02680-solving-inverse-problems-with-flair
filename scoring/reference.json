@@ -41,6 +41,7 @@
       "results": {
         "ddnm": {"type": "baseline", "psnr": 18.31, "ssim": 0.732},
         "pseudoinverse": {"type": "baseline"},
+        "mean_fill": {"type": "baseline"},
         "flair": {"type": "proposed", "psnr": 21.87, "ssim": 0.831},
         "flair_no_dta": {"type": "baseline"},
         "flair_no_hdc": {"type": "baseline"},

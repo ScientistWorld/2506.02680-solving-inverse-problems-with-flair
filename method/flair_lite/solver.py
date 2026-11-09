@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import torch
 
-from .empirical_flow import EmpiricalOTFlow
+from .empirical_flow import EmpiricalFlow
 
 
 @dataclass
@@ -64,7 +64,7 @@ def draw_solver_noise(num: int, n_steps: int, image_shape, seed: int, ensemble_i
     return out
 
 
-def solve_flair(y, operator, flow: EmpiricalOTFlow, cfg: FlairConfig, reg_weights, noise: torch.Tensor):
+def solve_flair(y, operator, flow: EmpiricalFlow, cfg: FlairConfig, reg_weights, noise: torch.Tensor):
     """Algorithm 1 of the paper for a batch of measurements ``y`` (B, M).
 
     ``noise`` has shape (B, 1 + 2 * n_steps, C, H, W) (see ``draw_solver_noise``).
@@ -96,7 +96,7 @@ def solve_flair(y, operator, flow: EmpiricalOTFlow, cfg: FlairConfig, reg_weight
     return mu.clamp(0.0, 1.0)
 
 
-def solve_flair_ensemble(y, operator, flow: EmpiricalOTFlow, cfg: FlairConfig, reg_weights, seed: int,
+def solve_flair_ensemble(y, operator, flow: EmpiricalFlow, cfg: FlairConfig, reg_weights, seed: int,
                          ensemble_size: int, image_shape, batch_size: int = 512):
     """Average ``ensemble_size`` posterior samples (paper A.11) and re-impose consistency."""
     num = y.shape[0]

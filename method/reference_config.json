@@ -1,0 +1,15 @@
+{
+  "_note": "FLAIR reference configuration. Hyper-parameters marked tuned are selected on the visible dev slice by method/tune_reference.py; the rest are fixed.",
+  "bank_size": 448,
+  "calibration_size": 64,
+  "tau": 16.0,
+  "n_steps": 20,
+  "ts_min": 0.2,
+  "regularizer_weight": 0.4,
+  "reg_lr": 1.0,
+  "likelihood_weight": 0.5,
+  "likelihood_steps": 4,
+  "data_lr": 0.8,
+  "ensemble_size": 8,
+  "seed": 7
+}

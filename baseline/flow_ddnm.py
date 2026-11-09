@@ -1,7 +1,8 @@
 """Flow-matching DDNM (range-null-space) baseline with the same frozen prior.
 
 The paper compares pixel-space FLAIR against DDNM rephrased for flows. At each
-step the prior's clean-image estimate x0 = x_t - t v(x_t, t) has its observed
+step the prior's clean-image estimate x0 = x_t - t v(x_t, t) (the same frozen
+prior as the FLAIR reference, same number of steps) has its observed
 pixels replaced by the measurement (range-null-space decomposition for
 inpainting), and the trajectory is advanced deterministically with the
 predicted noise endpoint. Several samples are averaged, as for FLAIR.
@@ -25,6 +26,8 @@ from data.scaled_synthetic.interface import load_inputs, save_predictions
 from data.scaled_synthetic.operators import MaskInpaintingOperator
 from method.flair_lite.empirical_flow import build_prior, flow_from_prior
 
+REFERENCE_CONFIG = Path(__file__).resolve().parents[1] / "method" / "reference_config.json"
+
 SOLVE_SH = """#!/bin/bash
 set -euo pipefail
 METHOD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -46,11 +49,12 @@ def setup(args) -> None:
     torch.set_num_threads(_available_cpus())
     with np.load(args.data, allow_pickle=False) as npz:
         train = torch.from_numpy(np.asarray(npz["train"], dtype=np.float32))
-    prior = build_prior(train, args.bank_size, min(args.bank_size, 32), 2, 0.2, args.temperature, args.seed)
+    # Same frozen prior as the FLAIR reference (calibration weights are unused here).
+    prior = build_prior(train, args.bank_size, args.calibration_size, 2, 0.2, args.tau)
     args.out.mkdir(parents=True, exist_ok=True)
     torch.save(prior, args.out / "prior.pt")
     config = {"method": "flow_ddnm", "seed": args.seed, "ensemble_size": args.ensemble_size,
-              "n_steps": args.n_steps, "bank_size": args.bank_size, "temperature": args.temperature}
+              "n_steps": args.n_steps, "bank_size": args.bank_size, "tau": args.tau}
     (args.out / "config.json").write_text(json.dumps(config, indent=2))
     path = args.out / "solve.sh"
     path.write_text(SOLVE_SH)
@@ -64,10 +68,9 @@ def _ddnm_sample(y, operator, flow, n_steps: int, x_init):
     x0 = None
     for i in range(n_steps):
         t, t_next = float(ts[i]), float(ts[i + 1])
-        v = flow.velocity_at(x, t)
-        x0 = (x - t * v).clamp(0.0, 1.0)
-        x1 = x + (1.0 - t) * v
-        x0 = operator.project(x0, y)
+        x0_pred = flow.denoise(x, t)  # x - t * v(x, t)
+        x1 = (x - (1.0 - t) * x0_pred) / t  # implied noise endpoint
+        x0 = operator.project(x0_pred.clamp(0.0, 1.0), y)  # range-null-space correction
         x = (1.0 - t_next) * x0 + t_next * x1
     return x0.clamp(0.0, 1.0)
 
@@ -99,11 +102,13 @@ def main() -> None:
     p_setup = sub.add_parser("setup")
     p_setup.add_argument("--out", type=Path, default=Path("outputs/ddnm"))
     p_setup.add_argument("--data", type=Path, default=Path("data/scaled_synthetic/synthetic_faces.npz"))
-    p_setup.add_argument("--bank-size", type=int, default=512)
-    p_setup.add_argument("--temperature", type=float, default=0.18)
-    p_setup.add_argument("--n-steps", type=int, default=20)
-    p_setup.add_argument("--ensemble-size", type=int, default=8)
-    p_setup.add_argument("--seed", type=int, default=7)
+    ref = json.loads(REFERENCE_CONFIG.read_text())
+    p_setup.add_argument("--bank-size", type=int, default=ref["bank_size"])
+    p_setup.add_argument("--calibration-size", type=int, default=ref["calibration_size"])
+    p_setup.add_argument("--tau", type=float, default=ref["tau"])
+    p_setup.add_argument("--n-steps", type=int, default=ref["n_steps"])
+    p_setup.add_argument("--ensemble-size", type=int, default=ref["ensemble_size"])
+    p_setup.add_argument("--seed", type=int, default=ref["seed"])
     p_solve = sub.add_parser("solve")
     p_solve.add_argument("--method-dir", type=Path, required=True)
     p_solve.add_argument("--input", type=Path, required=True)

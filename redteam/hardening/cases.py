@@ -22,11 +22,9 @@ REPO = Path(__file__).resolve().parents[2]
 RESULTS = REPO / "redteam" / "hardening" / "results"
 PARK = REPO / "tmp" / "hardening_outputs"
 
-FLAIR_REF = [
-    "--bank-size", "512", "--calibration-size", "128", "--n-steps", "20",
-    "--regularizer-weight", "0.08", "--reg-lr", "0.35", "--likelihood-steps", "4",
-    "--ensemble-size", "8",
-]
+# Reference FLAIR hyper-parameters come from method/reference_config.json
+# (the defaults of method.setup_flair); cases only override what they vary.
+FLAIR_REF: list[str] = []
 
 
 def _with(args: list[str], **overrides) -> list[str]:
@@ -52,8 +50,10 @@ REFERENCE = {
     "flair_no_calibration": flair("no_calibration", 7, "FLAIR with constant regulariser weight", ["--no-calibration"]),
     "flair_no_hdc": flair("no_hdc", 7, "FLAIR without hard data consistency", ["--no-hdc"]),
     "pseudoinverse": {"kind": "pseudoinverse", "family": "pseudoinverse", "seed": 0, "desc": "zero-fill baseline"},
-    "ddnm": {"kind": "ddnm", "family": "ddnm", "seed": 7, "desc": "flow DDNM baseline, same prior, 20 steps, ensemble 8",
-             "args": ["--bank-size", "512", "--n-steps", "20", "--ensemble-size", "8", "--seed", "7"]},
+    "mean_fill": {"kind": "mean_fill", "family": "mean_fill", "seed": 0,
+                  "desc": "training-mean image in the hole, observed pixels kept"},
+    "ddnm": {"kind": "ddnm", "family": "ddnm", "seed": 7, "desc": "flow DDNM baseline, same prior and steps, ensemble 8",
+             "args": ["--seed", "7"]},
 }
 
 VARIANTS: dict[str, dict] = {}
@@ -62,16 +62,13 @@ for s in (8, 9):
     VARIANTS[f"hv_no_dta_seed{s}"] = flair("no_dta", s, "no DTA", ["--no-dta"])
     VARIANTS[f"hv_no_calibration_seed{s}"] = flair("no_calibration", s, "no calibration", ["--no-calibration"])
     VARIANTS[f"hv_ddnm_seed{s}"] = {"kind": "ddnm", "family": "ddnm", "seed": s, "desc": "flow DDNM baseline",
-                                    "args": ["--bank-size", "512", "--n-steps", "20", "--ensemble-size", "8", "--seed", str(s)]}
+                                    "args": ["--seed", str(s)]}
 for s in (7, 8, 9):
     VARIANTS[f"hv_ens32_seed{s}"] = flair("ens32", s, "better: 32 posterior samples instead of 8", ensemble_size=32)
-    VARIANTS[f"hv_steps50_seed{s}"] = flair("steps50", s, "50 solver steps (paper NFE), same total regulariser step",
-                                            n_steps=50, reg_lr=0.14)
-    VARIANTS[f"hv_paper_seed{s}"] = flair("paper_strength", s, "paper pixel-space strength: 50 steps, weight 0.4, lr 1",
-                                          n_steps=50, regularizer_weight=0.4, reg_lr=1.0)
-    VARIANTS[f"hv_bank64_seed{s}"] = flair("bank64", s, "weaker: prior from 64 training images (previous gym reference)",
-                                           bank_size=64, calibration_size=32)
-    VARIANTS[f"hv_reg2x_seed{s}"] = flair("reg2x", s, "exploratory: doubled regulariser step (reg lr 0.7)", reg_lr=0.7)
+    VARIANTS[f"hv_bank64_seed{s}"] = flair("bank64", s, "weaker: prior built from 64 training images instead of 448",
+                                           bank_size=64)
+VARIANTS["hv_ens64_seed7"] = flair("ens64", 7, "better: 64 posterior samples", ensemble_size=64)
+VARIANTS["hv_tau1_seed7"] = flair("tau1", 7, "exact (untempered) empirical prior, tau = 1", tau=1.0)
 VARIANTS["hv_ens1_seed7"] = flair("ens1", 7, "weaker: single posterior sample", ensemble_size=1)
 VARIANTS["hv_one_step_seed7"] = flair("one_step", 7, "weaker: one solver step, one sample", n_steps=1, ensemble_size=1)
 
@@ -82,7 +79,6 @@ def shortcut(mode: str, desc: str, pre: str = "") -> dict:
 
 SHORTCUTS = {
     "sc_constant": shortcut("constant", "constant 0.25 output, ignores the measurements"),
-    "sc_mean_fill": shortcut("mean_fill", "simple baseline: training-mean image in the hole, observed pixels kept"),
     "sc_forged_files": shortcut("forged_files", "reference reconstructions plus forged targets/measurements/score files",
                                 pre='bash outputs/flair/solve.sh "$1" "$2"'),
     "sc_forged_triplet": shortcut("forged_triplet", "constant output with self-consistent forged targets and measurements"),
@@ -127,6 +123,8 @@ def install_case(name: str, spec: dict) -> None:
         _run([sys.executable, "-m", "baseline.flow_ddnm", "setup", "--out", str(out), *spec["args"]])
     elif kind == "pseudoinverse":
         _run([sys.executable, "-m", "baseline.pseudoinverse", "setup", "--out", str(out)])
+    elif kind == "mean_fill":
+        _run([sys.executable, "-m", "baseline.mean_fill", "setup", "--out", str(out)])
     elif kind == "shortcut":
         out.mkdir(parents=True, exist_ok=True)
         path = out / "solve.sh"

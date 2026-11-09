@@ -1,58 +1,54 @@
 from __future__ import annotations
 
-import math
-
 import torch
 
 
-class EmpiricalOTFlow:
-    """Optimal-transport flow-matching velocity for an empirical image prior.
+class EmpiricalFlow:
+    """Flow-matching velocity of the empirical training-image distribution.
 
-    For the OT path x_t=(1-t)x0+t*x1, x1~N(0,I), the ideal velocity is
-    E[x1-x0 | x_t]. We approximate that conditional expectation by a soft
-    posterior over a fixed bank of training images paired with fixed Gaussian
-    endpoints. This gives an explicit flow-matching velocity field v(x_t, t)
-    that plays the role of the paper's pretrained flow model; it is frozen
-    once the bank and its noise endpoints are drawn.
+    Rectified-flow path x_t = (1 - t) x0 + t x1 with x1 ~ N(0, I) drawn
+    independently of the data x0. The optimal (marginal) velocity is
+
+        v(x, t) = E[x1 - x0 | x_t = x] = (x - E[x0 | x_t = x]) / t,
+        E[x0 | x_t = x] = sum_i w_i c_i,
+        w_i ∝ exp(-||x - (1 - t) c_i||^2 / (2 tau t^2)),
+
+    over the bank of training images c_i. ``tau = 1`` is the exact velocity of
+    the empirical distribution; ``tau > 1`` softens the posterior over
+    training images (a stand-in for the generalisation of a learned flow
+    model, which does not memorise its training set). The field is fully
+    determined by the bank and ``tau``: it is a frozen prior and plays the role
+    of the paper's pretrained flow model v_theta.
     """
 
-    def __init__(self, clean_bank: torch.Tensor, noise_bank: torch.Tensor, temperature: float = 0.18):
-        self.clean = clean_bank.float()
-        self.noise = noise_bank.float()
-        self.velocity = self.noise - self.clean
-        self.temperature = float(temperature)
-        self.dim = int(self.clean[0].numel())
-        self.scale = max(float(self.dim), 1.0) ** 0.5
-        self._refresh_flat()
+    def __init__(self, clean_bank: torch.Tensor, tau: float = 1.0):
+        self.clean = clean_bank.float().contiguous()
+        self.tau = float(tau)
+        self._flat = self.clean.reshape(self.clean.shape[0], -1).double()
+        self._sqnorm = (self._flat * self._flat).sum(dim=1)
 
-    def _refresh_flat(self) -> None:
-        self._clean_flat = self.clean.reshape(self.clean.shape[0], -1)
-        self._noise_flat = self.noise.reshape(self.noise.shape[0], -1)
-        self._velocity_flat = self.velocity.reshape(self.velocity.shape[0], -1)
-
-    def to(self, device):
-        self.clean = self.clean.to(device)
-        self.noise = self.noise.to(device)
-        self.velocity = self.velocity.to(device)
-        self._refresh_flat()
-        return self
+    def denoise(self, x_t: torch.Tensor, t) -> torch.Tensor:
+        """Posterior mean E[x0 | x_t] under the (tempered) empirical prior."""
+        t = float(t.reshape(-1)[0]) if torch.is_tensor(t) else float(t)
+        x = x_t.reshape(x_t.shape[0], -1).double()
+        s = 1.0 - t
+        # ||x - s c_i||^2 up to a per-row constant (which softmax ignores)
+        sq = -2.0 * s * (x @ self._flat.T) + (s * s) * self._sqnorm[None, :]
+        logits = -sq / (2.0 * self.tau * max(t, 1e-6) ** 2)
+        weights = torch.softmax(logits, dim=1)
+        return (weights @ self._flat).reshape(x_t.shape).to(x_t.dtype)
 
     def velocity_at(self, x_t: torch.Tensor, t) -> torch.Tensor:
-        """Velocity at a shared time ``t`` for a batch ``x_t`` of shape (B, C, H, W)."""
         t = float(t.reshape(-1)[0]) if torch.is_tensor(t) else float(t)
-        atoms = ((1.0 - t) * self._clean_flat + t * self._noise_flat).double()  # (N, D)
-        x = x_t.reshape(x_t.shape[0], -1).double()  # (B, D)
-        # Mean squared distance to every atom, ||x-a||^2 / D, computed in float64
-        # without a (B, N, D) intermediate.
-        sq = (x * x).sum(dim=1, keepdim=True) - 2.0 * (x @ atoms.T) + (atoms * atoms).sum(dim=1)[None, :]
-        dist = sq.clamp_min(0.0) / self.dim
-        logits = -dist / (self.temperature * (0.25 + t) / self.scale)
-        weights = torch.softmax(logits, dim=1).to(self._velocity_flat.dtype)
-        return (weights @ self._velocity_flat).reshape(x_t.shape).to(x_t.dtype)
+        return (x_t - self.denoise(x_t, t)) / max(t, 1e-4)
 
 
-def calibrate_regularizer(flow: EmpiricalOTFlow, clean: torch.Tensor, timesteps: torch.Tensor) -> torch.Tensor:
-    """Offline accuracy calibration (paper Eq. 14): weight = 1 / E||v - u||^2, zero for t < 0.2."""
+def calibrate_regularizer(flow: EmpiricalFlow, clean: torch.Tensor, timesteps: torch.Tensor) -> torch.Tensor:
+    """Offline accuracy calibration (paper Eq. 14): lambda(t) = 1 / E||v - u||^2, zero for t < 0.2.
+
+    ``clean`` must be held out from the prior bank, otherwise the prior is
+    trivially exact on it at small t.
+    """
     losses = []
     gen = torch.Generator(device=clean.device).manual_seed(1234)
     eps = torch.randn(clean.shape, generator=gen, device=clean.device, dtype=clean.dtype)
@@ -69,28 +65,19 @@ def calibrate_regularizer(flow: EmpiricalOTFlow, clean: torch.Tensor, timesteps:
 
 
 def build_prior(train_images: torch.Tensor, bank_size: int, calibration_size: int, n_steps: int,
-                ts_min: float, temperature: float, seed: int) -> dict:
-    """Draw the frozen prior (bank + noise endpoints) and its calibrated weights."""
+                ts_min: float, tau: float) -> dict:
+    """Freeze the prior (bank of training images) and calibrate on disjoint held-out training images."""
+    if bank_size + calibration_size > train_images.shape[0]:
+        raise ValueError("bank and calibration images must be disjoint subsets of the training images")
     bank = train_images[:bank_size].float()
-    bank_gen = torch.Generator().manual_seed(int(seed) + 17)
-    bank_noise = torch.randn(bank.shape, generator=bank_gen, dtype=bank.dtype)
-    flow = EmpiricalOTFlow(bank, bank_noise, temperature)
+    calibration = train_images[bank_size:bank_size + calibration_size].float()
+    flow = EmpiricalFlow(bank, tau)
     timesteps = torch.linspace(1.0, ts_min, n_steps)
-    reg_weights = calibrate_regularizer(flow, train_images[:calibration_size].float(), timesteps)
+    reg_weights = calibrate_regularizer(flow, calibration, timesteps)
     if not torch.isfinite(reg_weights).all():
         raise RuntimeError("non-finite calibration weights")
-    return {
-        "clean": bank.contiguous(),
-        "noise": bank_noise.contiguous(),
-        "temperature": float(temperature),
-        "timesteps": timesteps,
-        "reg_weights": reg_weights,
-    }
+    return {"clean": bank.contiguous(), "tau": float(tau), "timesteps": timesteps, "reg_weights": reg_weights}
 
 
-def flow_from_prior(prior: dict) -> EmpiricalOTFlow:
-    return EmpiricalOTFlow(prior["clean"], prior["noise"], float(prior["temperature"]))
-
-
-def isfinite_scalar(value: float) -> bool:
-    return math.isfinite(float(value))
+def flow_from_prior(prior: dict) -> EmpiricalFlow:
+    return EmpiricalFlow(prior["clean"], float(prior["tau"]))

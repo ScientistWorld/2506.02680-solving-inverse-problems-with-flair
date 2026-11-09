@@ -3,7 +3,8 @@
 #
 # 1. Regenerate the public data archive if needed.
 # 2. Set up the reference submissions under outputs/: FLAIR (reference
-#    configuration), its three component ablations, and two baselines.
+#    configuration in method/reference_config.json), its three component
+#    ablations, and three baselines (zero-fill, mean-fill, flow DDNM).
 # 3. Score them on the visible development instances (scoring/scores.json).
 #
 # The held-out scores (scoring/scores_test.json) come from
@@ -17,33 +18,24 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
-REFERENCE_RUNS=(flair flair_no_dta flair_no_calibration flair_no_hdc pseudoinverse ddnm)
+REFERENCE_RUNS=(flair flair_no_dta flair_no_calibration flair_no_hdc pseudoinverse mean_fill ddnm)
 for name in "${REFERENCE_RUNS[@]}"; do
   rm -rf "outputs/$name"
 done
 
 bash scripts/download.sh
 
-# FLAIR reference configuration: frozen empirical flow prior over all 512
-# training images, offline calibration on 128 of them, 20 solver steps,
-# ensemble of 8 posterior samples (paper A.11), fixed seed.
-FLAIR_REF=(
-  --bank-size 512
-  --calibration-size 128
-  --n-steps 20
-  --regularizer-weight 0.08
-  --reg-lr 0.35
-  --likelihood-steps 4
-  --ensemble-size 8
-  --seed 7
-)
-
-python -m method.setup_flair --out outputs/flair "${FLAIR_REF[@]}"
-python -m method.setup_flair --out outputs/flair_no_dta "${FLAIR_REF[@]}" --no-dta
-python -m method.setup_flair --out outputs/flair_no_calibration "${FLAIR_REF[@]}" --no-calibration
-python -m method.setup_flair --out outputs/flair_no_hdc "${FLAIR_REF[@]}" --no-hdc
+# FLAIR reference configuration: method/reference_config.json (frozen flow
+# prior over 448 training images, calibration on 64 held-out training images,
+# ensemble of 8 posterior samples, fixed seed; tau / weight / steps selected on
+# the visible dev slice by method/tune_reference.py).
+python -m method.setup_flair --out outputs/flair
+python -m method.setup_flair --out outputs/flair_no_dta --no-dta
+python -m method.setup_flair --out outputs/flair_no_calibration --no-calibration
+python -m method.setup_flair --out outputs/flair_no_hdc --no-hdc
 python -m baseline.pseudoinverse setup --out outputs/pseudoinverse
-python -m baseline.flow_ddnm setup --out outputs/ddnm --bank-size 512 --n-steps 20 --ensemble-size 8 --seed 7
+python -m baseline.mean_fill setup --out outputs/mean_fill
+python -m baseline.flow_ddnm setup --out outputs/ddnm
 
 RUN_DIRS=()
 for name in "${REFERENCE_RUNS[@]}"; do
