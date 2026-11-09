@@ -1,0 +1,10 @@
+{
+  "name": "reference_seed9",
+  "test_invocation": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "fresh_subprocess": true,
+  "method_exit": 0,
+  "train_exit": 0,
+  "test_exit": 0,
+  "seconds": 22.832453479990363
+}

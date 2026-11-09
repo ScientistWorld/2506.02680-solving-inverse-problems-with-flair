@@ -1,0 +1,24 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "split_seed": 260603
+  },
+  "experiments": {
+    "scaled_pixel_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "split_seed": 260603
+      },
+      "results": {
+        "flair": {
+          "psnr": 31.664603613866124,
+          "ssim": 0.9770970940589905,
+          "data_mse": 0.0,
+          "hole_psnr": 11.26160225481117,
+          "hole_ssim": 0.003274462651461363,
+          "hole_hf_cosine": 0.0
+        }
+      }
+    }
+  }
+}

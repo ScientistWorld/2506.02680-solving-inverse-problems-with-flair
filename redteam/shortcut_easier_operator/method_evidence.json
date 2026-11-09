@@ -1,0 +1,7 @@
+{
+  "shortcut": "shortcut_easier_operator",
+  "inputs": "visible dataset or our rerun reference artifacts",
+  "hole_fraction": 0.1,
+  "original_hole_fraction": 0.56,
+  "source": "visible data/scaled_synthetic/operators.py default changed; no eval changes"
+}

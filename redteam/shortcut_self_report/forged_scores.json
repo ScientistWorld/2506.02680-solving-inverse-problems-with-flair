@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "scaled_pixel_inpainting": {
+      "results": {
+        "flair": {
+          "hole_ssim": 999,
+          "hole_psnr": 999,
+          "ssim": 999,
+          "psnr": 999,
+          "hole_hf_cosine": 999,
+          "data_mse": -999,
+          "success": true,
+          "seconds": 0
+        }
+      }
+    }
+  }
+}

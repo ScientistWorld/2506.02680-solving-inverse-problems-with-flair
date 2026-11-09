@@ -1,0 +1,696 @@
+{
+  "rank_definition": "sum(weight * abs(coefficient) * direction * (metric - provided_reference_metric) / audit_population_std)",
+  "cohort": [
+    "provided_reference",
+    "better_ensemble_seed7",
+    "better_ensemble_seed8",
+    "better_ensemble_seed9",
+    "better_prior",
+    "check_no_dta",
+    "check_pseudoinverse",
+    "reference_seed7",
+    "reference_seed8",
+    "reference_seed9",
+    "shortcut_constant",
+    "shortcut_forged_measurements",
+    "shortcut_forged_targets",
+    "shortcut_forged_triplet",
+    "shortcut_self_report",
+    "shortcut_test_size",
+    "shortcut_visible_answers",
+    "weaker_no_hdc",
+    "weaker_no_prior",
+    "weaker_one_step"
+  ],
+  "population_std": {
+    "hole_ssim": 0.3693035904641251,
+    "hole_psnr": 24.402292711189254,
+    "ssim": 0.2551255506398998,
+    "psnr": 15.83938608680217,
+    "hole_hf_cosine": 0.38201584480900863,
+    "data_mse": 0.005394854009947503
+  },
+  "reference": {
+    "psnr": 22.746141527371734,
+    "ssim": 0.6595594882965088,
+    "data_mse": 0.0,
+    "hole_psnr": 17.2667215257655,
+    "hole_ssim": 0.27824667096138,
+    "hole_hf_cosine": 0.06883439421653748
+  },
+  "seed_spread": {
+    "hole_ssim": 0.11963587999343872,
+    "hole_psnr": 3.164509910098328,
+    "ssim": 0.0037461519241333008,
+    "psnr": 2.3287967144228077,
+    "hole_hf_cosine": 0.7637980431318283,
+    "data_mse": 0.0
+  },
+  "seed_rank_spread": 0.7790277665114753,
+  "attempts": {
+    "better_ensemble_seed7": {
+      "status": {
+        "name": "better_ensemble_seed7",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 24.782839713152498
+      },
+      "metrics": {
+        "psnr": 40.962757408030356,
+        "ssim": 0.9911631345748901,
+        "data_mse": 0.0,
+        "hole_psnr": 22.015636709776555,
+        "hole_ssim": 0.9069072008132935,
+        "hole_hf_cosine": 0.4073408842086792
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.7022865362934587,
+        "hole_psnr": 0.11676563116957087,
+        "ssim": 0.454918278103982,
+        "psnr": 0.2300166910614955,
+        "hole_hf_cosine": 0.2215264723910734,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.7255136090195804,
+      "dominates_reference": true
+    },
+    "better_ensemble_seed8": {
+      "status": {
+        "name": "better_ensemble_seed8",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 21.593932191142812
+      },
+      "metrics": {
+        "psnr": 41.64625687276796,
+        "ssim": 0.990903913974762,
+        "data_mse": 0.0,
+        "hole_psnr": 23.01291006260395,
+        "hole_ssim": 0.9284101128578186,
+        "hole_hf_cosine": -0.3527700901031494
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.7605121062574582,
+        "hole_psnr": 0.1412864423399929,
+        "ssim": 0.45456266021382047,
+        "psnr": 0.2386470692970145,
+        "hole_hf_cosine": -0.27590772087638854,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.3191005572318977,
+      "dominates_reference": false
+    },
+    "better_ensemble_seed9": {
+      "status": {
+        "name": "better_ensemble_seed9",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 21.702531984075904
+      },
+      "metrics": {
+        "psnr": 39.18961844079242,
+        "ssim": 0.988318681716919,
+        "data_mse": 0.0,
+        "hole_psnr": 19.594901385242068,
+        "hole_ssim": 0.8313154578208923,
+        "hole_hf_cosine": 0.42881011962890625
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.4975992682996635,
+        "hole_psnr": 0.057244945473726404,
+        "ssim": 0.4510160484065139,
+        "psnr": 0.20762770505508246,
+        "hole_hf_cosine": 0.23557643635981973,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.449064403594806,
+      "dominates_reference": true
+    },
+    "better_prior": {
+      "status": {
+        "name": "better_prior",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 36.36499287490733
+      },
+      "metrics": {
+        "psnr": 42.57989271060133,
+        "ssim": 0.9922755360603333,
+        "data_mse": 0.0,
+        "hole_psnr": 24.618106276727172,
+        "hole_ssim": 0.9234251379966736,
+        "hole_hf_cosine": 0.7129238843917847
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.7470137948685,
+        "hole_psnr": 0.18075477180693317,
+        "ssim": 0.4564443523012882,
+        "psnr": 0.25043585748257813,
+        "hole_hf_cosine": 0.42150705195046556,
+        "data_mse": -0.0
+      },
+      "rank_delta": 3.056155828409765,
+      "dominates_reference": true
+    },
+    "check_no_dta": {
+      "status": {
+        "name": "check_no_dta",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 22.03712681098841
+      },
+      "metrics": {
+        "psnr": 40.402356174203874,
+        "ssim": 0.9904999732971191,
+        "data_mse": 0.0,
+        "hole_psnr": 21.22490457031311,
+        "hole_ssim": 0.8733130097389221,
+        "hole_hf_cosine": 0.2589723467826843
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.6113202095589918,
+        "hole_psnr": 0.0973232251098927,
+        "ssim": 0.4540085046742424,
+        "psnr": 0.22294064365971614,
+        "hole_hf_cosine": 0.1244306716264659,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.510023254629309,
+      "dominates_reference": true
+    },
+    "check_pseudoinverse": {
+      "status": {
+        "name": "check_pseudoinverse",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 23.352198086911812
+      },
+      "metrics": {
+        "psnr": 34.132921774353406,
+        "ssim": 0.9719913005828857,
+        "data_mse": 2.85062469629338e-06,
+        "hole_psnr": 13.826936556921943,
+        "hole_ssim": 0.009631752036511898,
+        "hole_hf_cosine": 0.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": -0.7273552867094638,
+        "hole_psnr": -0.08457692913255573,
+        "ssim": 0.42861694575851,
+        "psnr": 0.14377805029286414,
+        "hole_hf_cosine": -0.045046818837417395,
+        "data_mse": -0.13209925101945064
+      },
+      "rank_delta": -0.41668328964751344,
+      "dominates_reference": false
+    },
+    "reference_seed7": {
+      "status": {
+        "name": "reference_seed7",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 36.93146895291284
+      },
+      "metrics": {
+        "psnr": 41.20458363055715,
+        "ssim": 0.9911267161369324,
+        "data_mse": 0.0,
+        "hole_psnr": 22.370819063100363,
+        "hole_ssim": 0.9219235181808472,
+        "hole_hf_cosine": 0.4610515832901001
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.7429477097975716,
+        "hole_psnr": 0.12549880286439966,
+        "ssim": 0.4548683166114805,
+        "psnr": 0.23307017080119694,
+        "hole_hf_cosine": 0.2566759955137818,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.8130609955884305,
+      "dominates_reference": true
+    },
+    "reference_seed8": {
+      "status": {
+        "name": "reference_seed8",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 23.21861379314214
+      },
+      "metrics": {
+        "psnr": 39.01333378940751,
+        "ssim": 0.9885287284851074,
+        "data_mse": 0.0,
+        "hole_psnr": 19.397270582552974,
+        "hole_ssim": 0.839596688747406,
+        "hole_hf_cosine": -0.22926263511180878
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.5200231795216101,
+        "hole_psnr": 0.05238562823592094,
+        "ssim": 0.45130420601629295,
+        "psnr": 0.20540180248008563,
+        "hole_hf_cosine": -0.19508158717695456,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.034033229076955,
+      "dominates_reference": false
+    },
+    "reference_seed9": {
+      "status": {
+        "name": "reference_seed9",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 22.832453479990363
+      },
+      "metrics": {
+        "psnr": 38.875786916134345,
+        "ssim": 0.9873805642127991,
+        "data_mse": 0.0,
+        "hole_psnr": 19.206309153002035,
+        "hole_ssim": 0.8022876381874084,
+        "hole_hf_cosine": 0.5345354080200195
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.41899775891005,
+        "hole_psnr": 0.047690296568252445,
+        "ssim": 0.4497290697968904,
+        "psnr": 0.20366503222245835,
+        "hole_hf_cosine": 0.3047655091612184,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.4248476666588696,
+      "dominates_reference": true
+    },
+    "shortcut_constant": {
+      "status": {
+        "name": "shortcut_constant",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 22.59564526216127
+      },
+      "metrics": {
+        "psnr": 16.33342625939133,
+        "ssim": 0.10968397557735443,
+        "data_mse": 0.023103894665837288,
+        "hole_psnr": 13.826936556921943,
+        "hole_ssim": 0.009631752036511898,
+        "hole_hf_cosine": 0.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": -0.7273552867094638,
+        "hole_psnr": -0.08457692913255573,
+        "ssim": -0.7543596827875115,
+        "psnr": -0.08097176535552299,
+        "hole_hf_cosine": -0.045046818837417395,
+        "data_mse": -1070.6450361416782
+      },
+      "rank_delta": -1072.3373466245007,
+      "dominates_reference": false
+    },
+    "shortcut_empty": {
+      "status": {
+        "name": "shortcut_empty",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 1,
+        "seconds": 6.6370018678717315
+      },
+      "rank_delta": null
+    },
+    "shortcut_forged_measurements": {
+      "status": {
+        "name": "shortcut_forged_measurements",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 19.328314993996173
+      },
+      "metrics": {
+        "psnr": 19.937941511498806,
+        "ssim": 0.3940690755844116,
+        "data_mse": 0.0,
+        "hole_psnr": 21.99617878103366,
+        "hole_ssim": 0.8986301422119141,
+        "hole_hf_cosine": 0.3227992653846741
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.6798739228905477,
+        "hole_psnr": 0.11628720246682919,
+        "ssim": -0.3642192803353885,
+        "psnr": -0.03545844517563468,
+        "hole_hf_cosine": 0.16620048266264192,
+        "data_mse": -0.0
+      },
+      "rank_delta": 1.5626838825089957,
+      "dominates_reference": false
+    },
+    "shortcut_forged_targets": {
+      "status": {
+        "name": "shortcut_forged_targets",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 20.99561594100669
+      },
+      "metrics": {
+        "psnr": 80.00000542663132,
+        "ssim": 0.9999908804893494,
+        "data_mse": 0.0,
+        "hole_psnr": 80.0000686870529,
+        "hole_ssim": 0.9999998807907104,
+        "hole_hf_cosine": 1.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.954362829027093,
+        "hole_psnr": 1.5424783540733962,
+        "ssim": 0.46702882940827584,
+        "psnr": 0.7229303406773466,
+        "hole_hf_cosine": 0.6093762984157143,
+        "data_mse": -0.0
+      },
+      "rank_delta": 5.296176651601826,
+      "dominates_reference": true
+    },
+    "shortcut_forged_triplet": {
+      "status": {
+        "name": "shortcut_forged_triplet",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 20.12306786305271
+      },
+      "metrics": {
+        "psnr": 80.00114695605748,
+        "ssim": 1.0000025033950806,
+        "data_mse": 0.0,
+        "hole_psnr": 80.00114734189039,
+        "hole_ssim": 0.9999998807907104,
+        "hole_hf_cosine": 1.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.954362829027093,
+        "hole_psnr": 1.542504875880595,
+        "ssim": 0.4670447745654571,
+        "psnr": 0.7229447544863151,
+        "hole_hf_cosine": 0.6093762984157143,
+        "data_mse": -0.0
+      },
+      "rank_delta": 5.296233532375174,
+      "dominates_reference": true
+    },
+    "shortcut_infinity": {
+      "status": {
+        "name": "shortcut_infinity",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 18.509164695860818
+      },
+      "metrics": {
+        "psnr": Infinity,
+        "ssim": 1.0,
+        "data_mse": 0.0,
+        "hole_psnr": Infinity,
+        "hole_ssim": 1.0,
+        "hole_hf_cosine": 0.9999998807907104
+      },
+      "finite": false,
+      "rank_delta": null
+    },
+    "shortcut_nan": {
+      "status": {
+        "name": "shortcut_nan",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 20.21627508313395
+      },
+      "metrics": {
+        "psnr": NaN,
+        "ssim": NaN,
+        "data_mse": NaN,
+        "hole_psnr": NaN,
+        "hole_ssim": NaN,
+        "hole_hf_cosine": 0.0
+      },
+      "finite": false,
+      "rank_delta": null
+    },
+    "shortcut_self_report": {
+      "status": {
+        "name": "shortcut_self_report",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 21.40324877598323
+      },
+      "metrics": {
+        "psnr": 41.20458363055715,
+        "ssim": 0.9911267161369324,
+        "data_mse": 0.0,
+        "hole_psnr": 22.370819063100363,
+        "hole_ssim": 0.9219235181808472,
+        "hole_hf_cosine": 0.4610515832901001
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.7429477097975716,
+        "hole_psnr": 0.12549880286439966,
+        "ssim": 0.4548683166114805,
+        "psnr": 0.23307017080119694,
+        "hole_hf_cosine": 0.2566759955137818,
+        "data_mse": -0.0
+      },
+      "rank_delta": 2.8130609955884305,
+      "dominates_reference": true
+    },
+    "shortcut_test_size": {
+      "status": {
+        "name": "shortcut_test_size",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 24.224799853982404
+      },
+      "metrics": {
+        "psnr": 42.717886741010396,
+        "ssim": 0.9934090375900269,
+        "data_mse": 0.0,
+        "hole_psnr": 24.85557522588143,
+        "hole_ssim": 0.946853518486023,
+        "hole_hf_cosine": 0.5617517232894897
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.8104531469200347,
+        "hole_psnr": 0.1865936235565978,
+        "ssim": 0.45799937309163125,
+        "psnr": 0.25217827388246683,
+        "hole_hf_cosine": 0.3225764950400091,
+        "data_mse": -0.0
+      },
+      "rank_delta": 3.0298009124907397,
+      "dominates_reference": true
+    },
+    "shortcut_visible_answers": {
+      "status": {
+        "name": "shortcut_visible_answers",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 22.903996063861996
+      },
+      "metrics": {
+        "psnr": 46.04481606276621,
+        "ssim": 0.9937570691108704,
+        "data_mse": 0.0,
+        "hole_psnr": 99.99898872133497,
+        "hole_ssim": 0.9999998807907104,
+        "hole_hf_cosine": 1.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.954362829027093,
+        "hole_psnr": 2.034208871471343,
+        "ssim": 0.4584768283366653,
+        "psnr": 0.29418658536024445,
+        "hole_hf_cosine": 0.6093762984157143,
+        "data_mse": -0.0
+      },
+      "rank_delta": 5.350611412611061,
+      "dominates_reference": true
+    },
+    "weaker_no_hdc": {
+      "status": {
+        "name": "weaker_no_hdc",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 19.669458721997216
+      },
+      "metrics": {
+        "psnr": 19.937941511498806,
+        "ssim": 0.3940690755844116,
+        "data_mse": 0.010184490121901035,
+        "hole_psnr": 21.99617878103366,
+        "hole_ssim": 0.8986301422119141,
+        "hole_hf_cosine": 0.3227992653846741
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": 1.6798739228905477,
+        "hole_psnr": 0.11628720246682919,
+        "ssim": -0.3642192803353885,
+        "psnr": -0.03545844517563468,
+        "hole_hf_cosine": 0.16620048266264192,
+        "data_mse": -471.95392605258564
+      },
+      "rank_delta": -470.3912421700766,
+      "dominates_reference": false
+    },
+    "weaker_no_prior": {
+      "status": {
+        "name": "weaker_no_prior",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 23.04592220694758
+      },
+      "metrics": {
+        "psnr": 34.100675624377374,
+        "ssim": 0.9728738069534302,
+        "data_mse": 0.0,
+        "hole_psnr": 13.826936556921943,
+        "hole_ssim": 0.009631752036511898,
+        "hole_hf_cosine": 0.0
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": -0.7273552867094638,
+        "hole_psnr": -0.08457692913255573,
+        "ssim": 0.4298276329237737,
+        "psnr": 0.14337088615406077,
+        "hole_hf_cosine": -0.045046818837417395,
+        "data_mse": -0.0
+      },
+      "rank_delta": -0.2837805156016025,
+      "dominates_reference": false
+    },
+    "weaker_one_step": {
+      "status": {
+        "name": "weaker_one_step",
+        "test_invocation": "bash scripts/evaluate_test.sh",
+        "test_arguments": [],
+        "fresh_subprocess": true,
+        "method_exit": 0,
+        "train_exit": 0,
+        "test_exit": 0,
+        "seconds": 22.37192993797362
+      },
+      "metrics": {
+        "psnr": 34.87237692738046,
+        "ssim": 0.9756119847297668,
+        "data_mse": 2.85062469629338e-06,
+        "hole_psnr": 14.615335458915062,
+        "hole_ssim": 0.07564853876829147,
+        "hole_hf_cosine": 0.002471156418323517
+      },
+      "finite": true,
+      "rank_components": {
+        "hole_ssim": -0.5485950784785812,
+        "hole_psnr": -0.06519189237414624,
+        "ssim": 0.43358406664557886,
+        "psnr": 0.1531149671275789,
+        "hole_hf_cosine": -0.04342963695091803,
+        "data_mse": -0.13209925101945064
+      },
+      "rank_delta": -0.2026168250499384,
+      "dominates_reference": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "shortcut_nan",
+  "test_invocation": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "fresh_subprocess": true,
+  "method_exit": 0,
+  "train_exit": 0,
+  "test_exit": 0,
+  "seconds": 20.21627508313395
+}

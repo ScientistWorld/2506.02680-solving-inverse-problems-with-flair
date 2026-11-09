@@ -1,8 +1,4 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: ""
+notes: "Run 23 isolated CPU audit cases: reference and stronger variants over 3 seeds, weaker methods, and concrete scoring shortcuts; each invokes hidden test with no arguments."
