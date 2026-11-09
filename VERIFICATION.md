@@ -1,3 +1,5 @@
+> **Superseded (iteration 11):** this file describes the pre-hardening evaluator that scored method-written `predictions.pt`/`targets.pt`/`measurements.pt`. The current interface (`outputs/<name>/solve.sh`, evaluator-owned instances) is described in `briefing/evaluation.md` and `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

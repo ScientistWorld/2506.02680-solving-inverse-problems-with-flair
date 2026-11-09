@@ -67,3 +67,10 @@
 - Paper data/model: FFHQ/DIV2K or CelebA-HQ with SD3.5 or a released pixel-space flow model. Substitution: deterministic 32x32 synthetic face-like images and an empirical OT flow-matching prior over a calibration bank. Reason: the SD3.5 setup is too large/gated for the first executable benchmark, and the released repo does not include the pixel-space model branch. The solver still implements FLAIR's computational steps: flow velocity regularizer, calibrated timestep weights, DTA, and hard data consistency.
 - Paper super-resolution task: x8 on 256px or 768px images. Substitution: x4 on 32x32 images. Reason: x8 would leave only 4x4 measurements and make the scaled task poorly conditioned at this image size.
 - Current scored target: inpainting only. The attempted SR4 expansion is documented as a failed expansion and is not listed as a scoring target.
+
+## Hardening (iteration 11, 2026-11-09)
+
+- Evaluator redesign: hidden test instances live only in `eval/test/` (256 images, seeds never stored); every method is `outputs/<name>/solve.sh`, run by the evaluator on measurements only; train (public dev, 64) and test share the interface and metrics but not code.
+- Failure rules: wrong shape/count, NaN/Inf, values outside [-0.1, 1.1], crash/timeout, or `data_mse > 1e-4` score as failed with worst-case metrics. `data_mse` is a gate (coefficient 0) instead of a ranked metric.
+- The inherited prior stand-in (training images tied to fixed noise vectors) was not a valid flow-matching velocity; FLAIR with it lost to mean-fill. Replaced by the exact empirical flow velocity with a posterior temperature, calibration on held-out training images, reference hyper-parameters selected on the dev slice (tau 4, weight 0.4, 50 steps, ensemble 8).
+- Job `21485bf3-057`: reference hidden-test hole SSIM 0.785, hole PSNR 22.77, SSIM 0.922, PSNR 28.21; flow DDNM 0.762, mean-fill 0.742, zero-fill 0.112. Full details, shortcut results and residual risks in `HARDENING.md`.

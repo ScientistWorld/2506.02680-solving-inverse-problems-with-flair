@@ -39,5 +39,11 @@
 - Updated method-agnostic documentation to match the shipped inpainting-only gym.
 - Refreshed `scoring/scores.json` with hidden-region diagnostics from the completed train/test score artifacts.
 
+### [2026-11-09 04:40] - secondary_claims
+- Hardening iteration: evaluator now owns 256 hidden test instances (unstored seeds), the mask, noise and count; methods are run through `outputs/<name>/solve.sh` on measurements only; invalid output or `data_mse > 1e-4` scores as failed.
+- Replaced the broken fixed-noise prior stand-in with the exact empirical flow-matching velocity (held-out calibration, dev-tuned tau/weight/steps). The old reference lost to mean-fill (hidden hole SSIM 0.325 vs 0.742); the new one scores 0.785 / 22.77 dB / SSIM 0.922 and beats flow DDNM (0.762), mean-fill (0.742) and zero-fill (0.112).
+- Secondary claims reproduced on the hidden test: hard data consistency (without it the run fails the constraint) and deterministic trajectory adjustment (removing it lowers every metric, paired z −9.7). Calibrated weighting is not reproduced as a net gain (tie; only edge alignment favours it).
+- Seed noise 0.014 rank; better variant (exact prior) +0.050; weaker variants −0.12 to −9. See HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
