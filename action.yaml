@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Audit complete in commit 45f902d: five finite shortcut wins and one tie; genuine gains below seed spread; primary SSIM reproduction check fails. Benchmark files restored."
