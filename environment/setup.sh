@@ -16,4 +16,6 @@
 
 set -e
 
-uv pip install --system numpy torch torchvision
+# torch/torchvision from PyPI bundle the CUDA runtime (GPU jobs use the host driver);
+# pillow decodes the PNG image banks; pyarrow reads the CelebA-HQ parquet shards.
+uv pip install --system numpy torch torchvision pillow pyarrow

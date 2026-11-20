@@ -1,14 +1,14 @@
 #!/bin/bash
 # Set up the paper's method (FLAIR) as a submission directory and score it on
-# the visible development instances.
+# the public dev slice.
 #
-# FLAIR is training-free: setup freezes the flow prior and calibrates the
-# regulariser weight offline; outputs/<name>/solve.sh reconstructs whatever
+# FLAIR is training-free: setup freezes the solver configuration and the
+# offline calibration curve; outputs/<name>/solve.sh reconstructs whatever
 # measurements the evaluator hands it.
 #
 # Usage:
-#   bash scripts/method.sh                       # reference config -> outputs/flair
-#   bash scripts/method.sh --out outputs/my_variant --ensemble-size 32
+#   bash scripts/method.sh                                  # reference -> outputs/flair
+#   bash scripts/method.sh --out outputs/my_variant --n-steps 100
 
 set -e
 

@@ -1,15 +1,20 @@
 {
-  "_note": "FLAIR reference configuration. tau, regularizer_weight and n_steps were selected on the visible dev slice by method/tune_reference.py (see method/tuning/dev_sweep.json); reg_lr = 1 as in the paper; the rest are fixed.",
-  "bank_size": 448,
-  "calibration_size": 64,
-  "tau": 4.0,
-  "n_steps": 50,
-  "ts_min": 0.2,
-  "regularizer_weight": 0.4,
-  "reg_lr": 1.0,
-  "likelihood_weight": 0.5,
-  "likelihood_steps": 4,
-  "data_lr": 0.8,
-  "ensemble_size": 8,
-  "seed": 7
+  "_note": "Reference FLAIR configuration for pixel-space inpainting with the RF CelebA-HQ 256 prior. Paper settings (Sec. 4.1, A.4, A.9): 50 steps from t=1 down to 0.2, alpha = 1 - t, regulariser weight 0.4 with SGD lr 1, likelihood weight 0.5 tied to the calibrated lambda(t), data-term SGD with early stopping at 1e-4 per measurement and at most 15 steps (official inpainting config), one posterior sample per instance. data_lr = 1 is the pixel-space choice (the latent-space configs use 0.1 behind the VAE).",
+  "solver": {
+    "n_steps": 50,
+    "ts_min": 0.2,
+    "regularizer_weight": 0.4,
+    "likelihood_weight": 0.5,
+    "likelihood_steps": 15,
+    "early_stopping": 0.0001,
+    "data_lr": 1.0,
+    "reg_lr": 1.0,
+    "reg_shift": 0.0,
+    "weighting": "calibrated",
+    "use_dta": true,
+    "use_hdc": true,
+    "ensemble_size": 1,
+    "seed": 0,
+    "batch_size": 8
+  }
 }

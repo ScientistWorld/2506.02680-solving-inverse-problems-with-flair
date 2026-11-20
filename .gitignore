@@ -7,7 +7,7 @@ checkpoints/
 *.bin
 *.npy
 *.npz
-!data/scaled_synthetic/synthetic_faces.npz
+!data/celebahq256/public_celebahq256.npz
 *.h5
 *.hdf5
 *.pkl
@@ -238,6 +238,9 @@ core.[0-9]*
 data/downloads/
 
 # Hidden test instances ship with eval/test (tracked); per-instance audit dumps do not.
-!eval/test/hidden_inpainting.npz
+!eval/test/hidden_celebahq256.npz
+# LPIPS v0.1 AlexNet linear layers (6 KB each), pinned by hash in the evaluators.
+!eval/train/lpips_alex_v0.1.pth
+!eval/test/lpips_alex_v0.1.pth
 redteam/hardening/results/test_details.json
 redteam/hardening/results/*.tmp

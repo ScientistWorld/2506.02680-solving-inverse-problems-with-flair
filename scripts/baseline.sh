@@ -1,10 +1,9 @@
 #!/bin/bash
-# Set up a baseline submission directory and score it on the visible
-# development instances.
+# Set up a baseline submission directory and score it on the public dev slice.
 #
 # Usage:
-#   bash scripts/baseline.sh            # pseudoinverse (zero-fill)
-#   bash scripts/baseline.sh ddnm       # flow-matching DDNM with the same prior
+#   bash scripts/baseline.sh                 # harmonic (Laplace) fill
+#   bash scripts/baseline.sh ddnm|dps|pigdm|pseudoinverse|harmonic
 
 set -e
 
@@ -13,10 +12,6 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 
-NAME="${1:-pseudoinverse}"
-case "$NAME" in
-  pseudoinverse) python -m baseline.pseudoinverse setup --out outputs/pseudoinverse ;;
-  ddnm) python -m baseline.flow_ddnm setup --out outputs/ddnm ;;
-  *) echo "unknown baseline: $NAME" >&2; exit 2 ;;
-esac
+NAME="${1:-harmonic}"
+python -m baseline.setup_baseline --method "$NAME" --out "outputs/$NAME"
 bash scripts/evaluate.sh --runs "outputs/$NAME"

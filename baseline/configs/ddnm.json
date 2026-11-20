@@ -1,0 +1,4 @@
+{
+ "note": "Placeholder until baseline/tune_baselines.py writes the dev-tuned value.",
+ "config": {"n_steps": 50, "gamma": 1.0, "eta": 0.0, "seed": 0, "batch_size": 8}
+}
