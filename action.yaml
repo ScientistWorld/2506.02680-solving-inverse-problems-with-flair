@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Hardened gym: evaluator-owned 256-instance hidden test run through outputs/<name>/solve.sh, failure gating, fixed prior stand-in (FLAIR now beats DDNM/mean-fill/zero-fill); seed noise 0.014 vs better variant +0.050; all major shortcuts fail or tie; see HARDENING.md."
+notes: ""
