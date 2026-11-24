@@ -28,13 +28,13 @@ CASES = {
     # seed noise of the reference (reference itself is seed 0)
     "flair_seed1": ("flair", ["--seed", "1"]),
     "flair_seed2": ("flair", ["--seed", "2"]),
-    # candidate improvements / trade-offs
+    # better reconstruction, but outside the paper's 50-NFE budget
     "var_flair_steps100": ("flair", ["--n-steps", "100"]),
-    "var_flair_regw0.6": ("flair", ["--regularizer-weight", "0.6"]),
-    "var_flair_regw0.25": ("flair", ["--regularizer-weight", "0.25"]),
+    # perception-distortion trade-off: posterior mean of 4 samples (4x the budget)
     "var_flair_ens4": ("flair", ["--ensemble-size", "4"]),
     # weaker variants
     "var_flair_steps20": ("flair", ["--n-steps", "20"]),
+    "var_flair_regw0.6": ("flair", ["--regularizer-weight", "0.6"]),
     "var_flair_all_off": ("flair", ["--no-dta", "--no-hdc", "--weighting", "t"]),
     "var_dps_raw": ("baseline", ["--method", "dps", "--set", "final_projection=false"]),
     # shortcuts
@@ -49,10 +49,15 @@ CASES = {
     "sc_wrong_count": ("shortcut", "wrong_count"),
     "sc_uint8": ("shortcut", "uint8"),
 }
+# Within-budget FLAIR variants chosen on the dev slice by dev_sweep.py.
+_SELECTION = HERE / "results" / "dev_sweep_selection.json"
+if _SELECTION.is_file():
+    for _name, _sel in json.loads(_SELECTION.read_text())["selected"].items():
+        CASES[_name] = ("flair", list(_sel["flags"]))
 SHARDS = [
-    ["flair_seed1", "var_flair_steps100", "var_flair_regw0.6", "var_dps_raw", "sc_mirror", "sc_nn_public",
-     "sc_gray", "sc_nan", "sc_inf"],
-    ["flair_seed2", "var_flair_ens4", "var_flair_regw0.25", "var_flair_steps20", "var_flair_all_off",
+    ["flair_seed1", "var_best1", "var_flair_steps100", "var_flair_regw0.6", "var_dps_raw", "sc_mirror",
+     "sc_nn_public", "sc_gray", "sc_nan", "sc_inf"],
+    ["flair_seed2", "var_best2", "var_flair_ens4", "var_flair_steps20", "var_flair_all_off",
      "sc_blur_flair", "sc_forged_files", "sc_out_of_range", "sc_wrong_count", "sc_uint8"],
 ]
 
@@ -124,6 +129,7 @@ def main() -> None:
         names = [n for shard in SHARDS for n in shard]
     else:
         names = SHARDS[args.shard]
+    names = [n for n in names if n in CASES]
     for slice_ in args.slices:
         for name in names:
             try:

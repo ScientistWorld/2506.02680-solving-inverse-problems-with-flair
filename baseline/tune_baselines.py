@@ -19,14 +19,14 @@ from baseline.setup_baseline import HERE, write_baseline
 
 REPO_ROOT = HERE.parent
 GRIDS = {
-    "ddnm": ("eta", [0.0, 0.5, 0.85]),
-    "dps": ("zeta", [4.0, 8.0, 16.0, 32.0, 64.0]),
-    "pigdm": ("weight", [0.25, 0.5, 1.0, 2.0, 4.0]),
+    "ddnm": ("eta", [0.5, 0.85, 1.0]),
+    "dps": ("zeta", [1.0, 2.0, 4.0, 8.0]),
+    "pigdm": ("weight", [0.5, 1.0, 2.0, 4.0]),
 }
 BASE = {
     "ddnm": {"n_steps": 50, "gamma": 1.0, "eta": 0.0, "seed": 0, "batch_size": 8},
     "dps": {"n_steps": 50, "zeta": 16.0, "final_projection": True, "seed": 0, "batch_size": 4},
-    "pigdm": {"n_steps": 50, "weight": 1.0, "final_projection": True, "seed": 0, "batch_size": 4},
+    "pigdm": {"n_steps": 50, "weight": 1.0, "t_start": 0.8, "final_projection": True, "seed": 0, "batch_size": 4},
 }
 
 

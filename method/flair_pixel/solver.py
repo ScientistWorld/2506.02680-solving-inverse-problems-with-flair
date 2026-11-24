@@ -41,7 +41,8 @@ class FlairConfig:
     data_lr: float = 1.0
     reg_lr: float = 1.0
     reg_shift: float = 0.0
-    weighting: str = "calibrated"  # "calibrated" (CRW) | "t" (ablation: lambda(t) = t)
+    weighting: str = "calibrated"  # "calibrated" (CRW) | "calibrated_shift" (A.6 lambda_shift) | "t" (ablation)
+    alpha_schedule: str = "1-t"  # DTA mixing alpha(t); the paper uses 1 - t
     use_dta: bool = True
     use_hdc: bool = True
     ensemble_size: int = 1
@@ -57,12 +58,29 @@ def regularizer_weights(cfg: FlairConfig, lcfm: np.ndarray | None) -> np.ndarray
         w = 1.0 / (np.asarray(lcfm, dtype=np.float64) + 1e-7)
         w = w / np.nansum(w) * w.shape[0]
         w = np.clip(w + cfg.reg_shift, 0.0, None)
+    elif cfg.weighting == "calibrated_shift":
+        # A.6: lambda_shift = L^-1(t) - L^-1(t=0), so the weight vanishes at t = 0.
+        if lcfm is None:
+            raise ValueError("calibrated weighting needs the calibration curve")
+        w = 1.0 / (np.asarray(lcfm, dtype=np.float64) + 1e-7)
+        w = w / np.nansum(w) * w.shape[0]
+        w = np.clip(w - w[-1], 0.0, None)
     elif cfg.weighting == "t":
         n = 100 if lcfm is None else len(lcfm)
         w = np.linspace(1.0, 0.0, n)
     else:
         raise ValueError(f"unknown weighting {cfg.weighting}")
     return w * cfg.regularizer_weight
+
+
+def dta_alpha(schedule: str, t: float) -> float:
+    if schedule == "1-t":
+        return 1.0 - t
+    if schedule == "sqrt(1-t)":
+        return math.sqrt(1.0 - t)
+    if schedule == "(1-t)^2":
+        return (1.0 - t) ** 2
+    raise ValueError(f"unknown alpha schedule {schedule}")
 
 
 def _closest(grid: np.ndarray, t: float) -> int:
@@ -116,7 +134,7 @@ def solve_flair_batch(prior, y, m, cfg: FlairConfig, weights: np.ndarray, seeds:
     for t in flair_timesteps(cfg):
         fresh = noise.randn()
         if cfg.use_dta:
-            alpha = 1.0 - t
+            alpha = dta_alpha(cfg.alpha_schedule, t)
             eps_hat = alpha * optim_noise + math.sqrt(max(1.0 - alpha * alpha, 0.0)) * fresh
         else:
             eps_hat = fresh

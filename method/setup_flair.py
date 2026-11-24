@@ -38,7 +38,8 @@ def main() -> None:
     parser.add_argument("--likelihood-weight", type=float)
     parser.add_argument("--likelihood-steps", type=int)
     parser.add_argument("--data-lr", type=float)
-    parser.add_argument("--weighting", choices=["calibrated", "t"])
+    parser.add_argument("--weighting", choices=["calibrated", "calibrated_shift", "t"])
+    parser.add_argument("--alpha-schedule", choices=["1-t", "sqrt(1-t)", "(1-t)^2"])
     parser.add_argument("--no-dta", action="store_true")
     parser.add_argument("--no-hdc", action="store_true")
     parser.add_argument("--ensemble-size", type=int)
@@ -51,7 +52,7 @@ def main() -> None:
     overrides = {
         "n_steps": args.n_steps, "ts_min": args.ts_min, "regularizer_weight": args.regularizer_weight,
         "likelihood_weight": args.likelihood_weight, "likelihood_steps": args.likelihood_steps,
-        "data_lr": args.data_lr, "weighting": args.weighting, "ensemble_size": args.ensemble_size,
+        "data_lr": args.data_lr, "weighting": args.weighting, "alpha_schedule": args.alpha_schedule, "ensemble_size": args.ensemble_size,
         "seed": args.seed, "batch_size": args.batch_size,
     }
     solver.update({k: v for k, v in overrides.items() if v is not None})
@@ -60,7 +61,7 @@ def main() -> None:
     if args.no_hdc:
         solver["use_hdc"] = False
     lcfm = None
-    if solver["weighting"] == "calibrated":
+    if solver["weighting"] in ("calibrated", "calibrated_shift"):
         lcfm = json.loads(CALIBRATION_FILE.read_text())["lcfm"]
 
     args.out.mkdir(parents=True, exist_ok=True)

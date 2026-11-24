@@ -9,9 +9,11 @@ measurements steer it (cf. FlowDPS, Kim et al. 2025, for the flow rephrasing):
   flow (``eta`` mixes in fresh noise).
 * DPS (Chung et al. 2023): Euler step, then a gradient step of size ``zeta`` on
   ``|| y - A x0_hat(x_t) ||`` w.r.t. ``x_t`` (back-propagated through the prior).
-* PiGDM (Song et al. 2023): pseudo-inverse guidance
-  ``J^T A^+ (y - A x0_hat) / (r_t^2 + sigma_y^2)`` added to the velocity via the
-  Tweedie relation for the linear flow, scaled by ``weight``.
+* PiGDM (Song et al. 2023) in its flow form, OT-ODE (Pokle et al., TMLR 2024):
+  pseudo-inverse guidance ``g = J^T A^+ (y - A x0_hat) / (r_t^2 + sigma_y^2)``
+  with ``r_t^2 = t^2 / (t^2 + (1-t)^2)``, added to the velocity as
+  ``v - weight * t/(1-t) * g``; integration starts at ``t_start = 0.8`` (their
+  t0 = 0.2 in data-time) from ``x = (1 - t_start) A^+ y + t_start * eps``.
 
 DPS and PiGDM satisfy the measurements only approximately; with
 ``final_projection`` (default) their last iterate gets the observed pixels
@@ -35,8 +37,8 @@ class SamplerConfig:
     gamma: float = 1.0  # DDNM correction strength (1 = exact range-null-space projection)
     eta: float = 0.0  # DDNM fresh-noise fraction
     zeta: float = 16.0  # DPS step size
-    weight: float = 1.0  # PiGDM guidance weight
-    min_one_minus_t: float = 0.02  # PiGDM: clamp of (1 - t) in the Tweedie factor
+    weight: float = 1.0  # PiGDM guidance weight (1 = OT-ODE's unadaptive gamma_t = 1)
+    t_start: float = 0.8  # PiGDM / OT-ODE start time (noise level of the initialisation)
     final_projection: bool = True
     seed: int = 0
     batch_size: int = 8
@@ -91,8 +93,8 @@ def dps_batch(prior, y, m, cfg: SamplerConfig, noise: _NoiseSource):
 
 
 def pigdm_batch(prior, y, m, cfg: SamplerConfig, noise: _NoiseSource, sigma_y: float):
-    x = noise.randn()
-    ts = _grid(cfg.n_steps)
+    ts = [float(t) for t in torch.linspace(cfg.t_start, 0.0, cfg.n_steps + 1)]
+    x = (1.0 - cfg.t_start) * (m * y) + cfg.t_start * noise.randn()  # OT-ODE initialisation from A^+ y
     for t, tn in zip(ts[:-1], ts[1:]):
         r2 = t * t / ((1.0 - t) ** 2 + t * t)
         with torch.enable_grad():
@@ -101,9 +103,8 @@ def pigdm_batch(prior, y, m, cfg: SamplerConfig, noise: _NoiseSource, sigma_y: f
             x0 = xg - t * v
             resid = (m * (y - x0) / (r2 + sigma_y ** 2)).detach()
             (g,) = torch.autograd.grad((resid * x0).sum(), xg)  # J^T A^+ (y - A x0) / (r^2 + s^2)
-        # E[x0|x_t,y] - E[x0|x_t] = t^2/(1-t) grad log p(y|x_t); over a step dt this moves x by t*dt/(1-t) * grad.
-        scale = t * (t - tn) / max(1.0 - t, cfg.min_one_minus_t)
-        x = (x + (tn - t) * v.detach() + cfg.weight * scale * g).detach()
+        v_corr = v.detach() - cfg.weight * (t / (1.0 - t)) * g  # Tweedie correction of the velocity
+        x = (x + (tn - t) * v_corr).detach()
     return x
 
 

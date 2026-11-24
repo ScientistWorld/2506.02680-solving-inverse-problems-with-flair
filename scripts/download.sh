@@ -1,12 +1,13 @@
 #!/bin/bash
 # Fetch every external artifact this environment needs into data/downloads/.
 #
-# Estimated total download size: ~1.3 GB (plus ~0.46 GB transient if the public
+# Estimated total download size: ~1.4 GB (plus ~0.46 GB transient if the public
 # image bank has to be re-extracted)
 #   - Rectified-flow CelebA-HQ 256 checkpoint (Liu et al., ICLR 2023), 1.05 GB,
 #     Google Drive id 1ryhuJGz75S35GEdWDLiq4XFrsbwPdHnF (linked from
 #     github.com/gnobitab/RectifiedFlow) -> data/downloads/rf_celebahq256/
-#   - torchvision AlexNet ImageNet weights (LPIPS backbone), 233 MB
+#   - torchvision AlexNet ImageNet weights (LPIPS backbone), 233 MB, and
+#     InceptionV3 ImageNet weights (FID features), 104 MB
 #     -> data/downloads/torch_hub/checkpoints/
 #   - Only if data/celebahq256/public_celebahq256.npz is missing: the CelebA-HQ
 #     256 training shard huggingface.co/datasets/korexyz/celeba-hq-256x256
@@ -62,7 +63,17 @@ if ! sha_ok "$ALEX" "$ALEX_SHA"; then
   sha_ok "$ALEX" "$ALEX_SHA" || { echo "checksum mismatch for $ALEX" >&2; exit 1; }
 fi
 
-# 3. Public calibration + dev images (tracked in git; re-extracted only if missing).
+# 3. FID feature extractor: torchvision InceptionV3 (ImageNet weights).
+INC=$HUB/inception_v3_google-0cc3c7bd.pth
+INC_SHA=0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef
+if ! sha_ok "$INC" "$INC_SHA"; then
+  echo "[download] InceptionV3 weights for FID"
+  curl -sSL -o "${INC}.part" https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth
+  mv "${INC}.part" "$INC"
+  sha_ok "$INC" "$INC_SHA" || { echo "checksum mismatch for $INC" >&2; exit 1; }
+fi
+
+# 4. Public calibration + dev images (tracked in git; re-extracted only if missing).
 PUBLIC=data/celebahq256/public_celebahq256.npz
 if [ ! -f "$PUBLIC" ]; then
   SHARD=data/downloads/celebahq256/train-00000-of-00006.parquet

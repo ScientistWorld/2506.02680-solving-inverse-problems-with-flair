@@ -6,6 +6,7 @@
 #   3. dev-slice tuning of the flow baselines' guidance strength
 #   4. reference set (FLAIR, ablations, baselines) through the train and the
 #      hidden-test evaluator, alone on the node -> scoring/scores_{train,test}.json
+#   4b. dev-slice search for a better FLAIR within the 50-NFE budget
 #   5. hardening audit (variants and shortcuts), sharded over the GPUs
 # Every phase is resumable.
 
@@ -68,6 +69,9 @@ if [ ! -f logs/phase/reference.done ]; then
   bash scripts/evaluate_test.sh
   touch logs/phase/reference.done
 fi
+
+echo "=== phase 4b: dev sweep $(date)"
+[ -f redteam/realface/results/dev_sweep_selection.json ] || python redteam/realface/dev_sweep.py
 
 echo "=== phase 5: audit $(date)"
 NGPU=$(python -c "import torch; print(torch.cuda.device_count())")

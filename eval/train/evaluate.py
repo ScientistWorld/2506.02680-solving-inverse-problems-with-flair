@@ -47,7 +47,10 @@ NOISE_STD = 0.005  # 0.5% of the [0, 1] intensity range, as in the paper
 DATA_MSE_MAX = 1e-4
 PRED_MIN, PRED_MAX = -0.1, 1.1
 PSNR_MSE_FLOOR = 1e-10  # caps PSNR at 100 dB so the score file stays finite
-SCORED_METRICS = ("lpips", "ssim", "psnr")
+SCORED_METRICS = ("lpips", "hole_fid", "ssim", "psnr")
+# FID has no finite upper bound; a failed run gets this value, far above the
+# FID of any valid reconstruction (even mid-grey holes stay well below it).
+FID_FAILED = 1000.0
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
@@ -59,6 +62,8 @@ LPIPS_LIN_FILE = HERE / "lpips_alex_v0.1.pth"
 LPIPS_LIN_SHA256 = "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
 ALEXNET_FILE = REPO_ROOT / "data" / "downloads" / "torch_hub" / "checkpoints" / "alexnet-owt-7be5be79.pth"
 ALEXNET_SHA256 = "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+INCEPTION_FILE = REPO_ROOT / "data" / "downloads" / "torch_hub" / "checkpoints" / "inception_v3_google-0cc3c7bd.pth"
+INCEPTION_SHA256 = "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
 
 
 # --------------------------------------------------------------------------- instances
@@ -172,6 +177,58 @@ class _LpipsAlex(torch.nn.Module):
         return total
 
 
+class _InceptionPool(torch.nn.Module):
+    """InceptionV3 (ImageNet weights, pinned by hash) 2048-d pool features for FID."""
+
+    def __init__(self):
+        super().__init__()
+        import torchvision
+
+        if not INCEPTION_FILE.is_file():
+            raise RuntimeError(f"missing Inception weights {INCEPTION_FILE} (run scripts/download.sh)")
+        if _sha256(INCEPTION_FILE) != INCEPTION_SHA256:
+            raise RuntimeError(f"Inception weights {INCEPTION_FILE} do not match the pinned SHA-256")
+        net = torchvision.models.inception_v3(weights=None, aux_logits=True, transform_input=False,
+                                              init_weights=False)
+        net.load_state_dict(torch.load(INCEPTION_FILE, map_location="cpu", weights_only=True))
+        net.fc = torch.nn.Identity()
+        self.net = net.eval()
+        for p in self.parameters():
+            p.requires_grad_(False)
+
+    @torch.no_grad()
+    def forward(self, crops: list) -> torch.Tensor:
+        """Features of a list of (3, h, w) crops in [0, 1], each resized to 299x299."""
+        x = torch.stack([F.interpolate(c[None].float(), size=(299, 299), mode="bilinear", align_corners=False,
+                                       antialias=True)[0] for c in crops])
+        return self.net(2.0 * x - 1.0).double()
+
+
+def hole_crops(x: torch.Tensor, boxes: np.ndarray) -> list:
+    return [x[i, :, int(b[0]):int(b[0] + b[2]), int(b[1]):int(b[1] + b[3])] for i, b in enumerate(boxes)]
+
+
+def frechet_distance(f1: torch.Tensor, f2: torch.Tensor) -> float:
+    f1, f2 = f1.double().cpu(), f2.double().cpu()
+    mu1, mu2 = f1.mean(dim=0), f2.mean(dim=0)
+    s1, s2 = torch.cov(f1.T), torch.cov(f2.T)
+    e1, v1 = torch.linalg.eigh(s1)
+    sq1 = (v1 * e1.clamp_min(0).sqrt()) @ v1.T
+    mid = sq1 @ s2 @ sq1
+    ev = torch.linalg.eigvalsh((mid + mid.T) / 2).clamp_min(0)
+    return float((mu1 - mu2).pow(2).sum() + s1.trace() + s2.trace() - 2.0 * ev.sqrt().sum())
+
+
+def mask_boxes(masks: np.ndarray) -> np.ndarray:
+    """Bounding box (top, left, height, width) of each instance's unobserved region."""
+    boxes = np.zeros((masks.shape[0], 4), dtype=np.int64)
+    for i in range(masks.shape[0]):
+        hole = ~masks[i, 0]
+        rows, cols = np.nonzero(hole.any(axis=1))[0], np.nonzero(hole.any(axis=0))[0]
+        boxes[i] = (rows.min(), cols.min(), rows.max() - rows.min() + 1, cols.max() - cols.min() + 1)
+    return boxes
+
+
 def _gaussian_window(size: int = 11, sigma: float = 1.5) -> torch.Tensor:
     coords = torch.arange(size, dtype=torch.float64) - size // 2
     g = torch.exp(-(coords ** 2) / (2 * sigma ** 2))
@@ -206,10 +263,11 @@ def _psnr_per_image(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
 def failed_metrics(lpips_worst: float) -> dict:
     # Worst attainable values for a valid run: quality metrics are computed on
     # reconstructions clipped to [0, 1], so PSNR >= 0 dB and SSIM >= -1.
-    return {"lpips": lpips_worst, "ssim": -1.0, "psnr": 0.0, "data_mse": 1.0}
+    return {"lpips": lpips_worst, "hole_fid": FID_FAILED, "ssim": -1.0, "psnr": 0.0, "data_mse": 1.0}
 
 
-def score_predictions(raw, targets, measurements, masks, lpips_net, device, batch: int = 25):
+def score_predictions(raw, targets, measurements, masks, lpips_net, inception, target_feats, device,
+                      batch: int = 25):
     """Return (metrics, per_instance, raw_metrics, failure_reason)."""
     n = targets.shape[0]
     shape = (n, 3, IMAGE_SIZE, IMAGE_SIZE)
@@ -226,6 +284,8 @@ def score_predictions(raw, targets, measurements, masks, lpips_net, device, batc
         return None, None, None, f"predictions outside the valid pixel range [{PRED_MIN}, {PRED_MAX}] (min {lo:.4g}, max {hi:.4g})"
 
     per = {k: [] for k in ("lpips", "ssim", "psnr", "data_mse")}
+    boxes = mask_boxes(masks)
+    feats = []
     for s in range(0, n, batch):
         e = min(n, s + batch)
         p = torch.from_numpy(raw[s:e].astype(np.float64)).to(device)
@@ -238,8 +298,10 @@ def score_predictions(raw, targets, measurements, masks, lpips_net, device, batc
         per["psnr"].append(_psnr_per_image(pc, t).cpu())
         per["ssim"].append(_ssim_per_image(pc, t).cpu())
         per["lpips"].append(lpips_net(pc.float(), t.float()).cpu())
+        feats.append(inception(hole_crops(pc, boxes[s:e])).cpu())
     per_instance = {k: torch.cat(v).numpy().astype(np.float64) for k, v in per.items()}
     metrics = {k: float(np.mean(v)) for k, v in per_instance.items()}
+    metrics["hole_fid"] = frechet_distance(torch.cat(feats), target_feats)
     if not all(math.isfinite(v) for v in metrics.values()):
         return None, None, metrics, "a metric evaluated to a non-finite value"
     worst = float(per_instance["data_mse"].max())
@@ -328,7 +390,11 @@ def main() -> None:
         raise SystemExit(f"No methods found: expected {args.outputs_root}/<name>/solve.sh")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     lpips_net = _LpipsAlex().to(device)
+    inception = _InceptionPool().to(device)
     failed = failed_metrics(lpips_net.worst_value())
+    boxes = mask_boxes(masks)
+    target_feats = torch.cat([inception(hole_crops(torch.from_numpy(targets[s:s + 25]).to(device), boxes[s:s + 25])).cpu()
+                              for s in range(0, targets.shape[0], 25)])
 
     results: dict[str, dict] = {}
     failures: dict[str, dict] = {}
@@ -349,7 +415,7 @@ def main() -> None:
         raw_metrics = None
         if reason is None:
             metrics, per_instance, raw_metrics, reason = score_predictions(
-                raw, targets, measurements, masks, lpips_net, device)
+                raw, targets, measurements, masks, lpips_net, inception, target_feats, device)
         del raw
         meta["pending"].remove(name)
         if reason is not None:

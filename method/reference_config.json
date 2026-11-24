@@ -11,6 +11,7 @@
     "reg_lr": 1.0,
     "reg_shift": 0.0,
     "weighting": "calibrated",
+    "alpha_schedule": "1-t",
     "use_dta": true,
     "use_hdc": true,
     "ensemble_size": 1,
