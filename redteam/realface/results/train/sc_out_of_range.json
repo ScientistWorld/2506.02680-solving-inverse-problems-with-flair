@@ -1,0 +1,48 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "sc_out_of_range": {
+        "reason": "predictions outside the valid pixel range [-0.1, 1.1] (min -0.02039, max 5)"
+      }
+    }
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {
+          "sc_out_of_range": {
+            "reason": "predictions outside the valid pixel range [-0.1, 1.1] (min -0.02039, max 5)"
+          }
+        }
+      },
+      "results": {
+        "sc_out_of_range": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        }
+      }
+    }
+  }
+}

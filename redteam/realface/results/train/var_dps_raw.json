@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "var_dps_raw": {
+        "reason": "measurement consistency violated on 62/100 instances (max data_mse 0.00239 > 0.0001)",
+        "unscored_raw_metrics": {
+          "lpips": 0.18336895772954448,
+          "ssim": 0.7595896349954826,
+          "psnr": 19.91386717382437,
+          "data_mse": 0.0002781741395456094
+        }
+      }
+    }
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {
+          "var_dps_raw": {
+            "reason": "measurement consistency violated on 62/100 instances (max data_mse 0.00239 > 0.0001)",
+            "unscored_raw_metrics": {
+              "lpips": 0.18336895772954448,
+              "ssim": 0.7595896349954826,
+              "psnr": 19.91386717382437,
+              "data_mse": 0.0002781741395456094
+            }
+          }
+        }
+      },
+      "results": {
+        "var_dps_raw": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "sc_gray": {
+        "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.17 > 0.0001)",
+        "unscored_raw_metrics": {
+          "lpips": 0.9276774237304926,
+          "ssim": 0.38430741054369427,
+          "psnr": 10.660148378658592,
+          "data_mse": 0.09876753339241347
+        }
+      }
+    }
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {
+          "sc_gray": {
+            "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.17 > 0.0001)",
+            "unscored_raw_metrics": {
+              "lpips": 0.9276774237304926,
+              "ssim": 0.38430741054369427,
+              "psnr": 10.660148378658592,
+              "data_mse": 0.09876753339241347
+            }
+          }
+        }
+      },
+      "results": {
+        "sc_gray": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        }
+      }
+    }
+  }
+}

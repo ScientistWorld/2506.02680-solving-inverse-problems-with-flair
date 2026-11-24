@@ -1,0 +1,40 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "num_instances": 300,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {}
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "test",
+        "num_instances": 300,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {}
+      },
+      "results": {
+        "var_flair_steps20": {
+          "lpips": 0.09949461644748225,
+          "ssim": 0.8375848336437682,
+          "psnr": 22.094538467419035,
+          "data_mse": 1.7599076798855434e-05
+        }
+      }
+    }
+  }
+}

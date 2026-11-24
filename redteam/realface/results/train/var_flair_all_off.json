@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "var_flair_all_off": {
+        "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.00412 > 0.0001)",
+        "unscored_raw_metrics": {
+          "lpips": 0.2455550438235514,
+          "ssim": 0.759962238354182,
+          "psnr": 22.602316459811668,
+          "data_mse": 0.0011602168151005707
+        }
+      }
+    }
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {
+          "var_flair_all_off": {
+            "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.00412 > 0.0001)",
+            "unscored_raw_metrics": {
+              "lpips": 0.2455550438235514,
+              "ssim": 0.759962238354182,
+              "psnr": 22.602316459811668,
+              "data_mse": 0.0011602168151005707
+            }
+          }
+        }
+      },
+      "results": {
+        "var_flair_all_off": {
+          "lpips": 8.04733294248581,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        }
+      }
+    }
+  }
+}
