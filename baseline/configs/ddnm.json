@@ -1,10 +1,35 @@
 {
- "note": "Placeholder until baseline/tune_baselines.py writes the dev-tuned value.",
+ "note": "eta selected by lowest LPIPS on the first 24 public dev instances (baseline/tune_baselines.py); sweep results below.",
  "config": {
   "n_steps": 50,
   "gamma": 1.0,
   "eta": 0.85,
   "seed": 0,
   "batch_size": 8
+ },
+ "sweep": {
+  "eta": {
+   "0.5": {
+    "lpips": 0.0980943463218864,
+    "ssim": 0.8162439074799841,
+    "psnr": 21.603196279461304,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 71.66895048666176
+   },
+   "0.85": {
+    "lpips": 0.09657488606656746,
+    "ssim": 0.8460454849646345,
+    "psnr": 22.959438508159423,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 81.59879989115
+   },
+   "1": {
+    "lpips": 0.11811915078821282,
+    "ssim": 0.8579075506164869,
+    "psnr": 23.684898031205524,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 105.81499034634074
+   }
+  }
  }
 }

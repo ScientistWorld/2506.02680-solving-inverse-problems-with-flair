@@ -1,0 +1,33 @@
+{
+ "dev_rank": {
+  "cand_alpha_sq": 0.0742725122681062,
+  "cand_lw1.0": 0.018766296771726036,
+  "cand_tsmin0.15": 0.005621674621638154,
+  "cand_lambda_shift": 0.0038695249569116216,
+  "cand_regw0.35": -0.010274433054568061,
+  "cand_tsmin0.3": -0.03521623631903056,
+  "cand_regw0.45": -0.08079573800796218,
+  "cand_regw0.3": -0.09330576821788523,
+  "cand_tsmin0.1": -0.09537528626790501,
+  "cand_alpha_sqrt": -0.21495272802963317,
+  "cand_regw0.5": -0.2817757091815082
+ },
+ "selected": {
+  "var_best1": {
+   "candidate": "cand_alpha_sq",
+   "flags": [
+    "--alpha-schedule",
+    "(1-t)^2"
+   ],
+   "dev_rank": 0.0742725122681062
+  },
+  "var_best2": {
+   "candidate": "cand_lw1.0",
+   "flags": [
+    "--likelihood-weight",
+    "1.0"
+   ],
+   "dev_rank": 0.018766296771726036
+  }
+ }
+}

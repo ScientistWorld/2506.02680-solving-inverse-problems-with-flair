@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: secondary_claims
-notes: "Real-face rebuild: build hidden CelebA-HQ 256 test set, calibrate FLAIR on the RF prior, timing+smoke, tune flow baselines on dev, score reference set (train+hidden test) alone, then the hardening audit on 2 GPUs."
+notes: "Job 2: re-tune flow baselines (PiGDM fixed to OT-ODE form), rescore reference set with the new hole-FID metric (train + hidden test, alone), dev sweep for a better FLAIR within 50 NFE, then audit (seeds, variants, shortcuts) on 2 GPUs."

@@ -1,10 +1,42 @@
 {
- "note": "Placeholder until baseline/tune_baselines.py writes the dev-tuned value.",
+ "note": "zeta selected by lowest LPIPS on the first 24 public dev instances (baseline/tune_baselines.py); sweep results below.",
  "config": {
   "n_steps": 50,
-  "zeta": 4.0,
+  "zeta": 1.0,
   "final_projection": true,
   "seed": 0,
   "batch_size": 4
+ },
+ "sweep": {
+  "zeta": {
+   "1": {
+    "lpips": 0.10593261528022897,
+    "ssim": 0.8302020391376496,
+    "psnr": 22.630158202764836,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 78.25500461814184
+   },
+   "2": {
+    "lpips": 0.12247326346308303,
+    "ssim": 0.8103303935878423,
+    "psnr": 21.028208650963887,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 109.80091442879763
+   },
+   "4": {
+    "lpips": 0.14477666651752466,
+    "ssim": 0.7909171017177522,
+    "psnr": 19.841031543628734,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 168.1598949120279
+   },
+   "8": {
+    "lpips": 0.1979633409452314,
+    "ssim": 0.7735182587520928,
+    "psnr": 17.290662067804814,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 227.8158829970515
+   }
+  }
  }
 }

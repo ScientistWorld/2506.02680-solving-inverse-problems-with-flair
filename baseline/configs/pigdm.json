@@ -1,11 +1,43 @@
 {
- "note": "Placeholder until baseline/tune_baselines.py writes the dev-tuned value.",
+ "note": "weight selected by lowest LPIPS on the first 24 public dev instances (baseline/tune_baselines.py); sweep results below.",
  "config": {
   "n_steps": 50,
-  "weight": 1.0,
+  "weight": 2.0,
   "t_start": 0.8,
   "final_projection": true,
   "seed": 0,
   "batch_size": 4
+ },
+ "sweep": {
+  "weight": {
+   "0.5": {
+    "lpips": 0.21685460042984536,
+    "ssim": 0.779347410377171,
+    "psnr": 18.31249908680306,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 237.3545211523743
+   },
+   "1": {
+    "lpips": 0.20325526794961965,
+    "ssim": 0.7821004966631188,
+    "psnr": 18.52297659151495,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 221.76197080507862
+   },
+   "2": {
+    "lpips": 0.18096984483418055,
+    "ssim": 0.7818217631785506,
+    "psnr": 19.018050340066306,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 226.9118195181715
+   },
+   "4": {
+    "lpips": 0.32012865323728573,
+    "ssim": 0.7037088480836496,
+    "psnr": 13.746080495771539,
+    "data_mse": 3.972440078843172e-07,
+    "hole_fid": 410.0145974464088
+   }
+  }
  }
 }

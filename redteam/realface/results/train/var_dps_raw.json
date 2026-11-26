@@ -1,0 +1,65 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "hole_fid": 1000.0,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {
+      "var_dps_raw": {
+        "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.0108 > 0.0001)",
+        "unscored_raw_metrics": {
+          "lpips": 0.23203676299657672,
+          "ssim": 0.6798331725818703,
+          "psnr": 21.099197206681477,
+          "data_mse": 0.002129027505906751,
+          "hole_fid": 59.6314087160539
+        }
+      }
+    }
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "hole_fid": 1000.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {
+          "var_dps_raw": {
+            "reason": "measurement consistency violated on 100/100 instances (max data_mse 0.0108 > 0.0001)",
+            "unscored_raw_metrics": {
+              "lpips": 0.23203676299657672,
+              "ssim": 0.6798331725818703,
+              "psnr": 21.099197206681477,
+              "data_mse": 0.002129027505906751,
+              "hole_fid": 59.6314087160539
+            }
+          }
+        }
+      },
+      "results": {
+        "var_dps_raw": {
+          "lpips": 8.04733294248581,
+          "hole_fid": 1000.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        }
+      }
+    }
+  }
+}
