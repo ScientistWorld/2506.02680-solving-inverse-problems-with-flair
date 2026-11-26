@@ -1,0 +1,43 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "num_instances": 100,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "hole_fid": 1000.0,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {}
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "train",
+        "num_instances": 100,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "hole_fid": 1000.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {}
+      },
+      "results": {
+        "var_flair_tsmin0.15_seed1": {
+          "lpips": 0.09073524769046344,
+          "ssim": 0.8344399947383055,
+          "psnr": 22.63142139147629,
+          "data_mse": 1.952641640198431e-05,
+          "hole_fid": 56.029143432917806
+        }
+      }
+    }
+  }
+}

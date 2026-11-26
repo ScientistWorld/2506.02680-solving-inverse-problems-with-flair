@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: secondary_claims
-notes: "Job 2: re-tune flow baselines (PiGDM fixed to OT-ODE form), rescore reference set with the new hole-FID metric (train + hidden test, alone), dev sweep for a better FLAIR within 50 NFE, then audit (seeds, variants, shortcuts) on 2 GPUs."
+notes: "Job 3: round-2 dev sweep for a better FLAIR within 50 NFE, then hidden-test runs of the selected variant (3 seeds), ts_min 0.15 (2 seeds) and reference seeds 3-4. Reference set and earlier audit cases are already done and skipped."

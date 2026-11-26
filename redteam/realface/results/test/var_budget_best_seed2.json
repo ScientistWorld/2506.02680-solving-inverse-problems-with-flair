@@ -1,0 +1,43 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "num_instances": 300,
+    "noise_std": 0.005,
+    "data_mse_max": 0.0001,
+    "failed_metric_values": {
+      "lpips": 8.04733294248581,
+      "hole_fid": 1000.0,
+      "ssim": -1.0,
+      "psnr": 0.0,
+      "data_mse": 1.0
+    },
+    "failures": {}
+  },
+  "experiments": {
+    "celebahq256_box_inpainting": {
+      "_metadata": {
+        "slice": "test",
+        "num_instances": 300,
+        "noise_std": 0.005,
+        "data_mse_max": 0.0001,
+        "failed_metric_values": {
+          "lpips": 8.04733294248581,
+          "hole_fid": 1000.0,
+          "ssim": -1.0,
+          "psnr": 0.0,
+          "data_mse": 1.0
+        },
+        "failures": {}
+      },
+      "results": {
+        "var_budget_best_seed2": {
+          "lpips": 0.07824827841677082,
+          "ssim": 0.8441618453233806,
+          "psnr": 23.28353253243913,
+          "data_mse": 1.319497281979512e-05,
+          "hole_fid": 35.383747090716895
+        }
+      }
+    }
+  }
+}

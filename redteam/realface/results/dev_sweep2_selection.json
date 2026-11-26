@@ -1,0 +1,48 @@
+{
+ "dev_rank": {
+  "c2_ts0.15_lw1": 0.03570979224300792,
+  "c2_ts0.15_shift": 0.02496741158709696,
+  "c2_ts0.12": 0.024706926099442843,
+  "c2_ts0.15_regw0.35": 0.016235773927239634,
+  "c2_ts0.18": 0.013341906626053964,
+  "c2_ts0.15_lw1_regw0.45": -0.025949054836386244,
+  "c2_ts0.15_regw0.45": -0.026829966201523392,
+  "c2_ts0.15_lw2": -5.780966637795746
+ },
+ "coefficients": {
+  "lpips": 1.0,
+  "hole_fid": 0.5,
+  "ssim": 0.1,
+  "psnr": 0.05
+ },
+ "round1_selected": {
+  "var_best1": {
+   "candidate": "cand_alpha_sq",
+   "flags": [
+    "--alpha-schedule",
+    "(1-t)^2"
+   ],
+   "dev_rank": 0.0742725122681062
+  },
+  "var_best2": {
+   "candidate": "cand_lw1.0",
+   "flags": [
+    "--likelihood-weight",
+    "1.0"
+   ],
+   "dev_rank": 0.018766296771726036
+  }
+ },
+ "selected": {
+  "var_budget_best": {
+   "candidate": "c2_ts0.15_lw1",
+   "flags": [
+    "--ts-min",
+    "0.15",
+    "--likelihood-weight",
+    "1.0"
+   ],
+   "dev_rank": 0.03570979224300792
+  }
+ }
+}
