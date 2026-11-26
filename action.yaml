@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: secondary_claims
-notes: "Job 3: round-2 dev sweep for a better FLAIR within 50 NFE, then hidden-test runs of the selected variant (3 seeds), ts_min 0.15 (2 seeds) and reference seeds 3-4. Reference set and earlier audit cases are already done and skipped."
+notes: "Gym rebuilt on the paper's pixel-space experiment (CelebA-HQ 256 faces, public rectified-flow prior, 300 hidden images, LPIPS/hole-FID/SSIM/PSNR, per-instance consistency gate); FLAIR beats DDNM/DPS/PiGDM on LPIPS, ablations reproduce, within-budget better variant beats the reference at every seed; shortcuts audited in HARDENING.md."
