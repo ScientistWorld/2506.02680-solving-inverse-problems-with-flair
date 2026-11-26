@@ -2,12 +2,14 @@
 
 ## Key Contribution
 
-FLAIR is a training-free variational solver for inverse imaging problems that uses a flow-matching generative prior while enforcing hard consistency with the observed measurement.
+FLAIR is a training-free variational solver for inverse imaging problems that uses a flow-matching generative model as the prior while enforcing hard consistency with the observed measurement.
 
 ## Approach
 
-The method represents the unknown clean image as the mean of a deterministic variational posterior. It traverses flow-matching time from noise toward data, compares the learned velocity field with the reference velocity of the variational distribution, and updates the image estimate with that regularizer. After each prior update, it separately optimizes the data term so the current reconstruction agrees with the known forward operator. FLAIR also calibrates the regularizer weight from offline conditional flow-matching error estimates and uses deterministic trajectory adjustment to replace part of the random noising path with a model-predicted endpoint.
+The unknown image is the mean `mu` of a deterministic variational posterior, initialised with the adjoint of the measurement (`A^T y`). FLAIR traverses flow time from noise toward data (50 steps from t = 1 down to t = 0.2). At each step it forms a noisy point `x_t = (1 - t) mu + t eps_hat`, evaluates the prior's velocity there, and takes a gradient step on a flow-matching regulariser: the gap between the learned velocity and the reference velocity of the variational distribution. It then separately minimises the data term by gradient descent until the residual reaches the noise level (hard data consistency). Two further components shape the regulariser: the noise `eps_hat` is partly replaced by the model's own one-step prediction of the noise end point, mixed in with weight `alpha = 1 - t` (deterministic trajectory adjustment), and the regulariser weight at each time is the reciprocal of the prior's conditional flow-matching error measured offline on a few calibration images (calibrated regulariser weight).
+
+In this gym FLAIR runs in pixel space with the rectified-flow CelebA-HQ 256 model, as in the paper's pixel-space experiment (Sec. 5.2, A.9): regulariser weight 0.4 with SGD learning rate 1, likelihood weight 0.5 tied to the calibrated weight, one posterior sample per image (`method/reference_config.json`, `method/flair_pixel/`).
 
 ## Main Claims
 
-The primary claim is that flow-matching priors can solve inverse imaging problems with better perceptual reconstruction quality than prior diffusion- and flow-based posterior samplers while preserving data consistency. Secondary claims are that deterministic trajectory adjustment improves sample quality and diversity, calibrated timestep weighting improves robustness, and the same idea works in both latent-space SD3 experiments and pixel-space flow-model experiments.
+The primary claim is that flow-matching priors used this way give better perceptual reconstruction quality than earlier diffusion- and flow-based posterior samplers (DDNM, DPS, PiGDM, ...) at the same number of network evaluations, while keeping exact data consistency. Secondary claims: deterministic trajectory adjustment, hard data consistency and the calibrated regulariser weight each improve the result (Table 3), ensembles of samples trade perceptual quality for PSNR (A.11), and the approach works both with the latent SD3 model and in pixel space.

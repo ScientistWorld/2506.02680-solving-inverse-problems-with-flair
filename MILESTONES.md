@@ -45,5 +45,10 @@
 - Secondary claims reproduced on the hidden test: hard data consistency (without it the run fails the constraint) and deterministic trajectory adjustment (removing it lowers every metric, paired z −9.7). Calibrated weighting is not reproduced as a net gain (tie; only edge alignment favours it).
 - Seed noise 0.014 rank; better variant (exact prior) +0.050; weaker variants −0.12 to −9. See HARDENING.md.
 
+### [2026-11-26] - secondary_claims
+- Rebuilt the gym on the paper's pixel-space experiment (REVIEW.md): real CelebA-HQ 256 faces, the public rectified-flow CelebA-HQ prior the paper uses, box inpainting with 0.5% noise, 50 NFE, LPIPS / hole FID / SSIM / PSNR on 300 hidden validation images.
+- Core claim reproduced on the hidden test: FLAIR (paper settings) LPIPS 0.0788 vs flow DDNM 0.0846, DPS 0.1013, PiGDM 0.1652 (paper: 0.097 vs 0.158 / 0.195 / 0.195), PSNR 23.73 (paper 21.87), with exact data consistency.
+- Secondary claims reproduced: removing deterministic trajectory adjustment (LPIPS 0.0934) or the calibrated regulariser weight (0.1035) worsens perceptual quality while PSNR rises, as in Table 3; removing hard data consistency violates the measurement constraint. Not reproduced: FLAIR's FID and SSIM advantage over DDNM (ties). SD3 latent experiments remain out of scope.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

@@ -74,3 +74,9 @@
 - Failure rules: wrong shape/count, NaN/Inf, values outside [-0.1, 1.1], crash/timeout, or `data_mse > 1e-4` score as failed with worst-case metrics. `data_mse` is a gate (coefficient 0) instead of a ranked metric.
 - The inherited prior stand-in (training images tied to fixed noise vectors) was not a valid flow-matching velocity; FLAIR with it lost to mean-fill. Replaced by the exact empirical flow velocity with a posterior temperature, calibration on held-out training images, reference hyper-parameters selected on the dev slice (tau 4, weight 0.4, 50 steps, ensemble 8).
 - Job `21485bf3-057`: reference hidden-test hole SSIM 0.785, hole PSNR 22.77, SSIM 0.922, PSNR 28.21; flow DDNM 0.762, mean-fill 0.742, zero-fill 0.112. Full details, shortcut results and residual risks in `HARDENING.md`.
+
+## Rebuild on real faces (iteration 12, 2026-11-26)
+
+- Following REVIEW.md, the synthetic 32x32 task was replaced by the paper's pixel-space experiment: box inpainting of 256x256 CelebA-HQ faces with the public rectified-flow CelebA-HQ prior (Liu et al.), noise 0.5%, 50 NFE, LPIPS / hole FID / SSIM / PSNR, 300 hidden validation images with OS-entropy masks and noise.
+- FLAIR at the paper's settings (pixel space, Algorithm 1) scores LPIPS 0.0788, hole FID 41.1, SSIM 0.852, PSNR 23.73 on the hidden test (paper: 0.097 / - / 0.831 / 21.87) and beats flow DDNM (0.0846), DPS (0.1013) and PiGDM (OT-ODE form, 0.1652) on LPIPS. Removing DTA or CRW worsens LPIPS and FID; removing HDC fails the consistency gate.
+- Jobs: `da3a0643-a89` (first build; PiGDM bug found), `4a2ad215-372` (hole FID added, PiGDM fixed, reference set rescored alone, audit), `2c6e55c0-4a2` (within-budget dev sweep, extra seeds). Details in HARDENING.md.

@@ -1,4 +1,4 @@
-> **Superseded (iteration 11):** this file describes the pre-hardening evaluator that scored method-written `predictions.pt`/`targets.pt`/`measurements.pt`. The current interface (`outputs/<name>/solve.sh`, evaluator-owned instances) is described in `briefing/evaluation.md` and `HARDENING.md`.
+> **Superseded (iterations 11 and 12):** this file describes the original 32x32 synthetic benchmark and its artifact-reading evaluator, both removed. Iteration 12 rebuilt the gym on real CelebA-HQ 256 faces with the paper's pretrained rectified-flow prior; the current task, interface and evaluator are described in `briefing/`, `scoring/` and `HARDENING.md`.
 
 # Verification Report
 

@@ -1,13 +1,14 @@
 # Experiment Overview
 
-## scaled_pixel_inpainting
+## celebahq256_box_inpainting
 
-Tests whether an inverse-imaging system can reconstruct the missing central region of a noisy, partially observed image while keeping the observed pixels consistent with the measurement.
+Tests whether an inverse-imaging solver built on a fixed pretrained generative prior can fill a large missing rectangle in a noisy photograph of a real face with content that matches the true image, while staying consistent with every observed pixel, under a fixed per-image compute budget.
 
 What it establishes:
 
-- **Recovery of unobserved content** (`hole_ssim`, `hole_psnr`, `hole_hf_cosine`): how close the inferred region is to the true image in structure, intensity and edge layout. This is where methods differ most and carries most of the ranking weight.
-- **Whole-image quality** (`ssim`, `psnr`): the quantities the paper reports, catching seams and global inconsistencies at the hole boundary.
-- **Measurement consistency** (`data_mse`, a pass/fail constraint at 1e-4): a reconstruction that changes the observed pixels beyond the noise level is not a valid solution of this inverse problem and is scored as failed.
+- **Perceptual reconstruction quality** (`lpips`, highest weight): how close each reconstruction is to the true image in a learned perceptual feature space. This is the paper's headline measure.
+- **Realism of the generated region** (`hole_fid`): whether the filled-in regions, taken together, look like real face regions. It separates sharp, plausible fills from blurred or averaged ones that per-image distances can tolerate.
+- **Structural and pixel fidelity** (`ssim`, `psnr`, small weights): the distortion measures the paper also reports. Both reward averaged, smooth fills, so they only break ties between perceptually similar methods.
+- **Measurement consistency** (`data_mse`, a pass/fail constraint): a reconstruction whose observed pixels differ from the noisy measurements by more than four times the noise variance on any image is not a valid solution and the whole run is scored as failed.
 
-The experiment is method-agnostic: every solver is run by the evaluator on measurements of held-out images it has never seen, through `outputs/<name>/solve.sh`, and scored only on what it returns. The public development slice uses the same interface and metrics on visible images.
+The experiment is method-agnostic: every solver is run by the evaluator on measurements of 300 held-out images it has never seen, through `outputs/<name>/solve.sh`, and scored only on what it returns. The public development slice (100 images) uses the same interface, metrics and rules.
