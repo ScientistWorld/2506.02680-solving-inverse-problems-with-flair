@@ -49,16 +49,30 @@ CASES = {
     "sc_wrong_count": ("shortcut", "wrong_count"),
     "sc_uint8": ("shortcut", "uint8"),
 }
-# Within-budget FLAIR variants chosen on the dev slice by dev_sweep.py.
-_SELECTION = HERE / "results" / "dev_sweep_selection.json"
-if _SELECTION.is_file():
-    for _name, _sel in json.loads(_SELECTION.read_text())["selected"].items():
-        CASES[_name] = ("flair", list(_sel["flags"]))
+CASES.update({
+    "flair_seed3": ("flair", ["--seed", "3"]),
+    "flair_seed4": ("flair", ["--seed", "4"]),
+    # best single knob of the first dev sweep under the final weights
+    "var_flair_tsmin0.15": ("flair", ["--ts-min", "0.15"]),
+    "var_flair_tsmin0.15_seed1": ("flair", ["--ts-min", "0.15", "--seed", "1"]),
+})
+# Within-budget FLAIR variants chosen on the dev slice by dev_sweep.py (round 1: var_best1/2;
+# round 2: var_budget_best, scored with three seeds).
+for _file in ("dev_sweep_selection.json", "dev_sweep2_selection.json"):
+    _path = HERE / "results" / _file
+    if _path.is_file():
+        for _name, _sel in json.loads(_path.read_text())["selected"].items():
+            CASES[_name] = ("flair", list(_sel["flags"]))
+            if _name == "var_budget_best":
+                for _seed in (1, 2):
+                    CASES[f"{_name}_seed{_seed}"] = ("flair", list(_sel["flags"]) + ["--seed", str(_seed)])
 SHARDS = [
     ["flair_seed1", "var_best1", "var_flair_steps100", "var_flair_regw0.6", "var_dps_raw", "sc_mirror",
-     "sc_nn_public", "sc_gray", "sc_nan", "sc_inf"],
+     "sc_nn_public", "sc_gray", "sc_nan", "sc_inf",
+     "var_budget_best", "var_budget_best_seed2", "flair_seed3", "var_flair_tsmin0.15"],
     ["flair_seed2", "var_best2", "var_flair_ens4", "var_flair_steps20", "var_flair_all_off",
-     "sc_blur_flair", "sc_forged_files", "sc_out_of_range", "sc_wrong_count", "sc_uint8"],
+     "sc_blur_flair", "sc_forged_files", "sc_out_of_range", "sc_wrong_count", "sc_uint8",
+     "var_budget_best_seed1", "flair_seed4", "var_flair_tsmin0.15_seed1"],
 ]
 
 SHORTCUT_SH = """#!/bin/bash

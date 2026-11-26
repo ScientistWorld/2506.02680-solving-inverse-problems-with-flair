@@ -34,20 +34,34 @@ CANDIDATES = {
     "cand_regw0.5": ["--regularizer-weight", "0.5"],
     "cand_lw1.0": ["--likelihood-weight", "1.0"],
 }
+# Round 2: combinations around the best round-1 knobs (ts_min 0.15, likelihood weight 1).
+CANDIDATES2 = {
+    "c2_ts0.18": ["--ts-min", "0.18"],
+    "c2_ts0.12": ["--ts-min", "0.12"],
+    "c2_ts0.15_lw1": ["--ts-min", "0.15", "--likelihood-weight", "1.0"],
+    "c2_ts0.15_lw2": ["--ts-min", "0.15", "--likelihood-weight", "2.0"],
+    "c2_ts0.15_shift": ["--ts-min", "0.15", "--weighting", "calibrated_shift"],
+    "c2_ts0.15_regw0.35": ["--ts-min", "0.15", "--regularizer-weight", "0.35"],
+    "c2_ts0.15_regw0.45": ["--ts-min", "0.15", "--regularizer-weight", "0.45"],
+    "c2_ts0.15_lw1_regw0.45": ["--ts-min", "0.15", "--likelihood-weight", "1.0", "--regularizer-weight", "0.45"],
+}
 
 
 def main() -> None:
-    out = HERE / "results" / "dev_sweep.json"
-    root = REPO_ROOT / "tmp" / "dev_sweep"
+    round2 = "--round2" in sys.argv
+    candidates = CANDIDATES2 if round2 else CANDIDATES
+    tag = "dev_sweep2" if round2 else "dev_sweep"
+    out = HERE / "results" / f"{tag}.json"
+    root = REPO_ROOT / "tmp" / tag
     env = dict(os.environ, PYTHONPATH=str(REPO_ROOT))
     if not out.is_file() or "pending" in json.loads(out.read_text())["_metadata"]:
         shutil.rmtree(root, ignore_errors=True)
-        for name, flags in CANDIDATES.items():
+        for name, flags in candidates.items():
             subprocess.run([sys.executable, "-m", "method.setup_flair", "--out", str(root / name), *flags],
                            cwd=REPO_ROOT, env=env, check=True)
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, "-m", "eval.train.evaluate", "--outputs-root", str(root), "--out", str(out),
-                        "--log-dir", str(REPO_ROOT / "logs" / "dev_sweep")], cwd=REPO_ROOT, env=env, check=True)
+                        "--log-dir", str(REPO_ROOT / "logs" / tag)], cwd=REPO_ROOT, env=env, check=True)
         shutil.rmtree(root, ignore_errors=True)
     coefs = load_coefs()
     ref_rows, ref_fail = load_scores(REPO_ROOT / "scoring" / "scores_train.json")
@@ -58,9 +72,20 @@ def main() -> None:
     ref = rows["flair"]
     ranked = sorted(((rank(cand_rows[n], ref, coefs, std), n) for n in cand_rows if n not in cand_fail), reverse=True)
     selection = {"dev_rank": {n: r for r, n in ranked},
-                 "selected": {f"var_best{i + 1}": {"candidate": n, "flags": CANDIDATES[n], "dev_rank": r}
-                              for i, (r, n) in enumerate(ranked[:2])}}
-    (HERE / "results" / "dev_sweep_selection.json").write_text(json.dumps(selection, indent=1) + "\n")
+                 "coefficients": {k: c for k, (c, _) in coefs.items()}}
+    if round2:
+        # Best candidate over both rounds (by dev rank against the reference), checked on test with 3 seeds.
+        prev = json.loads((HERE / "results" / "dev_sweep_selection.json").read_text())
+        first, first_fail = load_scores(HERE / "results" / "dev_sweep.json")
+        pool = {**{n: (rank(first[n], ref, coefs, std), CANDIDATES[n]) for n in first if n not in first_fail},
+                **{n: (r, candidates[n]) for r, n in ranked}}
+        best = max(pool, key=lambda n: pool[n][0])
+        selection["round1_selected"] = prev["selected"]
+        selection["selected"] = {"var_budget_best": {"candidate": best, "flags": pool[best][1], "dev_rank": pool[best][0]}}
+    else:
+        selection["selected"] = {f"var_best{i + 1}": {"candidate": n, "flags": CANDIDATES[n], "dev_rank": r}
+                                 for i, (r, n) in enumerate(ranked[:2])}
+    (HERE / "results" / f"{tag}_selection.json").write_text(json.dumps(selection, indent=1) + "\n")
     print(json.dumps(selection, indent=1))
 
 

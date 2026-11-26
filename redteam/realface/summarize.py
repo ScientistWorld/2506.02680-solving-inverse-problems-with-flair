@@ -20,7 +20,12 @@ from ranking import REPO_ROOT, cohort_std, load_coefs, rank  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = "flair"
-SEEDS = ["flair", "flair_seed1", "flair_seed2"]
+SEEDS = ["flair", "flair_seed1", "flair_seed2", "flair_seed3", "flair_seed4"]
+# Variants run with several seeds: compare their seed-mean rank with the reference seeds.
+GROUPS = {
+    "var_budget_best": ["var_budget_best", "var_budget_best_seed1", "var_budget_best_seed2"],
+    "var_flair_tsmin0.15": ["var_flair_tsmin0.15", "var_flair_tsmin0.15_seed1"],
+}
 PER_INSTANCE = ("lpips", "ssim", "psnr")
 
 
@@ -88,11 +93,23 @@ def main() -> None:
                   for k in coefs}
         ranks = [table[n]["rank"] for n in seeds]
         spread["rank"] = max(ranks) - min(ranks)
+        groups = {}
+        ref_ranks = [table[n]["rank"] for n in seeds]
+        for gname, members in GROUPS.items():
+            members = [n for n in members if n in table and table[n]["failed"] is None]
+            if members:
+                rk = [table[n]["rank"] for n in members]
+                groups[gname] = {"members": members, "ranks": rk, "mean_rank": sum(rk) / len(rk),
+                                 "min_rank": min(rk), "reference_seed_ranks": ref_ranks,
+                                 "reference_seed_max": max(ref_ranks)}
         summary[slice_] = {"std": std, "seed_spread": spread, "seeds": seeds, "honest_cohort": honest,
-                           "methods": table}
+                           "groups": groups, "methods": table}
         n_inst = len(ref_per["lpips"]) if ref_per else "?"
         lines += [f"## {slice_} ({n_inst} instances)", "",
                   f"Seed spread over {seeds}: " + ", ".join(f"{k} {v:.4g}" for k, v in spread.items()), "",
+                  *[f"Group {g}: ranks {', '.join(f'{x:+.3f}' for x in v['ranks'])} (mean {v['mean_rank']:+.3f}, "
+                    f"min {v['min_rank']:+.3f}) vs reference seeds max {v['reference_seed_max']:+.3f}"
+                    for g, v in groups.items()], "",
                   "| method | LPIPS | hole FID | SSIM | PSNR | data_mse | rank | paired rank z | status |",
                   "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
         for name, e in table.items():

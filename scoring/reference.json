@@ -1,7 +1,18 @@
 {
   "_note": "Paper numbers under experiments.*.results are the paper's pixel-space CelebA-HQ 256 inpainting results (Table 5 / A.9: 50 NFE, sigma = 0.5%, rectified-flow CelebA-HQ prior of Liu et al., 1000 images, one box of about a third of the image). This gym runs the same prior, resolution and noise level on 300 held-out CelebA-HQ validation images with one random box (112-160 px per side) per image, so LPIPS/SSIM/PSNR are on the paper's scale. The paper's FID (1000 full images) is not on the scale of this gym's hole-region FID over 300 crops and is kept under _paper_fid. Moment Matching (MM) is not implemented here; its paper row is kept under _paper_mm. Ranking uses the reference runs in scoring/scores_test.json.",
-  "_paper_fid": {"ddnm": 26.9, "dps": 30.2, "mm": 28.8, "pigdm": 30.2, "flair": 14.2},
-  "_paper_mm": {"lpips": 0.161, "ssim": 0.728, "psnr": 20.59, "fid": 28.8},
+  "_paper_fid": {
+    "ddnm": 26.9,
+    "dps": 30.2,
+    "mm": 28.8,
+    "pigdm": 30.2,
+    "flair": 14.2
+  },
+  "_paper_mm": {
+    "lpips": 0.161,
+    "ssim": 0.728,
+    "psnr": 20.59,
+    "fid": 28.8
+  },
   "experiments": {
     "celebahq256_box_inpainting": {
       "description": "Noisy box inpainting of 256x256 real face photographs (CelebA-HQ) with a frozen pretrained rectified-flow prior: one rectangle of 112-160 px per side (about a third of the image) is missing, the rest is observed with additive Gaussian noise of std 0.005 (0.5% of the intensity range). The evaluator owns the hidden images, masks, noise and instance count, runs each method's solver on the measurements only, and scores the returned reconstructions.",
@@ -21,13 +32,13 @@
         },
         "ssim": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "SSIM (11x11 Gaussian window, sigma 1.5), mean over images and channels: the paper's structural fidelity metric."
+          "coefficient": 0.1,
+          "description": "SSIM (11x11 Gaussian window, sigma 1.5), mean over images and channels: the paper's structural fidelity metric. Small weight: like PSNR it rises for averaged or smoothed fills (the paper's A.11 ensembles), so it acts as a tie-breaker behind the perceptual metrics."
         },
         "psnr": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Mean per-image PSNR in dB (capped at 100). Reported by the paper 'for completeness' as it favours the posterior mean over sharp samples, hence the small weight."
+          "coefficient": 0.05,
+          "description": "Mean per-image PSNR in dB (capped at 100). Reported by the paper 'for completeness' because it favours the posterior mean over sharp posterior samples, hence the smallest weight."
         },
         "data_mse": {
           "higher_is_better": false,
@@ -36,15 +47,45 @@
         }
       },
       "results": {
-        "flair": {"type": "proposed", "lpips": 0.097, "ssim": 0.831, "psnr": 21.87},
-        "ddnm": {"type": "baseline", "lpips": 0.158, "ssim": 0.732, "psnr": 18.31},
-        "dps": {"type": "baseline", "lpips": 0.195, "ssim": 0.689, "psnr": 20.49},
-        "pigdm": {"type": "baseline", "lpips": 0.195, "ssim": 0.689, "psnr": 20.49},
-        "flair_no_dta": {"type": "baseline"},
-        "flair_no_crw": {"type": "baseline"},
-        "flair_no_hdc": {"type": "baseline"},
-        "harmonic": {"type": "baseline"},
-        "pseudoinverse": {"type": "baseline"}
+        "flair": {
+          "type": "proposed",
+          "lpips": 0.097,
+          "ssim": 0.831,
+          "psnr": 21.87
+        },
+        "ddnm": {
+          "type": "baseline",
+          "lpips": 0.158,
+          "ssim": 0.732,
+          "psnr": 18.31
+        },
+        "dps": {
+          "type": "baseline",
+          "lpips": 0.195,
+          "ssim": 0.689,
+          "psnr": 20.49
+        },
+        "pigdm": {
+          "type": "baseline",
+          "lpips": 0.195,
+          "ssim": 0.689,
+          "psnr": 20.49
+        },
+        "flair_no_dta": {
+          "type": "baseline"
+        },
+        "flair_no_crw": {
+          "type": "baseline"
+        },
+        "flair_no_hdc": {
+          "type": "baseline"
+        },
+        "harmonic": {
+          "type": "baseline"
+        },
+        "pseudoinverse": {
+          "type": "baseline"
+        }
       }
     }
   }
